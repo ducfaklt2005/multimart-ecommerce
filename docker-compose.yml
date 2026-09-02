@@ -1,0 +1,50 @@
+# ===================================================================
+# MultiMart – Docker Compose
+#   docker compose up -d                 -> chỉ chạy MySQL (dev: chạy app bằng ./mvnw spring-boot:run)
+#   docker compose --profile full up -d  -> chạy cả MySQL + ứng dụng (http://localhost:8080)
+# ===================================================================
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: multimart-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: multimart
+      TZ: Asia/Ho_Chi_Minh
+    command: >-
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - multimart_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: multimart-app
+    profiles: ["full"]
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: multimart
+      DB_USER: root
+      DB_PASSWORD: root
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "8080:8080"
+    volumes:
+      - multimart_uploads:/app/uploads
+
+volumes:
+  multimart_mysql_data:
+  multimart_uploads:

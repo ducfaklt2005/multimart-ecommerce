@@ -1,0 +1,56 @@
+# Build & Maven
+target/
+*.class
+*.jar
+*.war
+!.mvn/wrapper/*.jar
+
+# IDE & Editor
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.qodo/
+
+# Runtime uploads & logs
+uploads/
+*.log
+logs/
+.DS_Store
+Thumbs.db
+
+# Local report drafts, reference docs, backups & helper scripts
+*.docx
+~$*
+report-work/
+lyrashop-report-work/
+/*.py
+/*.puml
+/*.png
+/*.drawio
+/MultiMart_CSDL_Chuan.sql
+
+# Duplicate / draft / reference files inside docs/diagrams
+docs/diagrams/activity diagram/
+docs/diagrams/drawio/
+docs/diagrams/phan-ra-dacta-img/
+docs/diagrams/MultiMart_UseCase_Dependency/
+docs/diagrams/10.png
+docs/diagrams/mẫu.jpg
+docs/diagrams/Nhóm 4_Biểu đồ phân cấp chức năng.png
+docs/diagrams/phanra_usecaseRelative(mau).png
+docs/diagrams/usecase phanra va dacta.png
+docs/diagrams/usecaseDangNhap.png
+docs/diagrams/UseCase_TongQuat_.png
+docs/diagrams/UseCase_TongQuat_Mermaid.png
+docs/diagrams/UseCase_TongQuat_PlantUML_Stickman.png
+docs/diagrams/UC_30_QuanLyVoucherVaBannerSan.drawio
+docs/diagrams/MultiMart_ERD_Chuan_Grid.puml
+docs/diagrams/TongHop_QuanHe_GioHang_DonHang.png
+docs/diagrams/activity-diagrams/MultiMart_Activity_Diagrams.drawio
+docs/diagrams/class-diagrams/MultiMart_Class_Diagrams.drawio
