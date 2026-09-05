@@ -1,0 +1,75 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Segoe UI, Arial, sans-serif"
+    fontSize: 15px
+    edgeLabelBackground: "#FFFFFF"
+  flowchart:
+    curve: basis
+    nodeSpacing: 28
+    rankSpacing: 95
+---
+flowchart LR
+    %% ========== ACTOR (ẩn khung hoàn toàn, dùng icon hình người) ==========
+    KVL["<img src='https://api.iconify.design/lucide/user-round.svg?color=%230f3d4c' width='48' height='48'/><br/><b>Khách vãng lai</b>"]:::actor
+    KH["<img src='https://api.iconify.design/lucide/user-round-check.svg?color=%230f3d4c' width='48' height='48'/><br/><b>Khách hàng</b>"]:::actor
+    NB["<img src='https://api.iconify.design/lucide/user-round-cog.svg?color=%230f3d4c' width='48' height='48'/><br/><b>Người bán</b>"]:::actor
+    QTV["<img src='https://api.iconify.design/lucide/shield-user.svg?color=%237f1d1d' width='48' height='48'/><br/><b>Quản trị viên</b>"]:::admin
+
+    %% ========== HỆ THỐNG ==========
+    subgraph SYS["🛒 HỆ THỐNG SÀN TMĐT MULTIMART"]
+        UC01(["UC01. Quản lý tài khoản"]):::uc
+        UC02(["UC02. Tra cứu sản phẩm"]):::uc
+        UC05(["UC05. Mua hàng & Thanh toán"]):::uc
+        UC07(["UC07. Quản lý đánh giá"]):::uc
+        UC04(["UC04. Quản lý shop"]):::uc
+        UC06(["UC06. Quản lý đơn hàng"]):::uc
+        UC03(["UC03. Quản lý sản phẩm"]):::uc
+        UC08(["UC08. Quản lý khuyến mãi"]):::uc
+        UC09(["UC09. Quản lý ví & giao dịch"]):::uc
+        UC10(["UC10. Thống kê & cấu hình"]):::uc
+    end
+
+    %% ========== KẾ THỪA (link 0, 1) ==========
+    NB ==>|kế thừa| KH
+    KH ==>|kế thừa| KVL
+
+    %% ========== KHÁCH VÃNG LAI ==========
+    KVL --- UC01
+    KVL --- UC02
+
+    %% ========== KHÁCH HÀNG ==========
+    KH --- UC01
+    KH --- UC02
+    KH --- UC05
+    KH --- UC07
+    KH --- UC04
+    KH --- UC06
+    KH --- UC09
+
+    %% ========== NGƯỜI BÁN ==========
+    NB --- UC07
+    NB --- UC04
+    NB --- UC06
+    NB --- UC03
+    NB --- UC08
+    NB --- UC09
+    NB --- UC10
+
+    %% ========== QUẢN TRỊ VIÊN ==========
+    UC01 --- QTV
+    UC04 --- QTV
+    UC06 --- QTV
+    UC03 --- QTV
+    UC08 --- QTV
+    UC09 --- QTV
+    UC10 --- QTV
+
+    %% ========== STYLE (fill & stroke transparent để bỏ khung Actor) ==========
+    classDef actor fill:transparent,stroke:transparent,color:#0F3D4C
+    classDef admin fill:transparent,stroke:transparent,color:#7F1D1D
+    classDef uc fill:#E6F6F4,stroke:#0F766E,stroke-width:1.5px,color:#0F3D4C
+    style SYS fill:#F8FAFC,stroke:#0F3D4C,stroke-width:2px,color:#0F3D4C
+    linkStyle default stroke:#64748B,stroke-width:1.5px
+    linkStyle 0,1 stroke:#0F3D4C,stroke-width:2.5px

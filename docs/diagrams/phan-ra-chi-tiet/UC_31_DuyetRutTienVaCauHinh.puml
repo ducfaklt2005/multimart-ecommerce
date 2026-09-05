@@ -1,0 +1,59 @@
+@startuml UC_31_DuyetRutTienVaCauHinh
+left to right direction
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam nodesep 38
+skinparam ranksep 85
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.6
+  FontColor #000000
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.8
+  FontColor #000000
+  FontSize 14
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.5
+  FontColor #000000
+  FontSize 13
+}
+
+skinparam arrow {
+  Color #000000
+  Thickness 1.3
+  FontColor #000000
+  FontSize 12
+}
+
+actor "Quản trị viên" as ACT1
+
+rectangle "UC31: DUYỆT RÚT TIỀN & CẤU HÌNH HỆ THỐNG" {
+  usecase "31.1 Xem danh sách\nyêu cầu rút tiền" as S1
+  usecase "31.2 Phê duyệt lệnh\nrút tiền của shop" as S2
+  usecase "31.3 Từ chối & hoàn tiền\nvề ví shop" as S3
+  usecase "31.4 Cấu hình hoa hồng\nsàn & phí ship" as S4
+
+  S1 -[hidden]down- S4
+  S2 -[hidden]down- S3
+}
+
+ACT1 -- S1
+ACT1 -- S2
+ACT1 -- S4
+
+S2 .left.> S1 : <<include>>
+S3 .up.> S2 : <<extend>>\n[Sai lệch thông tin]
+
+@enduml

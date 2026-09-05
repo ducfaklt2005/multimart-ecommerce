@@ -1,0 +1,98 @@
+@startuml UseCase_TongQuat_MultiMart
+left to right direction
+skinparam shadowing false
+skinparam DefaultFontName "Segoe UI"
+skinparam DefaultFontSize 13
+skinparam packageStyle rectangle
+skinparam nodesep 22
+skinparam ranksep 90
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #0F3D4C
+  BorderThickness 2
+  FontColor #0F3D4C
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #E6F6F4
+  BorderColor #0F766E
+  BorderThickness 1.5
+  FontColor #0F3D4C
+}
+
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #0F3D4C
+  BorderThickness 2
+  FontColor #0F3D4C
+}
+
+skinparam arrow {
+  Color #475569
+  Thickness 1.3
+}
+
+actor "Khách vãng lai" as KVL
+actor "Khách hàng" as KH
+actor "Người bán" as NB
+actor "Quản trị viên" as QTV
+
+NB -|> KH
+KH -|> KVL
+
+rectangle "HỆ THỐNG SÀN TMĐT MULTIMART" {
+  usecase "UC01. Quản lý tài khoản" as UC01
+  usecase "UC02. Tra cứu sản phẩm" as UC02
+  usecase "UC05. Mua hàng & Thanh toán" as UC05
+  usecase "UC07. Quản lý đánh giá" as UC07
+  usecase "UC04. Quản lý shop" as UC04
+  usecase "UC06. Quản lý đơn hàng" as UC06
+  usecase "UC03. Quản lý sản phẩm" as UC03
+  usecase "UC08. Quản lý khuyến mãi" as UC08
+  usecase "UC09. Quản lý ví & giao dịch" as UC09
+  usecase "UC10. Thống kê & cấu hình" as UC10
+
+  UC01 -[hidden]right- UC02
+  UC02 -[hidden]right- UC05
+  UC05 -[hidden]right- UC07
+  UC07 -[hidden]right- UC04
+  UC04 -[hidden]right- UC06
+  UC06 -[hidden]right- UC03
+  UC03 -[hidden]right- UC08
+  UC08 -[hidden]right- UC09
+  UC09 -[hidden]right- UC10
+}
+
+' Khách vãng lai
+KVL -- UC01
+KVL -- UC02
+
+' Khách hàng
+KH -- UC01
+KH -- UC02
+KH -- UC05
+KH -- UC07
+KH -- UC04
+KH -- UC06
+KH -- UC09
+
+' Người bán
+NB -- UC07
+NB -- UC04
+NB -- UC06
+NB -- UC03
+NB -- UC08
+NB -- UC09
+NB -- UC10
+
+' Quản trị viên
+UC01 -- QTV
+UC04 -- QTV
+UC06 -- QTV
+UC03 -- QTV
+UC08 -- QTV
+UC09 -- QTV
+UC10 -- QTV
+@enduml

@@ -1,0 +1,45 @@
+@startuml UC07_QuanLyDanhGia
+left to right direction
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam nodesep 35
+skinparam ranksep 95
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.8
+  FontColor #000000
+  FontSize 14
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.6
+  FontColor #000000
+  FontSize 13
+}
+
+skinparam arrow {
+  Color #000000
+  Thickness 1.4
+  FontColor #000000
+  FontSize 12
+}
+
+actor "Khách hàng" as KH
+actor "Người bán" as NB
+
+usecase "Quản lý đánh giá" as MAIN
+
+usecase "Đánh giá sản phẩm\n(sao & nhận xét)" as SUB1
+usecase "Phản hồi đánh giá\ncủa khách hàng" as SUB2
+
+KH --> MAIN
+NB --> MAIN
+
+MAIN <.. SUB1 : <<extend>>
+MAIN <.. SUB2 : <<extend>>
+@enduml

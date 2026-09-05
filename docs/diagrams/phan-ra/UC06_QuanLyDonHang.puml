@@ -1,0 +1,53 @@
+@startuml UC06_QuanLyDonHang
+left to right direction
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam nodesep 35
+skinparam ranksep 95
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.8
+  FontColor #000000
+  FontSize 14
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.6
+  FontColor #000000
+  FontSize 13
+}
+
+skinparam arrow {
+  Color #000000
+  Thickness 1.4
+  FontColor #000000
+  FontSize 12
+}
+
+actor "Khách hàng" as KH
+actor "Người bán" as NB
+actor "Quản trị viên" as QTV
+
+usecase "Quản lý đơn hàng" as MAIN
+
+usecase "Theo dõi đơn mua\n& lịch sử trạng thái" as SUB1
+usecase "Hủy đơn / Xác nhận\nđã nhận hàng / Mua lại" as SUB2
+usecase "Xử lý đơn hàng\n(Xác nhận → Giao → Đã giao)" as SUB3
+usecase "In hóa đơn bán hàng" as SUB4
+usecase "Xem & giám sát\nđơn hàng toàn sàn" as SUB5
+
+KH --> MAIN
+NB --> MAIN
+QTV --> MAIN
+
+MAIN <.. SUB1 : <<extend>>
+MAIN <.. SUB2 : <<extend>>
+MAIN <.. SUB3 : <<extend>>
+MAIN <.. SUB4 : <<extend>>
+MAIN <.. SUB5 : <<extend>>
+@enduml

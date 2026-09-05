@@ -1,0 +1,60 @@
+@startuml UC_15_QuanLyDonMua
+left to right direction
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam nodesep 32
+skinparam ranksep 75
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.6
+  FontColor #000000
+  FontSize 13
+}
+
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.8
+  FontColor #000000
+  FontSize 14
+  FontStyle bold
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.5
+  FontColor #000000
+  FontSize 13
+}
+
+skinparam arrow {
+  Color #000000
+  Thickness 1.3
+  FontColor #000000
+  FontSize 12
+}
+
+actor "Khách hàng" as ACT1
+rectangle "UC15: QUẢN LÝ ĐƠN MUA" {
+  usecase "15.1 Tra cứu & xem chi tiết\nđơn mua" as S1
+  usecase "15.2 Hủy đơn hàng\n(khi chờ xác nhận)" as S2
+  usecase "15.3 Xác nhận đã nhận hàng\n(hoàn tất đơn mua)" as S3
+  usecase "15.4 Mua lại đơn hàng cũ" as S4
+  usecase "UC8: Xem chi tiết\nsản phẩm" as E1 #line.dashed
+  usecase "UC14: Quản lý ví khách hàng\n(Hoàn tiền ví)" as E2 #line.dashed
+  usecase "UC16: Đánh giá\nsản phẩm" as E3 #line.dashed
+  usecase "UC12: Quản lý\ngiỏ hàng" as E4 #line.dashed
+}
+ACT1 -- S1
+S1 <.. S2 : <extend>
+S1 <.. S3 : <extend>
+S1 <.. S4 : <extend>
+S1 ..> E1 : <extend>
+S2 ..> E2 : <include>
+S3 ..> E3 : <extend>
+S4 ..> E4 : <include>
+@enduml

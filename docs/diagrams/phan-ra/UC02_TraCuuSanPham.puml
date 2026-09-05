@@ -1,0 +1,53 @@
+@startuml UC02_TraCuuSanPham
+left to right direction
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam nodesep 35
+skinparam ranksep 95
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.8
+  FontColor #000000
+  FontSize 14
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.6
+  FontColor #000000
+  FontSize 13
+}
+
+skinparam arrow {
+  Color #000000
+  Thickness 1.4
+  FontColor #000000
+  FontSize 12
+}
+
+actor "Khách vãng lai" as KVL
+actor "Khách hàng" as KH
+
+usecase "Tra cứu sản phẩm" as MAIN
+
+usecase "Xem trang chủ & voucher" as SUB1
+usecase "Tìm kiếm, lọc sản phẩm" as SUB2
+usecase "Xem chi tiết sản phẩm" as SUB3
+usecase "Xem thông tin shop" as SUB4
+usecase "Yêu thích sản phẩm" as SUB5
+usecase "Theo dõi shop" as SUB6
+
+KVL --> MAIN
+KH --> MAIN
+
+MAIN <.. SUB1 : <<extend>>
+MAIN <.. SUB2 : <<extend>>
+MAIN <.. SUB3 : <<extend>>
+MAIN <.. SUB4 : <<extend>>
+MAIN <.. SUB5 : <<extend>>
+MAIN <.. SUB6 : <<extend>>
+@enduml

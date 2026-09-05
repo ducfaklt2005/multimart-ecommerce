@@ -1,0 +1,49 @@
+@startuml UC03_QuanLySanPham
+left to right direction
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam nodesep 35
+skinparam ranksep 95
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.8
+  FontColor #000000
+  FontSize 14
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.6
+  FontColor #000000
+  FontSize 13
+}
+
+skinparam arrow {
+  Color #000000
+  Thickness 1.4
+  FontColor #000000
+  FontSize 12
+}
+
+actor "Người bán" as NB
+actor "Quản trị viên" as QTV
+
+usecase "Quản lý sản phẩm" as MAIN
+
+usecase "Quản lý sản phẩm của shop\n(Thêm / Sửa / Ẩn / Xóa)" as SUB1
+usecase "Cập nhật ảnh & tồn kho" as SUB2
+usecase "Quản lý danh mục 2 cấp" as SUB3
+usecase "Kiểm duyệt sản phẩm\n(Khóa / Mở khóa)" as SUB4
+
+NB --> MAIN
+QTV --> MAIN
+
+MAIN <.. SUB1 : <<extend>>
+MAIN <.. SUB2 : <<extend>>
+MAIN <.. SUB3 : <<extend>>
+MAIN <.. SUB4 : <<extend>>
+@enduml

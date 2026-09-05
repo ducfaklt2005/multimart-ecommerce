@@ -1,0 +1,47 @@
+@startuml UC05_MuaHang
+left to right direction
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam nodesep 35
+skinparam ranksep 95
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.8
+  FontColor #000000
+  FontSize 14
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.6
+  FontColor #000000
+  FontSize 13
+}
+
+skinparam arrow {
+  Color #000000
+  Thickness 1.4
+  FontColor #000000
+  FontSize 12
+}
+
+actor "Khách hàng" as KH
+
+usecase "Mua hàng" as MAIN
+
+usecase "Quản lý giỏ hàng\n(Thêm / Sửa / Xóa)" as SUB1
+usecase "Đặt hàng\n(tách đơn theo shop)" as SUB2
+usecase "Áp mã giảm giá\n(shop / toàn sàn)" as SUB3
+usecase "Thanh toán trực tuyến\n(cổng MultiPay)" as SUB4
+
+KH --> MAIN
+
+MAIN ..> SUB1 : <<include>>
+MAIN ..> SUB2 : <<include>>
+MAIN <.. SUB3 : <<extend>>
+MAIN <.. SUB4 : <<extend>>
+@enduml

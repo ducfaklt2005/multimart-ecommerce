@@ -1,0 +1,51 @@
+@startuml UC04_QuanLyShop
+left to right direction
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam nodesep 35
+skinparam ranksep 95
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.8
+  FontColor #000000
+  FontSize 14
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.6
+  FontColor #000000
+  FontSize 13
+}
+
+skinparam arrow {
+  Color #000000
+  Thickness 1.4
+  FontColor #000000
+  FontSize 12
+}
+
+actor "Khách hàng" as KH
+actor "Người bán" as NB
+actor "Quản trị viên" as QTV
+
+usecase "Quản lý shop" as MAIN
+
+usecase "Đăng ký mở shop" as SUB1
+usecase "Cài đặt thông tin shop\n& ngân hàng" as SUB2
+usecase "Duyệt / từ chối\nhồ sơ mở shop" as SUB3
+usecase "Tạm khóa / mở khóa shop" as SUB4
+
+KH --> MAIN
+NB --> MAIN
+QTV --> MAIN
+
+MAIN <.. SUB1 : <<extend>>
+MAIN <.. SUB2 : <<extend>>
+MAIN <.. SUB3 : <<extend>>
+MAIN <.. SUB4 : <<extend>>
+@enduml

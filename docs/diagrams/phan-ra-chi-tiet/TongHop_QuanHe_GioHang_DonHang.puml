@@ -1,0 +1,46 @@
+@startuml TongHop_QuanHe_GioHang_DonHang
+left to right direction
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam nodesep 32
+skinparam ranksep 90
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.8
+  FontColor #000000
+  FontSize 14
+}
+
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 1.6
+  FontColor #000000
+  FontSize 13
+}
+
+skinparam arrow {
+  Color #000000
+  Thickness 1.4
+  FontColor #000000
+  FontSize 12
+}
+
+actor "Khách hàng" as KH
+usecase "Quản lý giỏ hàng\n(UC_12)" as UC_GIO_HANG
+usecase "Quản lý đơn mua\n(UC_15)" as UC_DON_HANG
+usecase "Xem chi tiết sản phẩm\n(UC_08)" as UC_XEM_SP
+usecase "Hủy đơn hàng\n(Hoàn tiền về ví)" as UC_HUY_DON
+usecase "Đặt hàng & Thanh toán\n(UC_13)" as UC_DAT_HANG
+usecase "Đánh giá sản phẩm\n(UC_16)" as UC_DANH_GIA
+KH --> UC_GIO_HANG
+KH --> UC_DON_HANG
+UC_GIO_HANG ..> UC_XEM_SP : <<extend>>
+UC_GIO_HANG ..> UC_DAT_HANG : <<extend>>
+UC_DON_HANG ..> UC_XEM_SP : <<extend>>
+UC_DON_HANG ..> UC_HUY_DON : <<extend>>
+UC_DON_HANG ..> UC_DANH_GIA : <<extend>>
+@enduml
