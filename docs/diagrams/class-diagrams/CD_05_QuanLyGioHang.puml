@@ -1,0 +1,70 @@
+@startuml CD_05_QuanLyGioHang
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Quản lý Giỏ hàng
+
+class CartController <<Controller>> {
+  - cartService: CartService
+  + viewCart(user: User, model: Model): String
+  + add(user: User, productId: Long, qty: int): String
+  + update(user: User, itemId: Long, qty: int): String
+  + remove(user: User, itemId: Long): String
+}
+
+class CartView <<DTO>> {
+  - groups: List<ShopGroup>
+  - totalItems: int
+  - subtotal: BigDecimal
+  + isEmpty(): boolean
+}
+
+class CartService <<Service>> {
+  - cartItemRepository: CartItemRepository
+  - productRepository: ProductRepository
+  + add(user: User, productId: Long, qty: int): CartItem
+  + updateQuantity(user: User, itemId: Long, qty: int): void
+  + remove(user: User, itemId: Long): void
+  + clear(user: User): void
+  + view(user: User): CartView
+}
+
+class Product <<Entity>> {
+  - id: Long
+  - name: String
+  - price: BigDecimal
+  - salePrice: BigDecimal
+  - stock: int
+  - status: ProductStatus
+  + getEffectivePrice(): BigDecimal
+  + isInStock(): boolean
+}
+
+class CartItemRepository <<Repository>> {
+  + findCart(user: User): List<CartItem>
+  + findByUserAndProduct(u: User, p: Product): Optional<CartItem>
+  + clearCart(user: User): void
+}
+
+class CartItem <<Entity>> {
+  - id: Long
+  - user: User
+  - product: Product
+  - quantity: int
+  + getLineTotal(): BigDecimal
+}
+
+CartController ..> CartView : hiển thị CartView
+CartController --> CartService : gọi nghiệp vụ giỏ
+CartService ..> CartView : tổng hợp theo Shop
+CartService ..> Product : kiểm tra tồn kho
+CartService --> CartItemRepository : lưu / xóa CartItem
+CartItemRepository ..> CartItem : quản lý CartItem
+Product "1" --> "0..*" CartItem : tham chiếu SP
+@enduml

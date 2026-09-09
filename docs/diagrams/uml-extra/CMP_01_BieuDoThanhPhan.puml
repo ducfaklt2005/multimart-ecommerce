@@ -1,0 +1,111 @@
+@startuml CMP_01_BieuDoThanhPhan
+!theme plain
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam roundcorner 0
+skinparam linetype ortho
+
+skinparam ArrowColor #1E293B
+skinparam ArrowThickness 1.3
+skinparam ArrowFontColor #0F172A
+skinparam ArrowFontSize 10
+
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #475569
+    BorderThickness 1.3
+    FontColor #0F172A
+    FontStyle bold
+    FontSize 12
+}
+
+skinparam component {
+    BackgroundColor #FFFFFF
+    BorderColor #334155
+    BorderThickness 1.2
+    FontColor #0F172A
+    FontSize 11
+}
+
+skinparam database {
+    BackgroundColor #EFF6FF
+    BorderColor #1D4ED8
+    BorderThickness 1.3
+    FontColor #1E3A8A
+    FontSize 11
+}
+
+skinparam folder {
+    BackgroundColor #F1F5F9
+    BorderColor #475569
+    BorderThickness 1.2
+    FontColor #0F172A
+    FontSize 11
+}
+
+left to right direction
+title BIỂU ĐỒ THÀNH PHẦN (COMPONENT DIAGRAM) - HỆ THỐNG MULTIMART
+
+package "Tầng Giao diện (Presentation Layer)" as pkg_ui {
+  [Storefront Templates\n(Thymeleaf + Bootstrap 5)] as UI_Store
+  [Seller Portal Templates\n(Thymeleaf + Chart.js)] as UI_Seller
+  [Admin Portal Templates\n(Thymeleaf + Chart.js)] as UI_Admin
+  [Client AJAX Scripts\n(Fetch API / Vanilla JS)] as UI_JS
+}
+
+package "Tầng Điều khiển & Bảo mật (Web & Security Layer)" as pkg_ctrl {
+  [Spring Security Filter\n(RBAC, CSRF, BCrypt)] as SecComp
+  [Store Web Controllers\n(Home, Product, Cart, Checkout)] as Ctrl_Store
+  [Seller Web Controllers\n(Dashboard, Product, Order, Payout)] as Ctrl_Seller
+  [Admin Web Controllers\n(Dashboard, Shop, User, Settings)] as Ctrl_Admin
+  [REST API Controllers\n(CartApi, WishlistApi, SearchApi)] as Ctrl_Api
+}
+
+package "Tầng Nghiệp vụ (Business Service Layer)" as pkg_svc {
+  [Order & Checkout Services\n(Tách đơn, Tồn kho, Phí ship)] as Svc_Order
+  [Wallet & Payout Services\n(Ví khách, Ví shop, Rút tiền)] as Svc_Wallet
+  [Catalog & Shop Services\n(Product, Shop, Category)] as Svc_Catalog
+  [Promo & Review Services\n(Voucher, Banner, Review)] as Svc_Promo
+}
+
+package "Tầng Dữ liệu (Persistence Layer)" as pkg_repo {
+  [Spring Data JPA Repositories\n(18 Repositories + Locking)] as Repo_JPA
+  [Domain JPA Entities\n(20 Entities + 11 Enums)] as Model_JPA
+}
+
+database "MySQL 8.4 Server\n(multimart_db: 20 Bảng 3NF)" as MySQL
+folder "Lưu trữ File cục bộ\n(/uploads/**)" as FileSys
+
+UI_Store --> SecComp
+UI_Seller --> SecComp
+UI_Admin --> SecComp
+UI_JS --> SecComp
+
+SecComp --> Ctrl_Store
+SecComp --> Ctrl_Seller
+SecComp --> Ctrl_Admin
+SecComp --> Ctrl_Api
+
+Ctrl_Store --> Svc_Order
+Ctrl_Store --> Svc_Wallet
+Ctrl_Store --> Svc_Catalog
+Ctrl_Seller --> Svc_Order
+Ctrl_Seller --> Svc_Wallet
+Ctrl_Seller --> Svc_Catalog
+Ctrl_Admin --> Svc_Catalog
+Ctrl_Admin --> Svc_Wallet
+Ctrl_Admin --> Svc_Promo
+Ctrl_Api --> Svc_Catalog
+Ctrl_Api --> Svc_Order
+
+Svc_Order --> Repo_JPA
+Svc_Wallet --> Repo_JPA
+Svc_Catalog --> Repo_JPA
+Svc_Promo --> Repo_JPA
+Svc_Catalog --> FileSys : Lưu ảnh SP
+
+Repo_JPA --> Model_JPA
+Repo_JPA --> MySQL : JDBC / HikariCP
+
+@enduml

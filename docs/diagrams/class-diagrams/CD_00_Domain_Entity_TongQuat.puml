@@ -1,0 +1,204 @@
+@startuml CD_00_Domain_Entity_TongQuat
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp Thực thể tổng quát Hệ thống MultiMart (Domain Model)
+
+class Address <<Entity>> {
+  - id: Long
+  - recipientName: String
+  - phone: String
+  - province: String
+  - ward: String
+  - detail: String
+  - defaultAddress: boolean
+  + getFullAddress(): String
+}
+
+class User <<Entity>> {
+  - id: Long
+  - email: String
+  - password: String
+  - fullName: String
+  - phone: String
+  - avatar: String
+  - enabled: boolean
+  - walletBalance: BigDecimal
+  - roles: Set<Role>
+  + hasRole(role: Role): boolean
+  + isAdmin(): boolean
+  + isSeller(): boolean
+}
+
+class CustomerWalletTransaction <<Entity>> {
+  - id: Long
+  - type: CustomerWalletTxType
+  - amount: BigDecimal
+  - balanceAfter: BigDecimal
+  - bankName: String
+  - bankAccount: String
+  - reference: String
+}
+
+class Notification <<Entity>> {
+  - id: Long
+  - type: NotificationType
+  - title: String
+  - message: String
+  - linkUrl: String
+  - readFlag: boolean
+}
+
+class CartItem <<Entity>> {
+  - id: Long
+  - quantity: int
+  + getLineTotal(): BigDecimal
+}
+
+class Shop <<Entity>> {
+  - id: Long
+  - name: String
+  - slug: String
+  - status: ShopStatus
+  - rating: double
+  - followerCount: int
+  - productCount: int
+  - soldCount: long
+  - balance: BigDecimal
+  - bankName: String
+  - bankAccountNumber: String
+  + isActive(): boolean
+}
+
+class WalletTransaction <<Entity>> {
+  - id: Long
+  - type: WalletTxType
+  - amount: BigDecimal
+  - balanceAfter: BigDecimal
+  - description: String
+  - reference: String
+}
+
+class Payout <<Entity>> {
+  - id: Long
+  - amount: BigDecimal
+  - bankName: String
+  - bankAccountNumber: String
+  - status: PayoutStatus
+  - processedAt: LocalDateTime
+  + getCode(): String
+}
+
+class Category <<Entity>> {
+  - id: Long
+  - name: String
+  - slug: String
+  - parent: Category
+  - sortOrder: int
+  - active: boolean
+  + isRoot(): boolean
+  + getFullName(): String
+}
+
+class Product <<Entity>> {
+  - id: Long
+  - name: String
+  - slug: String
+  - price: BigDecimal
+  - salePrice: BigDecimal
+  - stock: int
+  - status: ProductStatus
+  - soldCount: long
+  - avgRating: double
+  + getEffectivePrice(): BigDecimal
+  + isPurchasable(): boolean
+}
+
+class Order <<Entity>> {
+  - id: Long
+  - code: String
+  - checkoutGroup: String
+  - status: OrderStatus
+  - paymentMethod: PaymentMethod
+  - paymentStatus: PaymentStatus
+  - subtotal: BigDecimal
+  - shippingFee: BigDecimal
+  - discount: BigDecimal
+  - total: BigDecimal
+  - commissionAmount: BigDecimal
+  - sellerEarnings: BigDecimal
+  + addItem(item: OrderItem): void
+  + addHistory(st, note, actor): void
+}
+
+class Voucher <<Entity>> {
+  - id: Long
+  - code: String
+  - discountType: DiscountType
+  - discountValue: BigDecimal
+  - maxDiscount: BigDecimal
+  - minOrderValue: BigDecimal
+  - quantity: int
+  - usedCount: int
+  + isPlatform(): boolean
+  + computeDiscount(base): BigDecimal
+}
+
+class Review <<Entity>> {
+  - id: Long
+  - order: Order
+  - rating: int
+  - comment: String
+  - sellerReply: String
+  - repliedAt: LocalDateTime
+  + hasReply(): boolean
+}
+
+class ProductImage <<Entity>> {
+  - id: Long
+  - url: String
+  - sortOrder: int
+}
+
+class OrderItem <<Entity>> {
+  - id: Long
+  - productName: String
+  - unitPrice: BigDecimal
+  - quantity: int
+  - lineTotal: BigDecimal
+  - reviewed: boolean
+}
+
+class OrderStatusHistory <<Entity>> {
+  - id: Long
+  - status: OrderStatus
+  - note: String
+  - actor: String
+  - createdAt: LocalDateTime
+}
+
+User "1" *--> "0..*" Address : sở hữu
+User "1" *--> "0..*" CustomerWalletTransaction : giao dịch ví
+CustomerWalletTransaction --> "0..*" Notification : kích hoạt TB
+User "1" *--> "0..*" CartItem : giỏ hàng
+User "1" --> "0..1" Shop : làm chủ (owner)
+Shop "1" *--> "0..*" WalletTransaction : biến động ví
+WalletTransaction "0..*" --> "0..1" Payout : tham chiếu rút tiền
+CartItem "0..*" --> "1" Product : chọn mua
+Shop "1" *--> "0..*" Product : đăng bán
+Shop "1" --> "0..*" Order : tiếp nhận đơn
+Shop "0..1" o--> "0..*" Voucher : phát hành
+Category "1" o--> "0..*" Product : phân loại
+Voucher "0..1" --> "0..*" Order : áp dụng mã
+Product "1" *--> "0..*" Review : nhận đánh giá
+Product "1" *--> "1..*" ProductImage : thư viện ảnh
+Product "1" --> "0..*" OrderItem : snapshot SP
+Order "1" *--> "1..*" OrderItem : chứa dòng SP
+Order "1" *--> "1..*" OrderStatusHistory : lịch sử đơn
+@enduml

@@ -1,0 +1,70 @@
+@startuml CD_11_XuLyDonHangShop
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Người bán Xử lý đơn hàng & Tất toán doanh thu
+
+class SellerOrderController <<Controller>> {
+  - orderService: OrderService
+  + list(status: OrderStatus, kw: String, model: Model): String
+  + confirm(code: String, ra: RedirectAttributes): String
+  + ship(code: String, ra: RedirectAttributes): String
+  + deliver(code: String, ra: RedirectAttributes): String
+  + cancel(code: String, reason: String, ra: RedirectAttributes): String
+}
+
+class WalletService <<Service>> {
+  - walletTransactionRepository: WalletTransactionRepository
+  - shopRepository: ShopRepository
+  + credit(shop: Shop, type: WalletTxType, amt: BigDecimal, desc, ref): WalletTransaction
+}
+
+class OrderService <<Service>> {
+  - orderRepository: OrderRepository
+  - walletService: WalletService
+  - notificationService: NotificationService
+  + confirm(code: String, shop: Shop): void
+  + ship(code: String, shop: Shop): void
+  + deliver(code: String, shop: Shop): void
+  + cancelBySeller(code: String, shop: Shop, reason: String): void
+  - complete(order: Order, actor: String): void
+}
+
+class Shop <<Entity>> {
+  - id: Long
+  - name: String
+  - soldCount: long
+  - balance: BigDecimal
+}
+
+class OrderRepository <<Repository>> {
+  + findByCodeAndShop(code: String, shop: Shop): Optional<Order>
+  + findByShop(shop: Shop, st: OrderStatus, kw: String, p: Pageable): Page<Order>
+}
+
+class Order <<Entity>> {
+  - id: Long
+  - code: String
+  - status: OrderStatus
+  - paymentStatus: PaymentStatus
+  - total: BigDecimal
+  - commissionAmount: BigDecimal
+  - sellerEarnings: BigDecimal
+  + canConfirm(): boolean
+  + canShip(): boolean
+  + canDeliver(): boolean
+}
+
+SellerOrderController --> OrderService : điều phối trạng thái đơn
+OrderService --> WalletService : cộng doanh thu Ví Shop
+WalletService ..> Shop : tăng balance Shop
+OrderService --> OrderRepository : truy vấn & lưu đơn
+OrderRepository ..> Order : quản lý Order
+Shop "1" --> "0..*" Order : thuộc gian hàng
+@enduml

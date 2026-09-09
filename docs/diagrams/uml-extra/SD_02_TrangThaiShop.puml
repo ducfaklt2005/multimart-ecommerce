@@ -1,0 +1,36 @@
+@startuml SD_02_TrangThaiShop
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam ArrowColor #1F4E78
+skinparam ArrowThickness 1.4
+skinparam BorderColor #1F4E78
+skinparam BackgroundColor #FFFFFF
+
+skinparam state {
+  BackgroundColor #F4F8FB
+  BorderColor #1F4E78
+  BorderThickness 1.5
+}
+title Biểu đồ trạng thái Gian hàng (ShopStatus)
+
+[*] --> PENDING : Khách hàng gửi hồ sơ\nĐăng ký mở Shop (/seller/register)
+
+state "PENDING (Chờ xét duyệt)" as PENDING
+PENDING : Hồ sơ gian hàng chờ Quản trị viên thẩm định
+
+state "ACTIVE (Đang hoạt động)" as ACTIVE
+ACTIVE : Cấp quyền ROLE_SELLER (PrincipalRefreshFilter)\nCho phép đăng sản phẩm, xử lý đơn & rút tiền
+
+state "REJECTED (Từ chối)" as REJECTED
+REJECTED : Hồ sơ không hợp lệ\nGửi thông báo lý do từ chối
+
+state "SUSPENDED (Tạm khóa)" as SUSPENDED
+SUSPENDED : Vi phạm chính sách sàn\nẨn sản phẩm & tạm ngưng bán hàng
+
+PENDING --> ACTIVE : Quản trị viên phê duyệt\n(approveShop)
+PENDING --> REJECTED : Quản trị viên từ chối\n(rejectShop)
+ACTIVE --> SUSPENDED : Quản trị viên tạm khóa\n(suspendShop)
+SUSPENDED --> ACTIVE : Quản trị viên mở khóa\n(activateShop)
+REJECTED --> [*]
+@enduml

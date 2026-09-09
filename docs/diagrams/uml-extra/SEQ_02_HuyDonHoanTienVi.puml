@@ -1,0 +1,103 @@
+@startuml SEQ_02_HuyDonHoanTienVi
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam ArrowColor #1E293B
+skinparam ArrowThickness 1.3
+skinparam BorderColor #1E293B
+skinparam BackgroundColor #FFFFFF
+
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #1E293B
+  ParticipantBorderThickness 1.5
+  ParticipantFontSize 12
+  ParticipantFontStyle bold
+  
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #1E293B
+  ActorBorderThickness 1.5
+  
+  LifeLineBackgroundColor #F1F5F9
+  LifeLineBorderColor #334155
+  LifeLineBorderThickness 1.2
+  
+  GroupBackgroundColor #F8FAFC
+  GroupBorderColor #475569
+  GroupBorderThickness 1.2
+  GroupHeaderFontSize 11
+  GroupFontStyle bold
+}
+
+autonumber 1 "<b>[00]</b>"
+title Biểu đồ tuần tự: Hủy đơn hàng & Hoàn tiền tự động về Ví MultiMart
+
+actor "Khách hàng" as KH
+boundary "OrderController" as Ctrl
+control "OrderService" as OrdSvc
+control "CustomerWalletService" as WalSvc
+control "NotificationService" as NotiSvc
+entity "OrderRepository" as OrdRepo
+entity "ProductRepository" as ProdRepo
+database "MySQL 8" as DB
+
+KH -> Ctrl : POST /orders/{code}/cancel (reason)
+activate Ctrl
+
+Ctrl -> OrdSvc : cancelByCustomer(user, orderCode, reason)
+activate OrdSvc
+
+OrdSvc -> OrdRepo : findByCodeAndCustomer(orderCode, user)
+activate OrdRepo
+OrdRepo -> DB : SELECT * FROM orders WHERE code = ?
+activate DB
+DB --> OrdRepo : Trả về bản ghi Order
+deactivate DB
+OrdRepo --> OrdSvc : Trả về đối tượng Order
+deactivate OrdRepo
+
+OrdSvc -> OrdSvc : Kiểm tra trạng thái đơn == PENDING
+
+loop Với mỗi OrderItem trong đơn hàng
+    OrdSvc -> ProdRepo : restoreStock(productId, quantity)
+    activate ProdRepo
+    ProdRepo -> DB : UPDATE products SET stock = stock + quantity WHERE id = ?
+    activate DB
+    DB --> ProdRepo : Cập nhật hoàn kho thành công
+    deactivate DB
+    ProdRepo --> OrdSvc : Xác nhận đã hoàn tồn kho
+    deactivate ProdRepo
+end
+
+alt Đơn hàng đã thanh toán trước (PaymentStatus == PAID qua Ví hoặc QR VietPay)
+    OrdSvc -> WalSvc : refundOrder(customer, order.totalAmount, order.code)
+    activate WalSvc
+    WalSvc -> DB : UPDATE wallets SET balance = balance + totalAmount\nINSERT INTO customer_wallet_transactions (type = REFUND)
+    activate DB
+    DB --> WalSvc : Hoàn tiền vào ví thành công
+    deactivate DB
+    WalSvc --> OrdSvc : Xác nhận hoàn tiền thành công
+    deactivate WalSvc
+    OrdSvc -> OrdSvc : Cập nhật PaymentStatus = REFUNDED
+end
+
+OrdSvc -> OrdRepo : updateOrderStatus(order, CANCELLED)
+activate OrdRepo
+OrdRepo -> DB : UPDATE orders SET status = 'CANCELLED'\nINSERT INTO order_status_history
+activate DB
+DB --> OrdRepo : Cập nhật hủy đơn thành công
+deactivate DB
+OrdRepo --> OrdSvc : Xác nhận đã hủy đơn hàng
+deactivate OrdRepo
+
+OrdSvc -> NotiSvc : sendCancelNotification(user, message)
+activate NotiSvc
+NotiSvc --> OrdSvc : Đã gửi thông báo
+deactivate NotiSvc
+
+OrdSvc --> Ctrl : Hoàn tất quy trình hủy đơn
+deactivate OrdSvc
+
+Ctrl --> KH : Redirect /orders/{code} (Thông báo hủy đơn & hoàn tiền thành công)
+deactivate Ctrl
+@enduml

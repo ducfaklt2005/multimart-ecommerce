@@ -1,0 +1,61 @@
+@startuml CD_02_DangNhap
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Đăng nhập & Điều hướng phân quyền
+
+class AuthController <<Controller>> {
+  - userService: UserService
+  + login(): String
+}
+
+class LoginSuccessHandler <<Service>> {
+  - userRepository: UserRepository
+  + onAuthenticationSuccess(req, res, auth): void
+}
+
+class CustomUserDetailsService <<Service>> {
+  - userRepository: UserRepository
+  + loadUserByUsername(email: String): UserDetails
+}
+
+class CustomUserDetails <<DTO>> {
+  - id: Long
+  - email: String
+  - password: String
+  - fullName: String
+  - enabled: boolean
+  - authorities: Collection<GrantedAuthority>
+  + getAuthorities(): Collection<GrantedAuthority>
+  + isEnabled(): boolean
+}
+
+class UserRepository <<Repository>> {
+  + findByEmailIgnoreCase(email: String): Optional<User>
+  + updateLastLogin(id: Long, time: LocalDateTime): void
+}
+
+class User <<Entity>> {
+  - id: Long
+  - email: String
+  - password: String
+  - enabled: boolean
+  - roles: Set<Role>
+  - lastLoginAt: LocalDateTime
+  + isAdmin(): boolean
+  + isSeller(): boolean
+}
+
+AuthController ..> CustomUserDetailsService : ủy quyền xác thực
+LoginSuccessHandler ..> CustomUserDetails : kiểm tra Role
+CustomUserDetailsService ..> CustomUserDetails : khởi tạo «create»
+CustomUserDetailsService --> UserRepository : tra cứu Email
+UserRepository ..> User : truy vấn User
+CustomUserDetails --> User : ánh xạ từ User
+@enduml

@@ -1,0 +1,53 @@
+@startuml AD_05_QuanLyGioHang
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.5
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1.3
+skinparam DiamondBackgroundColor #FFFFFF
+skinparam DiamondBorderColor #000000
+skinparam DiamondBorderThickness 1.5
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneBorderThickness 1.5
+skinparam SwimlaneTitleFontStyle bold
+skinparam SwimlaneTitleFontSize 14
+skinparam titleFontSize 16
+skinparam titleFontStyle bold
+skinparam titleBorderColor #000000
+skinparam titleBorderThickness 1.6
+skinparam titleBackgroundColor #FFFFFF
+
+title Quản lý giỏ hàng
+
+|Người dùng|
+start
+:Chọn sản phẩm và số lượng;
+:Nhấn thêm vào giỏ hàng;
+|Hệ thống|
+if () then ([tồn kho không đủ])
+  :Hiển thị thông báo hết hàng;
+else ([còn hàng])
+  :Trừ số lượng tồn kho khả dụng;
+  :Lưu sản phẩm vào giỏ hàng;
+  :Hiển thị thông báo thêm thành công;
+  |Người dùng|
+  :Mở trang giỏ hàng;
+  |Hệ thống|
+  :Hiển thị danh sách giỏ hàng;
+  |Người dùng|
+  if () then ([cập nhật số lượng hoặc xóa])
+    :Thực hiện thay đổi trong giỏ;
+    |Hệ thống|
+    :Cập nhật tồn kho và tính lại tiền;
+  else ([tiến hành đặt hàng])
+    |Hệ thống|
+    :Điều hướng sang trang thanh toán;
+  endif
+endif
+
+|Hệ thống|
+stop
+@enduml

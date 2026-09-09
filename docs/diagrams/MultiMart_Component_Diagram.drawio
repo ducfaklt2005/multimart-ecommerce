@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.7.17" type="device">
+  <diagram id="CMP_MultiMart" name="Hình 3.51 Biểu đồ thành phần">
+    <mxGraphModel dx="1200" dy="750" grid="1" gridSize="10" guides="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="680" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Package 1: Presentation Layer -->
+        <mxCell id="pkg_ui" value="Tầng Giao diện (Presentation Layer)" style="shape=folder;fontStyle=1;tabWidth=200;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="220" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_ui_store" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Storefront Web UI&lt;/b&gt;&#xa;(Thymeleaf + Bootstrap 5)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_ui">
+          <mxGeometry x="20" y="50" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_ui_seller" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Seller Portal UI&lt;/b&gt;&#xa;(Thymeleaf + Chart.js)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_ui">
+          <mxGeometry x="20" y="140" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_ui_admin" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Admin Portal UI&lt;/b&gt;&#xa;(Thymeleaf + Chart.js)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_ui">
+          <mxGeometry x="20" y="230" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_ui_ajax" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Client AJAX Scripts&lt;/b&gt;&#xa;(Fetch API + Vanilla JS)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_ui">
+          <mxGeometry x="20" y="320" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Package 2: Controller & Security Layer -->
+        <mxCell id="pkg_ctrl" value="Tầng Điều khiển &amp; Bảo mật (Web &amp; Security)" style="shape=folder;fontStyle=1;tabWidth=250;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="230" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_sec" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Spring Security Filter&lt;/b&gt;&#xa;(BCrypt, CSRF, RBAC)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_ctrl">
+          <mxGeometry x="20" y="45" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_ctrl_store" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Store Controllers&lt;/b&gt;&#xa;(Home, Cart, Checkout)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_ctrl">
+          <mxGeometry x="20" y="120" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_ctrl_seller" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Seller Controllers&lt;/b&gt;&#xa;(Product, Order, Wallet)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_ctrl">
+          <mxGeometry x="20" y="195" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_ctrl_admin" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Admin Controllers&lt;/b&gt;&#xa;(Shop, User, Voucher, Payout)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_ctrl">
+          <mxGeometry x="20" y="270" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_ctrl_api" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;REST API Controllers&lt;/b&gt;&#xa;(CartApi, WishlistApi, Search)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_ctrl">
+          <mxGeometry x="20" y="345" width="190" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Package 3: Service Layer -->
+        <mxCell id="pkg_svc" value="Tầng Nghiệp vụ (Business Service Layer)" style="shape=folder;fontStyle=1;tabWidth=250;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="40" width="230" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_svc_order" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Order &amp; Checkout Services&lt;/b&gt;&#xa;(Tách đơn, Tồn kho, Phí ship)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_svc">
+          <mxGeometry x="20" y="50" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_svc_wallet" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Wallet &amp; Payout Services&lt;/b&gt;&#xa;(Ví MultiMart, Rút tiền)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_svc">
+          <mxGeometry x="20" y="140" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_svc_catalog" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Catalog &amp; Shop Services&lt;/b&gt;&#xa;(Product, Category, Shop)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_svc">
+          <mxGeometry x="20" y="230" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_svc_promo" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Promo &amp; Review Services&lt;/b&gt;&#xa;(Voucher sàn/shop, Banner)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_svc">
+          <mxGeometry x="20" y="320" width="190" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Package 4: Persistence Layer -->
+        <mxCell id="pkg_repo" value="Tầng Dữ liệu (Persistence Layer)" style="shape=folder;fontStyle=1;tabWidth=210;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;fillColor=#F8FAFC;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=13;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="840" y="40" width="220" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_repo" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Spring Data JPA&lt;/b&gt;&#xa;(18 Repositories + Locking)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_repo">
+          <mxGeometry x="20" y="55" width="180" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_model" value="&lt;&lt;component&gt;&gt;&#xa;&lt;b&gt;Domain Entities&lt;/b&gt;&#xa;(20 JPA Entities + Enums)" style="html=1;dropTarget=0;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="pkg_repo">
+          <mxGeometry x="20" y="145" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- External storage -->
+        <mxCell id="db_mysql" value="&lt;&lt;database&gt;&gt;&#xa;&lt;b&gt;MySQL 8.4 Server&lt;/b&gt;&#xa;(multimart_db: 20 Tables)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#EFF6FF;strokeColor=#1E293B;strokeWidth=1.5;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="865" y="310" width="170" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="folder_uploads" value="&lt;&lt;file storage&gt;&gt;&#xa;&lt;b&gt;Local Uploads&lt;/b&gt;&#xa;(/uploads/**)" style="shape=folder;tabWidth=60;tabHeight=18;tabPosition=left;html=1;boundedLbl=1;fillColor=#F1F5F9;strokeColor=#1E293B;strokeWidth=1.4;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="865" y="430" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Strict Straight Connectors (No curves, straight line segments) -->
+        <mxCell id="e_ui_ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=1.5;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_ui" target="pkg_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ctrl_svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=1.5;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_ctrl" target="pkg_svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_svc_repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=1.5;endArrow=open;endFill=0;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_svc" target="pkg_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_repo_db" value="JDBC / HikariCP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=1.5;endArrow=open;endFill=0;fontFamily=Arial;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_repo" target="db_mysql">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_svc_files" value="Lưu trữ ảnh SP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E293B;strokeWidth=1.5;endArrow=open;endFill=0;fontFamily=Arial;fontSize=11;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkg_svc" target="folder_uploads">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

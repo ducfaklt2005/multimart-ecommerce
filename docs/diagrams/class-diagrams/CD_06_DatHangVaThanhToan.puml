@@ -1,0 +1,95 @@
+@startuml CD_06_DatHangVaThanhToan
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Đặt hàng & Thanh toán (COD / Ví / VietPay QR)
+
+class CheckoutController <<Controller>> {
+  - checkoutService: CheckoutService
+  - addressService: AddressService
+  + checkoutPage(voucher: String, model: Model): String
+  + placeOrder(form: CheckoutForm, ra: RedirectAttributes): String
+}
+
+class PaymentController <<Controller>> {
+  - orderService: OrderService
+  + qrPaymentPage(group: String, model: Model): String
+  + confirmQrPayment(group: String): String
+  + cancelQrPayment(group: String): String
+}
+
+class CheckoutForm <<DTO>> {
+  - addressId: Long
+  - voucherCode: String
+  - paymentMethod: PaymentMethod
+  - notes: Map<Long, String>
+}
+
+class CheckoutService <<Service>> {
+  - cartService: CartService
+  - voucherService: VoucherService
+  - customerWalletService: CustomerWalletService
+  - productRepository: ProductRepository
+  - orderRepository: OrderRepository
+  + preview(user: User, voucherCode: String): CheckoutPreview
+  + placeOrder(user: User, form: CheckoutForm): List<Order>
+}
+
+class OrderService <<Service>> {
+  - orderRepository: OrderRepository
+  - customerWalletService: CustomerWalletService
+  + groupForCustomer(group: String, user: User): List<Order>
+  + payGroup(group: String, user: User): List<Order>
+  + cancelGroupPayment(group: String, user: User): void
+}
+
+class CustomerWalletService <<Service>> {
+  - txRepository: CustomerWalletTransactionRepository
+  - userRepository: UserRepository
+  + payOrder(user: User, amt: BigDecimal, desc: String, ref: String): CustomerWalletTransaction
+}
+
+class OrderRepository <<Repository>> {
+  + findByCheckoutGroupAndCustomerOrderByIdAsc(g, u): List<Order>
+  + save(order: Order): Order
+}
+
+class Order <<Entity>> {
+  - id: Long
+  - code: String
+  - checkoutGroup: String
+  - status: OrderStatus
+  - paymentMethod: PaymentMethod
+  - paymentStatus: PaymentStatus
+  - subtotal: BigDecimal
+  - shippingFee: BigDecimal
+  - discount: BigDecimal
+  - total: BigDecimal
+  + addItem(item: OrderItem): void
+  + isAwaitingOnlinePayment(): boolean
+}
+
+class OrderItem <<Entity>> {
+  - id: Long
+  - productName: String
+  - unitPrice: BigDecimal
+  - quantity: int
+  - lineTotal: BigDecimal
+}
+
+CheckoutController --> CheckoutService : tạo đơn hàng
+PaymentController --> OrderService : xử lý VietPay QR
+PaymentController ..> CheckoutForm : cấu hình PTTT
+CheckoutService ..> OrderService : đồng bộ nhóm đơn
+OrderService --> CustomerWalletService : thanh toán / hoàn Ví
+CheckoutService --> OrderRepository : lưu các đơn tách Shop
+OrderService ..> Order : cập nhật PAID
+OrderRepository ..> Order : quản lý Order
+Order "1" *--> "1..*" OrderItem : chứa dòng SP
+@enduml

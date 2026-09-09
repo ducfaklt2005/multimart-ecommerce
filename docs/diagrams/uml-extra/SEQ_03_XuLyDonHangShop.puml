@@ -1,0 +1,125 @@
+@startuml SEQ_03_XuLyDonHangShop
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam ArrowColor #1E293B
+skinparam ArrowThickness 1.3
+skinparam BorderColor #1E293B
+skinparam BackgroundColor #FFFFFF
+
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #1E293B
+  ParticipantBorderThickness 1.5
+  ParticipantFontSize 12
+  ParticipantFontStyle bold
+  
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #1E293B
+  ActorBorderThickness 1.5
+  
+  LifeLineBackgroundColor #F1F5F9
+  LifeLineBorderColor #334155
+  LifeLineBorderThickness 1.2
+  
+  GroupBackgroundColor #F8FAFC
+  GroupBorderColor #475569
+  GroupBorderThickness 1.2
+  GroupHeaderFontSize 11
+  GroupFontStyle bold
+}
+
+autonumber 1 "<b>[00]</b>"
+title Biểu đồ tuần tự: Người bán xử lý đơn hàng & Tất toán doanh thu Ví Shop
+
+actor "Người bán" as NB
+actor "Khách hàng" as KH
+boundary "SellerOrderController\n/ OrderController" as Ctrl
+control "OrderService" as OrdSvc
+control "WalletService" as ShopWalSvc
+entity "OrderRepository" as OrdRepo
+database "MySQL 8" as DB
+
+' Người bán xác nhận đơn
+NB -> Ctrl : POST /seller/orders/{code}/confirm
+activate Ctrl
+Ctrl -> OrdSvc : confirmOrder(seller, code)
+activate OrdSvc
+OrdSvc -> OrdRepo : updateStatus(code, CONFIRMED)
+activate OrdRepo
+OrdRepo -> DB : UPDATE orders SET status = 'CONFIRMED' WHERE code = ?
+activate DB
+DB --> OrdRepo : Cập nhật thành công
+deactivate DB
+OrdRepo --> OrdSvc : Xác nhận đã đổi trạng thái
+deactivate OrdRepo
+OrdSvc --> Ctrl : Đơn hàng đã xác nhận
+deactivate OrdSvc
+Ctrl --> NB : Thông báo đã xác nhận đơn
+deactivate Ctrl
+
+' Người bán bàn giao vận chuyển
+NB -> Ctrl : POST /seller/orders/{code}/ship
+activate Ctrl
+Ctrl -> OrdSvc : shipOrder(seller, code)
+activate OrdSvc
+OrdSvc -> OrdRepo : updateStatus(code, SHIPPING)
+activate OrdRepo
+OrdRepo -> DB : UPDATE orders SET status = 'SHIPPING' WHERE code = ?
+activate DB
+DB --> OrdRepo : Cập nhật thành công
+deactivate DB
+OrdRepo --> OrdSvc : Xác nhận đang giao hàng
+deactivate OrdRepo
+OrdSvc --> Ctrl : Đơn hàng đã giao cho ĐVVC
+deactivate OrdSvc
+Ctrl --> NB : Thông báo đang giao hàng
+deactivate Ctrl
+
+' Đơn vị vận chuyển giao thành công
+NB -> Ctrl : POST /seller/orders/{code}/deliver
+activate Ctrl
+Ctrl -> OrdSvc : deliverOrder(seller, code)
+activate OrdSvc
+OrdSvc -> OrdRepo : updateStatus(code, DELIVERED)
+activate OrdRepo
+OrdRepo -> DB : UPDATE orders SET status = 'DELIVERED' WHERE code = ?
+activate DB
+DB --> OrdRepo : Cập nhật thành công
+deactivate DB
+OrdRepo --> OrdSvc : Xác nhận giao hàng thành công
+deactivate OrdRepo
+OrdSvc --> Ctrl : Đã cập nhật giao thành công
+deactivate OrdSvc
+Ctrl --> NB : Thông báo đã giao hàng thành công
+deactivate Ctrl
+
+' Khách hàng xác nhận đã nhận hàng & tất toán ví Shop
+KH -> Ctrl : POST /orders/{code}/received
+activate Ctrl
+Ctrl -> OrdSvc : completeOrder(customer, code)
+activate OrdSvc
+
+OrdSvc -> ShopWalSvc : creditShopWallet(shopId, netRevenue)
+activate ShopWalSvc
+ShopWalSvc -> DB : UPDATE wallets SET balance = balance + netRevenue\nINSERT INTO wallet_transactions
+activate DB
+DB --> ShopWalSvc : Cộng doanh thu ví Shop thành công
+deactivate DB
+ShopWalSvc --> OrdSvc : Xác nhận đã cộng tiền ví Shop
+deactivate ShopWalSvc
+
+OrdSvc -> OrdRepo : updateStatus(code, COMPLETED)
+activate OrdRepo
+OrdRepo -> DB : UPDATE orders SET status = 'COMPLETED' WHERE code = ?
+activate DB
+DB --> OrdRepo : Cập nhật hoàn tất đơn hàng thành công
+deactivate DB
+OrdRepo --> OrdSvc : Xác nhận hoàn tất đơn hàng
+deactivate OrdRepo
+
+OrdSvc --> Ctrl : Hoàn tất đơn hàng & cộng doanh thu
+deactivate OrdSvc
+Ctrl --> KH : Redirect /orders/{code} (Đơn hoàn thành & Mở quyền Đánh giá)
+deactivate Ctrl
+@enduml

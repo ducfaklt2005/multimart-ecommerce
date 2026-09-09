@@ -1,0 +1,63 @@
+@startuml CD_03_DoiMatKhau
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Đổi mật khẩu & Quản lý Hồ sơ cá nhân
+
+class AccountController <<Controller>> {
+  - userService: UserService
+  + profile(model: Model): String
+  + updateProfile(form: ProfileForm, br: BindingResult): String
+  + changePassword(form: PasswordForm, br: BindingResult): String
+}
+
+class PasswordForm <<DTO>> {
+  - currentPassword: String
+  - newPassword: String
+  - confirmPassword: String
+  + isPasswordMatched(): boolean
+}
+
+class UserService <<Service>> {
+  - userRepository: UserRepository
+  - passwordEncoder: PasswordEncoder
+  - fileStorageService: FileStorageService
+  - notificationService: NotificationService
+  + getById(id: Long): User
+  + updateProfile(userId: Long, form: ProfileForm): User
+  + changePassword(userId: Long, form: PasswordForm): void
+}
+
+class ProfileForm <<DTO>> {
+  - fullName: String
+  - phone: String
+  - avatar: MultipartFile
+}
+
+class UserRepository <<Repository>> {
+  + findById(id: Long): Optional<User>
+  + save(user: User): User
+}
+
+class User <<Entity>> {
+  - id: Long
+  - email: String
+  - password: String
+  - fullName: String
+  - phone: String
+  - avatar: String
+}
+
+AccountController ..> PasswordForm : nhận form đổi MK
+AccountController --> UserService : gọi xử lý
+UserService ..> PasswordForm : kiểm tra MK
+UserService ..> ProfileForm : cập nhật hồ sơ
+UserService --> UserRepository : lưu thay đổi
+UserRepository ..> User : quản lý User
+@enduml

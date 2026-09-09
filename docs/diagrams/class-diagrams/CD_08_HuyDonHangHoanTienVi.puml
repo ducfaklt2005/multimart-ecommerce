@@ -1,0 +1,65 @@
+@startuml CD_08_HuyDonHangHoanTienVi
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Hủy đơn hàng & Hoàn tiền về Ví MultiMart
+
+class OrderController <<Controller>> {
+  - orderService: OrderService
+  + list(status: OrderStatus, page: int, model: Model): String
+  + detail(code: String, model: Model): String
+  + cancel(code: String, reason: String, ra: RedirectAttributes): String
+}
+
+class CustomerWalletService <<Service>> {
+  - txRepository: CustomerWalletTransactionRepository
+  - userRepository: UserRepository
+  + refundOrder(user: User, amt: BigDecimal, desc: String, ref: String): CustomerWalletTransaction
+}
+
+class OrderService <<Service>> {
+  - orderRepository: OrderRepository
+  - productRepository: ProductRepository
+  - customerWalletService: CustomerWalletService
+  - voucherService: VoucherService
+  + getForCustomer(code: String, user: User): Order
+  + cancelByCustomer(code: String, user: User, reason: String): void
+  - cancel(order: Order, reason: String, actor: String, by: String): void
+}
+
+class VoucherService <<Service>> {
+  - voucherRepository: VoucherRepository
+  + release(code: String): void
+}
+
+class OrderRepository <<Repository>> {
+  + findByCodeAndCustomer(code: String, u: User): Optional<Order>
+  + save(order: Order): Order
+}
+
+class Order <<Entity>> {
+  - id: Long
+  - code: String
+  - status: OrderStatus
+  - paymentStatus: PaymentStatus
+  - total: BigDecimal
+  - cancelReason: String
+  - cancelledAt: LocalDateTime
+  + canCustomerCancel(): boolean
+  + isPaid(): boolean
+  + addHistory(st: OrderStatus, note, actor): void
+}
+
+OrderController --> OrderService : yêu cầu hủy đơn
+OrderService --> CustomerWalletService : hoàn tiền 100% về Ví
+OrderService --> VoucherService : hoàn lượt Voucher
+OrderService --> OrderRepository : truy vấn & lưu đơn
+OrderRepository ..> Order : quản lý Order
+OrderService ..> Order : đổi CANCELLED & REFUNDED
+@enduml

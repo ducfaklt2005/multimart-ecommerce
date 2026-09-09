@@ -1,0 +1,50 @@
+@startuml SD_01_TrangThaiDonHang
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam ArrowColor #1F4E78
+skinparam ArrowThickness 1.4
+skinparam BorderColor #1F4E78
+skinparam BackgroundColor #FFFFFF
+
+skinparam state {
+  BackgroundColor #F4F8FB
+  BorderColor #1F4E78
+  BorderThickness 1.5
+  FontName "Arial"
+  FontSize 13
+}
+title Biểu đồ trạng thái vòng đời Đơn hàng (OrderStatus & PaymentStatus)
+
+[*] --> PENDING : Khách hàng đặt hàng\n(Tách đơn theo Shop, trừ tồn kho)
+
+state "PENDING (Chờ xác nhận)" as PENDING
+PENDING : - COD: PaymentStatus = UNPAID
+PENDING : - Ví MultiMart: PaymentStatus = PAID (đã trừ ví)
+PENDING : - QR VietPay: Chờ quét mã -> PAID
+
+state "CONFIRMED (Đã xác nhận)" as CONFIRMED
+CONFIRMED : Người bán kiểm tra đơn & đóng gói hàng hóa
+
+state "SHIPPING (Đang giao hàng)" as SHIPPING
+SHIPPING : Bàn giao kiện hàng cho đơn vị vận chuyển
+
+state "DELIVERED (Đã giao hàng)" as DELIVERED
+DELIVERED : Giao thành công cho Khách hàng\n(Đơn COD chuyển sang PAID)
+
+state "COMPLETED (Hoàn thành)" as COMPLETED
+COMPLETED : Khấu trừ hoa hồng sàn\nCộng doanh thu thực nhận vào Ví Shop\nMở quyền Đánh giá sản phẩm
+
+state "CANCELLED (Đã hủy)" as CANCELLED
+CANCELLED : Cộng hoàn lại tồn kho sản phẩm\nNếu đã PAID -> Tự động hoàn tiền 100% về Ví MultiMart (REFUNDED)
+
+PENDING --> CONFIRMED : Người bán xác nhận đơn\n[Đơn COD hoặc đã PAID]
+PENDING --> CANCELLED : Khách hàng hủy đơn /\nNgười bán từ chối /\nHủy thanh toán QR
+CONFIRMED --> SHIPPING : Người bán giao cho ĐVVC
+CONFIRMED --> CANCELLED : Người bán hủy đơn (hết hàng)
+SHIPPING --> DELIVERED : ĐVVC giao hàng thành công
+DELIVERED --> COMPLETED : Khách hàng nhấn "Đã nhận hàng"\nhoặc Tự động sau 7 ngày (Scheduler)
+
+COMPLETED --> [*]
+CANCELLED --> [*]
+@enduml

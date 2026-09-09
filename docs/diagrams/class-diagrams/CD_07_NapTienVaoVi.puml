@@ -1,0 +1,66 @@
+@startuml CD_07_NapTienVaoVi
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Quản lý Ví MultiMart & Nạp tiền vào Ví
+
+class AccountController <<Controller>> {
+  - customerWalletService: CustomerWalletService
+  + wallet(page: int, model: Model): String
+  + topUp(form: TopUpForm, br: BindingResult): String
+}
+
+class TopUpForm <<DTO>> {
+  - amount: BigDecimal
+  - bankName: String
+  - bankAccount: String
+}
+
+class CustomerWalletService <<Service>> {
+  - txRepository: CustomerWalletTransactionRepository
+  - userRepository: UserRepository
+  - notificationService: NotificationService
+  + topUp(user: User, form: TopUpForm): CustomerWalletTransaction
+  + payOrder(user: User, amt: BigDecimal, desc, ref): CustomerWalletTransaction
+  + refundOrder(user: User, amt: BigDecimal, desc, ref): CustomerWalletTransaction
+  + transactions(user: User, p: Pageable): Page<CustomerWalletTransaction>
+}
+
+class User <<Entity>> {
+  - id: Long
+  - fullName: String
+  - email: String
+  - walletBalance: BigDecimal
+}
+
+class CustomerWalletTransactionRepository <<Repository>> {
+  + findByUserOrderByIdDesc(u: User, p: Pageable): Page<CustomerWalletTransaction>
+  + sumByUserAndType(u: User, t: CustomerWalletTxType): BigDecimal
+  + save(tx: CustomerWalletTransaction): CustomerWalletTransaction
+}
+
+class CustomerWalletTransaction <<Entity>> {
+  - id: Long
+  - user: User
+  - type: CustomerWalletTxType
+  - amount: BigDecimal
+  - balanceAfter: BigDecimal
+  - bankName: String
+  - bankAccount: String
+  - reference: String
+}
+
+AccountController ..> TopUpForm : nhận TopUpForm
+AccountController --> CustomerWalletService : gọi nạp tiền Ví
+CustomerWalletService ..> TopUpForm : kiểm tra hạn mức
+CustomerWalletService ..> User : cộng walletBalance
+CustomerWalletService --> CustomerWalletTransactionRepository : lưu lịch sử giao dịch
+CustomerWalletTransactionRepository ..> CustomerWalletTransaction : quản lý giao dịch Ví
+User "1" *--> "0..*" CustomerWalletTransaction : sở hữu lịch sử Ví
+@enduml

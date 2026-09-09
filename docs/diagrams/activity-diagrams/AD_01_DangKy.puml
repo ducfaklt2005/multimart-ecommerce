@@ -1,0 +1,48 @@
+@startuml AD_01_DangKy
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.5
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1.3
+skinparam DiamondBackgroundColor #FFFFFF
+skinparam DiamondBorderColor #000000
+skinparam DiamondBorderThickness 1.5
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneBorderThickness 1.5
+skinparam SwimlaneTitleFontStyle bold
+skinparam SwimlaneTitleFontSize 14
+skinparam titleFontSize 16
+skinparam titleFontStyle bold
+skinparam titleBorderColor #000000
+skinparam titleBorderThickness 1.6
+skinparam titleBackgroundColor #FFFFFF
+
+title Đăng ký tài khoản
+
+|Người dùng|
+start
+:Chọn chức năng đăng ký;
+|Hệ thống|
+:Hiển thị biểu mẫu đăng ký;
+|Người dùng|
+:Nhập thông tin đăng ký;
+if () then ([huỷ])
+else ([xác nhận])
+  |Hệ thống|
+  if () then ([thông tin không hợp lệ / trùng email])
+    :Hiển thị thông báo lỗi;
+    -> [nhập lại];
+    :Hiển thị biểu mẫu đăng ký;
+  else ([hợp lệ])
+    :Lưu thông tin tài khoản;
+    :Tự động khởi tạo ví MultiMart;
+    :Hiển thị thông báo thành công;
+  endif
+endif
+
+|Hệ thống|
+stop
+@enduml

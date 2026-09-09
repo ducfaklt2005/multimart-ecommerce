@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.7.17" type="device">
+  <diagram id="DEP_MultiMart_V2" name="Hình 3.54 Biểu đồ triển khai MultiMart">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="580" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Hệ thống Sàn Thương mại điện tử MultiMart&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="330" y="10" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="frm_client" value="Client" style="shape=umlFrame;whiteSpace=wrap;html=1;width=72;height=24;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.3;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="24" y="52" width="345" height="315" as="geometry" />
+        </mxCell>
+        <mxCell id="node_client" value="&lt;b&gt;Client (Browser)&lt;/b&gt;&lt;br&gt;Google Chrome, Microsoft Edge, Safari, v.v.&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:8px;font-size:11px;&quot;&gt;- Duyệt sản phẩm, Tìm kiếm &amp;amp; Lọc, Xem Shop&lt;br&gt;- Giỏ hàng, Đặt hàng &amp;amp; Thanh toán (COD/Ví/QR)&lt;br&gt;- Kênh Người bán (Sản phẩm, Đơn hàng, Ví)&lt;br&gt;- Quản trị toàn sàn Admin &amp;amp; Biểu đồ Chart.js&lt;/div&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=12;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.3;fontFamily=Arial;fontSize=12;verticalAlign=top;" vertex="1" parent="frm_client">
+          <mxGeometry x="20" y="52" width="305" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="frm_server" value="Server" style="shape=umlFrame;whiteSpace=wrap;html=1;width=76;height=24;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.3;fontFamily=Arial;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="468" y="52" width="648" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="node_app" value="&lt;b&gt;Application Server (Spring Boot 3.5)&lt;/b&gt;&lt;br&gt;multimart-app (Java 21 - Embedded Tomcat 10)&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:8px;font-size:11px;&quot;&gt;- Render giao diện SSR (Thymeleaf + Bootstrap 5)&lt;br&gt;- Cung cấp REST API (/api/**) cho tác vụ AJAX&lt;br&gt;- Bảo mật Spring Security 6 (RBAC, BCrypt, CSRF)&lt;br&gt;- Nghiệp vụ: Checkout tách đơn, Ví, VietPay QR&lt;br&gt;- Tầng dữ liệu Spring Data JPA / Hibernate 6&lt;/div&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=12;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.3;fontFamily=Arial;fontSize=12;verticalAlign=top;" vertex="1" parent="frm_server">
+          <mxGeometry x="24" y="40" width="315" height="222" as="geometry" />
+        </mxCell>
+        <mxCell id="node_fs" value="&lt;b&gt;File Storage (/uploads)&lt;/b&gt;&lt;br&gt;Volume: multimart_uploads&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:8px;font-size:11px;&quot;&gt;- Lưu ảnh sản phẩm &amp;amp; gallery&lt;br&gt;- Lưu avatar &amp;amp; logo gian hàng&lt;br&gt;- Lưu ảnh banner trang chủ&lt;/div&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=12;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.3;fontFamily=Arial;fontSize=12;verticalAlign=top;" vertex="1" parent="frm_server">
+          <mxGeometry x="412" y="40" width="215" height="178" as="geometry" />
+        </mxCell>
+        <mxCell id="node_db" value="&lt;b&gt;Database Server (MySQL 8.4)&lt;/b&gt;&lt;br&gt;multimart (Container: multimart-mysql)&lt;hr size=&quot;1&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:8px;font-size:11px;&quot;&gt;- Quản trị CSDL quan hệ chuẩn 3NF gồm 20 bảng&lt;br&gt;- Lưu trữ bền vững qua Volume multimart_mysql_data&lt;br&gt;- Hỗ trợ khóa bi quan (FOR UPDATE) &amp;amp; UTF8MB4&lt;/div&gt;" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=12;fillColor=#ffffff;strokeColor=#111111;strokeWidth=1.3;fontFamily=Arial;fontSize=12;verticalAlign=top;" vertex="1" parent="frm_server">
+          <mxGeometry x="24" y="314" width="365" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c_s" value="HTTP/HTTPS&#xa;(Port 8080)" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#111111;strokeWidth=1.4;fontFamily=Arial;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="frm_client" target="frm_server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_fs" value="File I/O&#xa;(/app/uploads)" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#111111;strokeWidth=1.3;fontFamily=Arial;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="frm_server" source="node_app" target="node_fs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_db" value="MySQL Protocol / JDBC&#xa;(HikariCP - TCP 3306)" style="edgeStyle=none;rounded=0;html=1;endArrow=none;strokeColor=#111111;strokeWidth=1.3;fontFamily=Arial;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="frm_server" source="node_app" target="node_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,61 @@
+@startuml AD_07_NapTienVaoVi
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 13
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityBorderColor #000000
+skinparam ActivityBorderThickness 1.5
+skinparam ArrowColor #000000
+skinparam ArrowThickness 1.3
+skinparam DiamondBackgroundColor #FFFFFF
+skinparam DiamondBorderColor #000000
+skinparam DiamondBorderThickness 1.5
+skinparam SwimlaneBorderColor #000000
+skinparam SwimlaneBorderThickness 1.5
+skinparam SwimlaneTitleFontStyle bold
+skinparam SwimlaneTitleFontSize 14
+skinparam titleFontSize 16
+skinparam titleFontStyle bold
+skinparam titleBorderColor #000000
+skinparam titleBorderThickness 1.6
+skinparam titleBackgroundColor #FFFFFF
+
+title Nạp tiền vào ví
+
+|Người dùng|
+start
+:Mở trang Ví MultiMart;
+:Chọn chức năng nạp tiền;
+|Hệ thống|
+:Hiển thị biểu mẫu nạp tiền;
+|Người dùng|
+:Nhập số tiền và phương thức;
+if () then ([huỷ])
+else ([xác nhận nạp tiền])
+  |Hệ thống|
+  if () then ([số tiền < 10.000đ])
+    :Hiển thị thông báo lỗi số tiền;
+    -> [nhập lại];
+    :Hiển thị biểu mẫu nạp tiền;
+  else ([số tiền hợp lệ])
+    |Cổng thanh toán / Ngân hàng|
+    :Hiển thị cổng thanh toán và mã QR;
+    |Người dùng|
+    :Thực hiện xác nhận thanh toán;
+    |Cổng thanh toán / Ngân hàng|
+    if () then ([giao dịch thất bại])
+      :Gửi thông báo giao dịch thất bại;
+      |Hệ thống|
+      :Hiển thị thông báo lỗi nạp tiền;
+    else ([giao dịch thành công])
+      |Hệ thống|
+      :Cộng số dư vào Ví MultiMart;
+      :Lưu lịch sử giao dịch;
+      :Hiển thị thông báo nạp tiền thành công;
+    endif
+  endif
+endif
+
+|Hệ thống|
+stop
+@enduml

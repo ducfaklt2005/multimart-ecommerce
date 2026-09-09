@@ -1,0 +1,121 @@
+@startuml SEQ_01_DatHangVaThanhToan
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam ArrowColor #1E293B
+skinparam ArrowThickness 1.3
+skinparam BorderColor #1E293B
+skinparam BackgroundColor #FFFFFF
+
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #1E293B
+  ParticipantBorderThickness 1.5
+  ParticipantFontSize 12
+  ParticipantFontStyle bold
+  
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #1E293B
+  ActorBorderThickness 1.5
+  
+  LifeLineBackgroundColor #F1F5F9
+  LifeLineBorderColor #334155
+  LifeLineBorderThickness 1.2
+  
+  GroupBackgroundColor #F8FAFC
+  GroupBorderColor #475569
+  GroupBorderThickness 1.2
+  GroupHeaderFontSize 11
+  GroupFontStyle bold
+}
+
+autonumber 1 "<b>[00]</b>"
+title Biểu đồ tuần tự: Đặt hàng & Thanh toán (COD / Ví MultiMart / QR VietPay)
+
+actor "Khách hàng" as KH
+boundary "CheckoutController\n/ PaymentController" as Ctrl
+control "CheckoutService" as CkSvc
+control "CustomerWalletService" as WalSvc
+entity "ProductRepository" as ProdRepo
+entity "OrderRepository" as OrdRepo
+database "MySQL 8" as DB
+
+KH -> Ctrl : POST /checkout (addressId, voucherCode, paymentMethod)
+activate Ctrl
+
+Ctrl -> CkSvc : placeOrder(user, checkoutRequest)
+activate CkSvc
+
+' Bước kiểm tra tồn kho & khóa bi quan
+CkSvc -> ProdRepo : findByIdForUpdate(productId)
+activate ProdRepo
+ProdRepo -> DB : SELECT * FROM products WHERE id = ? FOR UPDATE
+activate DB
+DB --> ProdRepo : Trả về bản ghi Product
+deactivate DB
+ProdRepo --> CkSvc : Trả về đối tượng Product (đã khóa ghi)
+deactivate ProdRepo
+
+' Xử lý nghiệp vụ tại Service
+CkSvc -> CkSvc : Kiểm tra tồn kho khả dụng >= số lượng mua\nGom nhóm CartItem theo Shop, tính phí ship & áp dụng Voucher
+
+' Bước trừ tồn kho sản phẩm
+CkSvc -> ProdRepo : updateStock(productId, stock - qty)
+activate ProdRepo
+ProdRepo -> DB : UPDATE products SET stock = stock - qty WHERE id = ?
+activate DB
+DB --> ProdRepo : Cập nhật tồn kho thành công
+deactivate DB
+ProdRepo --> CkSvc : Xác nhận đã trừ tồn kho
+deactivate ProdRepo
+
+' Xử lý thanh toán theo từng phương thức
+alt Phương thức = WALLET (Ví MultiMart)
+    CkSvc -> WalSvc : payForCheckoutGroup(user, totalAmount, checkoutGroup)
+    activate WalSvc
+    WalSvc -> DB : UPDATE wallets SET balance = balance - totalAmount\nINSERT INTO customer_wallet_transactions
+    activate DB
+    DB --> WalSvc : Trừ ví & ghi log giao dịch thành công
+    deactivate DB
+    WalSvc --> CkSvc : PaymentStatus.PAID
+    deactivate WalSvc
+else Phương thức = COD (Thanh toán khi nhận hàng)
+    CkSvc -> CkSvc : Gán PaymentStatus.UNPAID
+else Phương thức = ONLINE (Mã QR VietPay)
+    CkSvc -> CkSvc : Gán PaymentStatus.UNPAID (Chờ quét QR VietPay)
+end
+
+' Lưu đơn hàng và xóa giỏ hàng
+CkSvc -> OrdRepo : saveAll(orders) & deleteCartItems(user)
+activate OrdRepo
+OrdRepo -> DB : INSERT INTO orders, order_items, order_status_history\nDELETE FROM cart_items WHERE user_id = ?
+activate DB
+DB --> OrdRepo : Lưu đơn hàng và xóa giỏ hàng thành công
+deactivate DB
+OrdRepo --> CkSvc : Trả về danh sách orders đã lưu
+deactivate OrdRepo
+
+' Trả kết quả về Controller
+CkSvc --> Ctrl : Trả về kết quả đặt hàng (checkoutGroup, orders)
+deactivate CkSvc
+
+' Điều hướng người dùng sau khi đặt hàng
+alt Phương thức = ONLINE (QR VietPay)
+    Ctrl --> KH : Redirect /payment/qr/{checkoutGroup} (Trang quét mã QR VietPay)
+    
+    KH -> Ctrl : POST /payment/{checkoutGroup}/confirm (Xác nhận đã chuyển khoản)
+    Ctrl -> OrdRepo : updatePaymentStatus(checkoutGroup, PAID)
+    activate OrdRepo
+    OrdRepo -> DB : UPDATE orders SET payment_status = 'PAID' WHERE checkout_group = ?
+    activate DB
+    DB --> OrdRepo : Cập nhật thanh toán thành công
+    deactivate DB
+    OrdRepo --> Ctrl : Xác nhận đơn hàng đã thanh toán
+    deactivate OrdRepo
+    Ctrl --> KH : Redirect /orders (Thông báo Đặt hàng & Thanh toán thành công)
+else Phương thức = COD hoặc WALLET
+    Ctrl --> KH : Redirect /orders (Thông báo Đặt hàng thành công)
+end
+
+deactivate Ctrl
+@enduml

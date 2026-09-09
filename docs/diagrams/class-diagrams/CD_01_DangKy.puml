@@ -1,0 +1,69 @@
+@startuml CD_01_DangKy
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Đăng ký tài khoản & Kích hoạt Ví MultiMart
+
+class AuthController <<Controller>> {
+  - userService: UserService
+  - securityContextRepository: SecurityContextRepository
+  + registerForm(model: Model): String
+  + register(form: RegisterForm, binding: BindingResult): String
+}
+
+class RegisterForm <<DTO>> {
+  - fullName: String
+  - email: String
+  - phone: String
+  - password: String
+  - confirmPassword: String
+  + isPasswordMatched(): boolean
+}
+
+class UserService <<Service>> {
+  - userRepository: UserRepository
+  - passwordEncoder: PasswordEncoder
+  - notificationService: NotificationService
+  + emailExists(email: String): boolean
+  + register(form: RegisterForm): User
+  + grantRole(user: User, role: Role): void
+}
+
+class NotificationService <<Service>> {
+  - notificationRepository: NotificationRepository
+  + notify(user: User, type: NotificationType, title: String, msg: String, url: String): void
+}
+
+class UserRepository <<Repository>> {
+  + existsByEmailIgnoreCase(email: String): boolean
+  + findByEmailIgnoreCase(email: String): Optional<User>
+  + save(user: User): User
+}
+
+class User <<Entity>> {
+  - id: Long
+  - email: String
+  - password: String
+  - fullName: String
+  - phone: String
+  - enabled: boolean = true
+  - walletBalance: BigDecimal = 0
+  - roles: Set<Role>
+  + hasRole(role: Role): boolean
+  + getInitials(): String
+}
+
+AuthController ..> RegisterForm : nhận dữ liệu «use»
+AuthController --> UserService : gọi xử lý
+UserService ..> RegisterForm : kiểm tra «validate»
+UserService --> NotificationService : gửi TB chào mừng
+UserService --> UserRepository : truy vấn & lưu
+UserRepository ..> User : quản lý «manage»
+NotificationService ..> User : gửi tới User
+@enduml

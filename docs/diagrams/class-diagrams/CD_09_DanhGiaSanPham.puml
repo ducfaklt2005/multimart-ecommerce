@@ -1,0 +1,68 @@
+@startuml CD_09_DanhGiaSanPham
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Đánh giá sản phẩm & Phản hồi của Người bán
+
+class OrderController <<Controller>> {
+  - reviewService: ReviewService
+  + review(code: String, form: ReviewForm, ra: RedirectAttributes): String
+}
+
+class ReviewForm <<DTO>> {
+  - orderCode: String
+  - productId: Long
+  - rating: int
+  - comment: String
+}
+
+class ReviewService <<Service>> {
+  - reviewRepository: ReviewRepository
+  - orderRepository: OrderRepository
+  - productRepository: ProductRepository
+  - shopRepository: ShopRepository
+  + create(user: User, form: ReviewForm): Review
+  + recompute(product: Product): void
+  + reply(shop: Shop, reviewId: Long, text: String): void
+}
+
+class Product <<Entity>> {
+  - id: Long
+  - name: String
+  - avgRating: double
+  - reviewCount: int
+}
+
+class ReviewRepository <<Repository>> {
+  + findByProduct(p: Product, rating: Integer, pg: Pageable): Page<Review>
+  + averageRating(product: Product): double
+  + shopAverageRating(shop: Shop): double
+  + save(review: Review): Review
+}
+
+class Review <<Entity>> {
+  - id: Long
+  - user: User
+  - product: Product
+  - order: Order
+  - rating: int
+  - comment: String
+  - sellerReply: String
+  - repliedAt: LocalDateTime
+  + hasReply(): boolean
+}
+
+OrderController ..> ReviewForm : nhận ReviewForm
+OrderController --> ReviewService : gửi đánh giá
+ReviewService ..> ReviewForm : kiểm tra hợp lệ
+ReviewService ..> Product : cập nhật avgRating
+ReviewService --> ReviewRepository : lưu & thống kê sao
+ReviewRepository ..> Review : quản lý Review
+Product "1" *--> "0..*" Review : có đánh giá
+@enduml

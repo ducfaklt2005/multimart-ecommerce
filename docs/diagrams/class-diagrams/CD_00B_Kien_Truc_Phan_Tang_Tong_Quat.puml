@@ -1,0 +1,203 @@
+@startuml CD_00B_Kien_Truc_Phan_Tang_Tong_Quat
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp Kiến trúc Phân tầng Tổng quát Hệ thống MultiMart (MVC Layered Architecture)
+
+class RegisterForm <<DTO>> {
+  - fullName: String
+  - email: String
+  - password: String
+  - amount: BigDecimal (TopUpForm)
+  + isPasswordMatched(): boolean
+}
+
+class ProductFilter <<DTO>> {
+  - q: String
+  - category: String
+  - minPrice: BigDecimal
+  - minRating: Integer
+}
+
+class CheckoutForm <<DTO>> {
+  - addressId: Long
+  - voucherCode: String
+  - paymentMethod: PaymentMethod
+  - groups: List<ShopGroup> (CartView)
+}
+
+class PayoutForm <<DTO>> {
+  - name: String (ShopForm)
+  - bankName: String
+  - bankAccountNumber: String
+  - amount: BigDecimal
+}
+
+class AccountController <<Controller>> {
+  - userService: UserService
+  - customerWalletService: CustomerWalletService
+  + register(form: RegisterForm): String
+  + changePassword(form: PasswordForm): String
+  + topUp(form: TopUpForm): String
+}
+
+class ProductController <<Controller>> {
+  - productService: ProductService
+  - categoryService: CategoryService
+  - reviewService: ReviewService
+  + catalog(filter: ProductFilter): String
+  + detail(slug: String): String
+  + review(code: String, form: ReviewForm): String
+}
+
+class CheckoutController <<Controller>> {
+  - cartService: CartService
+  - checkoutService: CheckoutService
+  - orderService: OrderService
+  + checkoutPage(voucher: String): String
+  + placeOrder(form: CheckoutForm): String
+  + confirmQrPayment(group: String): String
+}
+
+class SellerWalletController <<Controller>> {
+  - shopService: ShopService
+  - walletService: WalletService
+  + registerShop(form: ShopForm): String
+  + requestPayout(form: PayoutForm): String
+  + approvePayout(id: Long): String
+}
+
+class CustomerWalletService <<Service>> {
+  - userRepository: UserRepository
+  - txRepository: CustomerWalletTxRepository
+  - passwordEncoder: PasswordEncoder
+  + register(form: RegisterForm): User
+  + topUp(user: User, form: TopUpForm): void
+  + payOrder(user: User, amt: BigDecimal): void
+  + refundOrder(user: User, amt: BigDecimal): void
+}
+
+class ProductService <<Service>> {
+  - productRepository: ProductRepository
+  - categoryRepository: CategoryRepository
+  - reviewRepository: ReviewRepository
+  + search(filter: ProductFilter): Page<Product>
+  + getPublicBySlug(slug: String): Product
+  + createReview(u: User, form: ReviewForm): Review
+  + recomputeRating(product: Product): void
+}
+
+class CheckoutService <<Service>> {
+  - cartItemRepository: CartItemRepository
+  - orderRepository: OrderRepository
+  - customerWalletService: CustomerWalletService
+  - walletService: WalletService
+  + preview(user: User, code: String): CheckoutPreview
+  + placeOrder(u: User, form: CheckoutForm): List<Order>
+  + payGroup(group: String, user: User): List<Order>
+  + cancelByCustomer(code: String, user: User): void
+}
+
+class WalletService <<Service>> {
+  - shopRepository: ShopRepository
+  - payoutRepository: PayoutRepository
+  - walletTxRepository: WalletTransactionRepository
+  + registerShop(owner: User, form: ShopForm): Shop
+  + credit(shop: Shop, amt: BigDecimal): void
+  + requestPayout(shop: Shop, form: PayoutForm): Payout
+  + approvePayout(id: Long, note: String): void
+}
+
+class UserRepository <<Repository>> {
+  + findByEmailIgnoreCase(email: String): Optional<User>
+  + existsByEmailIgnoreCase(email: String): boolean
+  + save(user: User): User
+}
+
+class ProductRepository <<Repository>> {
+  + findAll(spec: Specification<Product>, p: Pageable): Page<Product>
+  + findByIdForUpdate(id: Long): Optional<Product>
+  + save(product: Product): Product
+}
+
+class OrderRepository <<Repository>> {
+  + findByCodeAndCustomer(code: String, u: User): Optional<Order>
+  + findByCheckoutGroup(group: String): List<Order>
+  + save(order: Order): Order
+}
+
+class ShopRepository <<Repository>> {
+  + findByOwner(owner: User): Optional<Shop>
+  + findByShopOrderByIdDesc(s: Shop, p: Pageable): Page<Payout>
+  + save(shop: Shop): Shop
+}
+
+class User <<Entity>> {
+  - id: Long
+  - email: String
+  - fullName: String
+  - walletBalance: BigDecimal
+  - roles: Set<Role>
+  + hasRole(role: Role): boolean
+  + isSeller(): boolean
+}
+
+class Product <<Entity>> {
+  - id: Long
+  - name: String
+  - price: BigDecimal
+  - stock: int
+  - avgRating: double
+  + getEffectivePrice(): BigDecimal
+  + isPurchasable(): boolean
+}
+
+class Order <<Entity>> {
+  - id: Long
+  - code: String
+  - checkoutGroup: String
+  - status: OrderStatus
+  - paymentMethod: PaymentMethod
+  - total: BigDecimal
+  + addItem(item: OrderItem): void
+  + canCustomerCancel(): boolean
+}
+
+class Shop <<Entity>> {
+  - id: Long
+  - name: String
+  - slug: String
+  - status: ShopStatus
+  - balance: BigDecimal
+  + isActive(): boolean
+}
+
+AccountController ..> RegisterForm : nhận dữ liệu Form
+ProductController ..> ProductFilter : nhận tiêu chí lọc
+CheckoutController ..> CheckoutForm : nhận thông tin đặt đơn
+SellerWalletController ..> PayoutForm : nhận lệnh mở Shop/Rút ví
+AccountController --> CustomerWalletService : gọi xử lý tài khoản & Ví
+ProductController --> ProductService : gọi tra cứu & đánh giá SP
+CheckoutController --> CheckoutService : gọi đặt đơn & thanh toán
+SellerWalletController --> WalletService : gọi nghiệp vụ Shop & Ví
+ProductService ..> CustomerWalletService : xác thực User
+CheckoutService --> ProductService : khóa & trừ tồn kho
+CheckoutService --> WalletService : tất toán doanh thu
+CustomerWalletService --> UserRepository : truy vấn & lưu User
+ProductService --> ProductRepository : truy vấn & lưu Product
+CheckoutService --> OrderRepository : truy vấn & lưu Order
+WalletService --> ShopRepository : truy vấn & lưu Shop
+UserRepository ..> User : ánh xạ ORM «manage»
+ProductRepository ..> Product : ánh xạ ORM «manage»
+OrderRepository ..> Order : ánh xạ ORM «manage»
+ShopRepository ..> Shop : ánh xạ ORM «manage»
+User "1" --> "0..*" Product : xem & đánh giá
+Product "1" --> "1..*" Order : thuộc dòng đơn
+Shop "1" --> "0..*" Order : nhận đơn tách Shop
+@enduml

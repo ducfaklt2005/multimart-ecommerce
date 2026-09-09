@@ -1,0 +1,71 @@
+@startuml CD_10_DangKyMoShop
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Đăng ký mở Gian hàng & Quản trị viên xét duyệt
+
+class SellerRegistrationController <<Controller>> {
+  - shopService: ShopService
+  + registerPage(user: User, model: Model): String
+  + submit(user: User, form: ShopForm, br: BindingResult): String
+}
+
+class AdminShopController <<Controller>> {
+  - shopService: ShopService
+  + approve(id: Long, ra: RedirectAttributes): String
+  + reject(id: Long, reason: String, ra: RedirectAttributes): String
+  + suspend(id: Long, reason: String, ra: RedirectAttributes): String
+}
+
+class ShopService <<Service>> {
+  - shopRepository: ShopRepository
+  - userService: UserService
+  - fileStorageService: FileStorageService
+  - notificationService: NotificationService
+  + register(owner: User, form: ShopForm): Shop
+  + approve(shopId: Long): void
+  + reject(shopId: Long, reason: String): void
+  + suspend(shopId: Long, reason: String): void
+}
+
+class ShopForm <<DTO>> {
+  - name: String
+  - phone: String
+  - email: String
+  - address: String
+  - description: String
+  - bankName: String
+  - bankAccountNumber: String
+}
+
+class ShopRepository <<Repository>> {
+  + findByOwner(owner: User): Optional<Shop>
+  + existsBySlug(slug: String): boolean
+  + save(shop: Shop): Shop
+}
+
+class Shop <<Entity>> {
+  - id: Long
+  - owner: User
+  - name: String
+  - slug: String
+  - status: ShopStatus
+  - balance: BigDecimal
+  - approvedAt: LocalDateTime
+  - rejectReason: String
+  + isActive(): boolean
+}
+
+SellerRegistrationController --> ShopService : nộp hồ sơ mở Shop
+AdminShopController --> ShopService : duyệt / từ chối Shop
+SellerRegistrationController ..> ShopForm : nhận ShopForm
+ShopService ..> ShopForm : áp dụng thông tin
+ShopService --> ShopRepository : lưu hồ sơ Shop
+ShopRepository ..> Shop : quản lý Shop
+@enduml

@@ -1,0 +1,80 @@
+@startuml CD_04_TimKiemSanPham
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Tìm kiếm, Bộ lọc & Xem chi tiết sản phẩm
+
+class ProductController <<Controller>> {
+  - productService: ProductService
+  - categoryService: CategoryService
+  - reviewService: ReviewService
+  + catalog(filter: ProductFilter, model: Model): String
+  + detail(slug: String, rating: Integer, model: Model): String
+}
+
+class ProductFilter <<DTO>> {
+  - q: String
+  - category: String
+  - minPrice: BigDecimal
+  - maxPrice: BigDecimal
+  - minRating: Integer
+  - sort: String
+  - onSale: boolean
+}
+
+class ProductService <<Service>> {
+  - productRepository: ProductRepository
+  - categoryService: CategoryService
+  + search(filter: ProductFilter): Page<Product>
+  + getPublicBySlug(slug: String): Product
+  + suggest(keyword: String, limit: int): List<Product>
+  + recordView(id: Long): void
+  + related(product: Product, limit: int): List<Product>
+}
+
+class Category <<Entity>> {
+  - id: Long
+  - name: String
+  - slug: String
+  - parent: Category
+  - active: boolean
+  + isRoot(): boolean
+  + getFullName(): String
+}
+
+class ProductRepository <<Repository>> {
+  + findAll(spec: Specification<Product>, p: Pageable): Page<Product>
+  + findBySlug(slug: String): Optional<Product>
+  + suggest(keyword: String, p: Pageable): List<Product>
+  + incrementViewCount(id: Long): void
+}
+
+class Product <<Entity>> {
+  - id: Long
+  - name: String
+  - slug: String
+  - price: BigDecimal
+  - salePrice: BigDecimal
+  - stock: int
+  - status: ProductStatus
+  - viewCount: long
+  - avgRating: double
+  + getEffectivePrice(): BigDecimal
+  + getDiscountPercent(): int
+  + isPurchasable(): boolean
+}
+
+ProductController ..> ProductFilter : nhận bộ lọc
+ProductController --> ProductService : truy vấn SP
+ProductService ..> ProductFilter : lọc theo tiêu chí
+ProductService ..> Category : tra cứu danh mục
+ProductService --> ProductRepository : truy vấn CSDL
+ProductRepository ..> Product : trả về Product
+Category "1" o--> "0..*" Product : phân loại
+@enduml

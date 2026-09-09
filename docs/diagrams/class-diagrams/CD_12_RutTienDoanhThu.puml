@@ -1,0 +1,69 @@
+@startuml CD_12_RutTienDoanhThu
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 12
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassBorderColor #1F4E79
+skinparam ClassHeaderBackgroundColor #E8F1FB
+skinparam ArrowColor #000000
+skinparam linetype ortho
+title Biểu đồ lớp chức năng Rút tiền doanh thu Shop & Admin xét duyệt
+
+class SellerWalletController <<Controller>> {
+  - walletService: WalletService
+  + wallet(page: int, model: Model): String
+  + requestPayout(form: PayoutForm, br: BindingResult): String
+}
+
+class AdminPayoutController <<Controller>> {
+  - walletService: WalletService
+  + list(status: PayoutStatus, page: int, model: Model): String
+  + approve(id: Long, note: String, ra: RedirectAttributes): String
+  + reject(id: Long, note: String, ra: RedirectAttributes): String
+}
+
+class WalletService <<Service>> {
+  - payoutRepository: PayoutRepository
+  - walletTransactionRepository: WalletTransactionRepository
+  - shopRepository: ShopRepository
+  - notificationService: NotificationService
+  + requestPayout(shop: Shop, form: PayoutForm): Payout
+  + approvePayout(id: Long, adminNote: String): void
+  + rejectPayout(id: Long, adminNote: String): void
+  + credit(shop: Shop, type: WalletTxType, amt: BigDecimal, desc, ref): WalletTransaction
+  + debit(shop: Shop, type: WalletTxType, amt: BigDecimal, desc, ref): WalletTransaction
+}
+
+class PayoutForm <<DTO>> {
+  - amount: BigDecimal
+  - note: String
+}
+
+class PayoutRepository <<Repository>> {
+  + findByShopOrderByIdDesc(s: Shop, p: Pageable): Page<Payout>
+  + existsByShopAndStatus(s: Shop, st: PayoutStatus): boolean
+  + sumApproved(shop: Shop): BigDecimal
+  + save(payout: Payout): Payout
+}
+
+class Payout <<Entity>> {
+  - id: Long
+  - shop: Shop
+  - amount: BigDecimal
+  - bankName: String
+  - bankAccountNumber: String
+  - bankAccountName: String
+  - status: PayoutStatus
+  - adminNote: String
+  - processedAt: LocalDateTime
+  + getCode(): String
+}
+
+SellerWalletController --> WalletService : tạo lệnh rút tiền
+AdminPayoutController --> WalletService : duyệt / từ chối rút tiền
+SellerWalletController ..> PayoutForm : nhận PayoutForm
+WalletService ..> PayoutForm : kiểm tra số tiền rút
+WalletService --> PayoutRepository : lưu & truy vấn Payout
+PayoutRepository ..> Payout : quản lý Payout
+@enduml
