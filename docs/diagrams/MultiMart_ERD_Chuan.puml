@@ -1,0 +1,279 @@
+@startuml MultiMart_ERD_Chuan
+!theme plain
+skinparam shadowing false
+skinparam DefaultFontName "Arial"
+skinparam DefaultFontSize 11
+skinparam roundcorner 4
+skinparam linetype ortho
+
+' Global styling
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #475569
+    BorderThickness 1.2
+    HeaderBackgroundColor #F1F5F9
+    FontColor #0F172A
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #475569
+    Thickness 1.2
+    FontColor #334155
+    FontSize 10
+}
+
+' Entity definitions with subtle colored headers
+entity "users\n<size:10><color:#2563EB>Người dùng</color></size>" as users #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * email : VARCHAR(150) <<UQ>>
+    * password : VARCHAR(255)
+    * full_name : VARCHAR(120)
+    phone : VARCHAR(20)
+    avatar : VARCHAR(500)
+    wallet_balance : DECIMAL(15,0)
+    * enabled : BIT(1)
+    created_at : DATETIME
+}
+
+entity "user_roles\n<size:10><color:#2563EB>Phân quyền</color></size>" as user_roles #FFFFFF {
+    * **user_id** : BIGINT <<PK, FK>>
+    * **role** : VARCHAR(50) <<PK>>
+}
+
+entity "addresses\n<size:10><color:#2563EB>Sổ địa chỉ</color></size>" as addresses #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * user_id : BIGINT <<FK>>
+    * recipient_name : VARCHAR(120)
+    * phone : VARCHAR(20)
+    * province : VARCHAR(100)
+    * district : VARCHAR(100)
+    * ward : VARCHAR(100)
+    * detail : VARCHAR(255)
+    * is_default : BIT(1)
+}
+
+entity "notifications\n<size:10><color:#2563EB>Thông báo</color></size>" as notifications #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * user_id : BIGINT <<FK>>
+    * title : VARCHAR(200)
+    * message : TEXT
+    type : VARCHAR(50)
+    is_read : BIT(1)
+    created_at : DATETIME
+}
+
+entity "wishlist_items\n<size:10><color:#2563EB>Yêu thích</color></size>" as wishlist_items #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * user_id : BIGINT <<FK>>
+    * product_id : BIGINT <<FK>>
+    created_at : DATETIME
+}
+
+entity "shop_follows\n<size:10><color:#2563EB>Theo dõi shop</color></size>" as shop_follows #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * user_id : BIGINT <<FK>>
+    * shop_id : BIGINT <<FK>>
+    created_at : DATETIME
+}
+
+entity "shops\n<size:10><color:#16A34A>Gian hàng</color></size>" as shops #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * owner_id : BIGINT <<FK, UQ>>
+    * name : VARCHAR(120) <<UQ>>
+    * slug : VARCHAR(150) <<UQ>>
+    logo : VARCHAR(500)
+    wallet_balance : DECIMAL(15,0)
+    * status : VARCHAR(20)
+    bank_name : VARCHAR(100)
+    bank_account_no : VARCHAR(50)
+    created_at : DATETIME
+}
+
+entity "wallet_transactions\n<size:10><color:#16A34A>Biến động ví shop</color></size>" as wallet_transactions #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * shop_id : BIGINT <<FK>>
+    * amount : DECIMAL(15,0)
+    * balance_after : DECIMAL(15,0)
+    * type : VARCHAR(30)
+    description : VARCHAR(500)
+    created_at : DATETIME
+}
+
+entity "payouts\n<size:10><color:#16A34A>Rút tiền</color></size>" as payouts #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * shop_id : BIGINT <<FK>>
+    * amount : DECIMAL(15,0)
+    * status : VARCHAR(20)
+    bank_name : VARCHAR(100)
+    bank_account_no : VARCHAR(50)
+    admin_note : VARCHAR(500)
+    created_at : DATETIME
+}
+
+entity "categories\n<size:10><color:#0284C7>Danh mục</color></size>" as categories #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    parent_id : BIGINT <<FK>>
+    * name : VARCHAR(100)
+    * slug : VARCHAR(120) <<UQ>>
+    icon : VARCHAR(100)
+    sort_order : INT
+    * active : BIT(1)
+}
+
+entity "products\n<size:10><color:#0284C7>Sản phẩm</color></size>" as products #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * shop_id : BIGINT <<FK>>
+    * category_id : BIGINT <<FK>>
+    * name : VARCHAR(255)
+    * slug : VARCHAR(280) <<UQ>>
+    * price : DECIMAL(15,0)
+    sale_price : DECIMAL(15,0)
+    * stock : INT
+    sold_count : INT
+    avg_rating : DOUBLE
+    * status : VARCHAR(20)
+    created_at : DATETIME
+}
+
+entity "product_images\n<size:10><color:#0284C7>Ảnh sản phẩm</color></size>" as product_images #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * product_id : BIGINT <<FK>>
+    * url : VARCHAR(500)
+    sort_order : INT
+}
+
+entity "cart_items\n<size:10><color:#D97706>Giỏ hàng</color></size>" as cart_items #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * user_id : BIGINT <<FK>>
+    * product_id : BIGINT <<FK>>
+    * quantity : INT
+    created_at : DATETIME
+}
+
+entity "vouchers\n<size:10><color:#D97706>Mã giảm giá</color></size>" as vouchers #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    shop_id : BIGINT <<FK>>
+    * code : VARCHAR(50) <<UQ>>
+    * discount_type : VARCHAR(20)
+    * discount_value : DECIMAL(15,0)
+    min_order_amount : DECIMAL(15,0)
+    max_discount : DECIMAL(15,0)
+    quantity : INT
+    * active : BIT(1)
+}
+
+entity "orders\n<size:10><color:#E11D48>Đơn hàng</color></size>" as orders #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * code : VARCHAR(30) <<UQ>>
+    * checkout_group : VARCHAR(40)
+    * customer_id : BIGINT <<FK>>
+    * shop_id : BIGINT <<FK>>
+    * total : DECIMAL(15,0)
+    * shipping_fee : DECIMAL(15,0)
+    * discount : DECIMAL(15,0)
+    * commission_amount : DECIMAL(15,0)
+    * seller_earnings : DECIMAL(15,0)
+    * status : VARCHAR(25)
+    * payment_method : VARCHAR(20)
+    * payment_status : VARCHAR(20)
+    created_at : DATETIME
+}
+
+entity "order_items\n<size:10><color:#E11D48>Mục đơn hàng</color></size>" as order_items #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * order_id : BIGINT <<FK>>
+    * product_id : BIGINT <<FK>>
+    * product_name : VARCHAR(255)
+    * price : DECIMAL(15,0)
+    * quantity : INT
+    * line_total : DECIMAL(15,0)
+}
+
+entity "order_status_history\n<size:10><color:#E11D48>Lịch sử trạng thái</color></size>" as order_status_history #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * order_id : BIGINT <<FK>>
+    * status : VARCHAR(30)
+    * actor : VARCHAR(100)
+    note : VARCHAR(500)
+    created_at : DATETIME
+}
+
+entity "reviews\n<size:10><color:#E11D48>Đánh giá</color></size>" as reviews #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * user_id : BIGINT <<FK>>
+    * product_id : BIGINT <<FK>>
+    * order_id : BIGINT <<FK>>
+    * rating : INT
+    comment : TEXT
+    reply : TEXT
+    created_at : DATETIME
+}
+
+entity "banners\n<size:10><color:#64748B>Banner</color></size>" as banners #FFFFFF {
+    * **id** : BIGINT <<PK>>
+    --
+    * title : VARCHAR(200)
+    * image_url : VARCHAR(500)
+    link_url : VARCHAR(500)
+    sort_order : INT
+    * active : BIT(1)
+}
+
+entity "system_settings\n<size:10><color:#64748B>Cấu hình</color></size>" as system_settings #FFFFFF {
+    * **setting_key** : VARCHAR(80) <<PK>>
+    --
+    setting_value : VARCHAR(500)
+}
+
+' ==========================================
+' MỐI QUAN HỆ (KHÔNG GIAO CẮT CHỒNG CHÉO)
+' ==========================================
+
+users ||--o{ user_roles
+users ||--o{ addresses
+users ||--o{ notifications
+users ||--o{ wishlist_items
+users ||--o{ shop_follows
+users ||--o| shops : "1:1"
+users ||--o{ cart_items
+users ||--o{ orders : "1:N"
+users ||--o{ reviews
+
+shops ||--o{ products : "1:N"
+shops ||--o{ orders : "1:N"
+shops ||--o{ vouchers
+shops ||--o{ wallet_transactions
+shops ||--o{ payouts
+shops ||--o{ shop_follows
+
+categories ||--o{ categories : "1:N"
+categories ||--o{ products : "1:N"
+products ||--o{ product_images
+products ||--o{ cart_items
+products ||--o{ order_items
+products ||--o{ reviews
+products ||--o{ wishlist_items
+
+orders ||--|{ order_items
+orders ||--|{ order_status_history
+orders ||--o{ reviews
+
+@enduml
