@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer class="footer" th:fragment="footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <a class="brand mb-3" href="/"><span class="mark"><i class="bi bi-bag-heart-fill"></i></span><span>Multi<em>Mart</em><span class="dot">.</span></span></a>
+                <p class="mt-3">Sàn thương mại điện tử đa nhà bán – nơi kết nối hàng nghìn shop uy tín với người mua trên toàn quốc.</p>
+                <h6 class="mt-4">Nhận ưu đãi mỗi tuần</h6>
+                <form class="newsletter" onsubmit="event.preventDefault(); showToast('Cảm ơn bạn đã đăng ký nhận tin!', 'success'); this.reset();">
+                    <input type="email" class="form-control" placeholder="Email của bạn" required>
+                    <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i></button>
+                </form>
+            </div>
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6>Về MultiMart</h6>
+                <a href="/about">Giới thiệu</a>
+                <a href="/shops">Danh sách shop</a>
+                <a href="/vouchers">Mã giảm giá</a>
+                <a href="/products?sort=best_selling">Bán chạy nhất</a>
+                <a href="/products?onSale=true">Đang giảm giá</a>
+            </div>
+            <div class="col-lg-3 col-md-6 col-6">
+                <h6>Hỗ trợ khách hàng</h6>
+                <a href="/orders">Tra cứu đơn hàng</a>
+                <a href="/about#shipping">Chính sách vận chuyển</a>
+                <a href="/about#return">Đổi trả & hoàn tiền</a>
+                <a href="/about#payment">Hướng dẫn thanh toán</a>
+                <div class="mt-3 small"><i class="bi bi-geo-alt me-2"></i><span th:text="${siteAddress}">Địa chỉ</span></div>
+                <div class="small"><i class="bi bi-telephone me-2"></i><span th:text="${siteHotline}">Hotline</span></div>
+                <div class="small"><i class="bi bi-envelope me-2"></i><span th:text="${siteEmail}">Email</span></div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h6>Dành cho người bán</h6>
+                <a href="/seller/register">Mở shop miễn phí</a>
+                <a href="/seller/dashboard">Kênh người bán</a>
+                <a href="/about#seller">Chính sách người bán</a>
+                <h6 class="mt-4">Thanh toán</h6>
+                <div class="pay-badges"><span>COD</span><span>MULTIPAY</span><span>VISA</span><span>MASTERCARD</span><span>VIETQR</span></div>
+                <h6 class="mt-3">Kết nối</h6>
+                <div class="social">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="bottom d-flex flex-wrap justify-content-between gap-2">
+            <span>© 2026 MultiMart. Đồ án môn Lập trình Java – Spring Boot, Spring Security, Spring Data JPA, Thymeleaf, MySQL.</span>
+            <span><i class="bi bi-shield-check me-1"></i>Thanh toán an toàn · Bảo mật thông tin</span>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

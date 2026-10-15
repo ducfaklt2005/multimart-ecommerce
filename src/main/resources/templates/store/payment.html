@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Cổng thanh toán QR VietPay</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="col-lg-8 mx-auto">
+        <div class="card overflow-hidden shadow-sm">
+            <div class="p-4 text-white d-flex flex-wrap align-items-center justify-content-between gap-3" style="background:linear-gradient(135deg,#0f172a,#0284c7)">
+                <div>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold fs-4"><i class="bi bi-qr-code-scan me-2"></i>VietPay QR</span>
+                        <span class="badge bg-warning text-dark">Cổng thanh toán trực tuyến</span>
+                    </div>
+                    <div class="small text-white-50 mt-1">Quét mã QR bằng bất kỳ ứng dụng Ngân hàng / Ví điện tử hỗ trợ VietQR – VietPay</div>
+                </div>
+                <div class="text-end">
+                    <div class="small text-white-50">Tổng số tiền thanh toán</div>
+                    <div class="fw-bold fs-3" th:text="${@fmt.money(amount)}">0₫</div>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-5 text-center">
+                        <div class="border border-2 border-primary-subtle rounded-4 p-3 d-inline-block bg-white shadow-sm">
+                            <div class="fw-bold text-primary small mb-2"><i class="bi bi-shield-check me-1"></i>VIETPAY · VIETQR</div>
+                            <img th:src="'https://img.vietqr.io/image/MB-0987654321-compact2.png?amount=' + ${amount.longValue()} + '&addInfo=' + ${txCode} + '&accountName=CONG%20THANH%20TOAN%20VIETPAY'"
+                                 alt="VietPay QR Code" width="210" height="210" class="img-fluid rounded"
+                                 onerror="this.classList.add('d-none'); document.getElementById('fallback-qr').classList.remove('d-none');">
+                            <svg id="fallback-qr" class="d-none" width="180" height="180" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-label="VietPay QR">
+                                <rect width="21" height="21" fill="#fff"/>
+                                <path fill="#0f172a" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 0h2v1h-2zM8 3h2v1H8zM11 2h1v3h-1zM9 5h1v3H9zM12 5h1v2h-1zM0 8h2v1H0zM3 8h1v2H3zM5 8h3v1H5zM9 9h2v1H9zM12 8h2v2h-2zM15 8h1v1h-1zM17 8h1v2h-1zM19 8h2v1h-2zM1 10h1v2H1zM4 11h2v1H4zM7 10h1v3H7zM10 11h1v2h-1zM13 11h2v1h-2zM16 10h1v2h-1zM19 10h1v1h-1zM20 11h1v2h-1zM2 12h1v1H2zM5 12h1v1H5zM9 13h3v1H9zM14 13h1v2h-1zM17 12h2v2h-2zM8 14h1v2H8zM11 15h2v1h-2zM15 15h1v1h-1zM18 15h3v1h-3zM9 17h1v2H9zM12 17h1v1h-1zM14 17h2v1h-2zM17 17h1v1h-1zM19 17h2v2h-2zM8 19h1v2H8zM11 19h2v2h-2zM14 19h1v2h-1zM16 20h2v1h-2z"/>
+                            </svg>
+                            <div class="small text-muted mt-2">Nội dung CK: <strong class="text-dark" th:text="${txCode}">VP</strong></div>
+                        </div>
+                        <div class="small text-muted mt-2"><i class="bi bi-phone me-1"></i>Mở App Ngân hàng để quét mã QR</div>
+                    </div>
+                    <div class="col-md-7">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-receipt-cutoff text-primary me-2"></i>Thông tin giao dịch VietPay</h5>
+                        <dl class="kv small mb-3">
+                            <dt>Cổng thanh toán</dt><dd><strong class="text-primary">VietPay QR (Liên ngân hàng 24/7)</strong></dd>
+                            <dt>Đơn vị thụ hưởng</dt><dd>CTCP TMĐT MULTIMART (VIETPAY)</dd>
+                            <dt>Mã giao dịch QR</dt><dd><code class="fw-bold" th:text="${txCode}">VP</code></dd>
+                            <dt>Khách hàng</dt><dd th:text="${currentUser.fullName}">Tên</dd>
+                            <dt>Tổng thanh toán</dt><dd class="price fs-6" th:text="${@fmt.money(amount)}">0₫</dd>
+                        </dl>
+                        <div class="small text-muted mb-1">Chi tiết đơn hàng thanh toán (<span th:text="${orders.size()}">1</span> đơn):</div>
+                        <ul class="list-unstyled small mb-3 border rounded p-2 bg-light">
+                            <li th:each="o : ${orders}" class="d-flex justify-content-between py-1">
+                                <span><strong th:text="${o.code}">MM</strong> · <span th:text="${o.shop.name}">Shop</span></span>
+                                <span class="fw-semibold" th:text="${@fmt.money(o.total)}">0₫</span>
+                            </li>
+                        </ul>
+                        <form th:action="@{/payment/{g}/confirm(g=${group})}" method="post" class="mb-2">
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="bi bi-qr-code-scan me-2"></i>Xác nhận đã quét mã QR thanh toán
+                            </button>
+                        </form>
+                        <form th:action="@{/payment/{g}/cancel(g=${group})}" method="post" data-confirm="Hủy thanh toán VietPay sẽ hủy các đơn hàng đang chờ thanh toán này. Tiếp tục?" data-confirm-label="Hủy thanh toán">
+                            <button type="submit" class="btn btn-light w-100 text-danger"><i class="bi bi-x-circle me-1"></i>Hủy giao dịch thanh toán</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

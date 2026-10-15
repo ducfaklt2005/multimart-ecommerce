@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title th:text="'Đánh giá đơn ' + ${order.code}">Đánh giá</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row g-3">
+        <div class="col-lg-3"><div th:replace="~{fragments/account-nav :: nav}"></div></div>
+        <div class="col-lg-9">
+            <a th:href="@{/orders/{code}(code=${order.code})}" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Quay lại đơn hàng</a>
+            <h1 class="h4 mt-1 mb-3">Đánh giá sản phẩm – đơn <span class="text-primary" th:text="${order.code}">MM</span></h1>
+
+            <div class="alert alert-warning" th:if="${order.status.name() != 'COMPLETED'}"><i class="bi bi-info-circle me-1"></i>Bạn chỉ có thể đánh giá sau khi đơn hàng hoàn thành.</div>
+
+            <div class="card mb-3" th:each="it : ${order.items}">
+                <div class="card-body">
+                    <div class="d-flex gap-3 align-items-center mb-3">
+                        <img class="table-thumb" style="width:64px;height:64px" th:src="${it.productThumbnail != null ? it.productThumbnail : '/images/placeholder.svg'}" alt="" onerror="this.src='/images/placeholder.svg'">
+                        <div class="flex-grow-1"><div class="fw-semibold" th:text="${it.productName}">Tên</div><div class="small text-muted">x<span th:text="${it.quantity}">1</span> · <span th:text="${@fmt.money(it.lineTotal)}">0₫</span></div></div>
+                        <span class="badge badge-soft-success" th:if="${it.reviewed}"><i class="bi bi-check2 me-1"></i>Đã đánh giá</span>
+                    </div>
+                    <form th:if="${!it.reviewed && order.status.name() == 'COMPLETED' && it.product != null}" th:action="@{/orders/{code}/review(code=${order.code})}" method="post">
+                        <input type="hidden" name="orderCode" th:value="${order.code}">
+                        <input type="hidden" name="productId" th:value="${it.product.id}">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <span class="small fw-semibold">Chất lượng sản phẩm</span>
+                            <div class="star-input">
+                                <input type="radio" th:id="'r5-' + ${it.id}" name="rating" value="5"><label th:for="'r5-' + ${it.id}" title="Tuyệt vời">★</label>
+                                <input type="radio" th:id="'r4-' + ${it.id}" name="rating" value="4"><label th:for="'r4-' + ${it.id}" title="Hài lòng">★</label>
+                                <input type="radio" th:id="'r3-' + ${it.id}" name="rating" value="3"><label th:for="'r3-' + ${it.id}" title="Bình thường">★</label>
+                                <input type="radio" th:id="'r2-' + ${it.id}" name="rating" value="2"><label th:for="'r2-' + ${it.id}" title="Không hài lòng">★</label>
+                                <input type="radio" th:id="'r1-' + ${it.id}" name="rating" value="1"><label th:for="'r1-' + ${it.id}" title="Tệ">★</label>
+                            </div>
+                        </div>
+                        <textarea class="form-control mb-2" name="comment" rows="3" maxlength="2000" placeholder="Chia sẻ cảm nhận của bạn về sản phẩm này (chất lượng, đóng gói, giao hàng...)"></textarea>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i>Gửi đánh giá</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

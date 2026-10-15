@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Ví MultiMart của tôi</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row g-3">
+        <div class="col-lg-3"><div th:replace="~{fragments/account-nav :: nav}"></div></div>
+        <div class="col-lg-9">
+            <div class="row g-3 mb-3">
+                <div class="col-lg-6">
+                    <div class="wallet-hero h-100">
+                        <i class="bi bi-wallet2"></i>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="small text-white-50">Số dư Ví MultiMart</span>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle small">Đang hoạt động</span>
+                        </div>
+                        <div class="balance my-1" th:text="${@fmt.money(currentUser.walletBalance)}">0₫</div>
+                        <div class="small text-white-50">Sử dụng để thanh toán đơn hàng tức thì hoặc nhận tiền hoàn khi hủy đơn.</div>
+                        <div class="d-flex flex-wrap gap-2 mt-3">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#topUpModal">
+                                <i class="bi bi-bank me-1"></i>Nạp tiền từ ngân hàng
+                            </button>
+                            <a href="/cart" class="btn btn-outline-light btn-sm align-self-center">
+                                <i class="bi bi-bag-check me-1"></i>Mua sắm ngay
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3 h-100">
+                        <div class="col-sm-6">
+                            <div class="stat-card h-100">
+                                <div class="icon-box bg-success-subtle text-success"><i class="bi bi-arrow-down-left-circle"></i></div>
+                                <div>
+                                    <div class="label">Tổng tiền đã nạp</div>
+                                    <div class="value fs-5" th:text="${@fmt.money(totalTopUp)}">0₫</div>
+                                    <div class="sub">từ ngân hàng liên kết</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="stat-card h-100">
+                                <div class="icon-box bg-primary-subtle text-primary"><i class="bi bi-bag-check"></i></div>
+                                <div>
+                                    <div class="label">Đã thanh toán qua ví</div>
+                                    <div class="value fs-5" th:text="${@fmt.money(totalPaid)}">0₫</div>
+                                    <div class="sub">chi tiêu đơn hàng</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card p-3 small">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <div class="fw-bold"><i class="bi bi-shield-check text-success me-1"></i>Liên kết ngân hàng &amp; Bảo mật Ví MultiMart</div>
+                                        <div class="text-muted mt-1">Hỗ trợ nạp tiền miễn phí 24/7 từ hơn 30 ngân hàng nội địa (Vietcombank, MB Bank, Techcombank, BIDV, ACB...) và hoàn tiền tự động khi hủy đơn.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header d-flex align-items-center justify-content-between">
+                    <span><i class="bi bi-clock-history text-primary me-2"></i>Lịch sử giao dịch Ví MultiMart</span>
+                    <button type="button" class="btn btn-soft btn-sm" data-bs-toggle="modal" data-bs-target="#topUpModal">
+                        <i class="bi bi-plus-circle me-1"></i>Nạp thêm tiền
+                    </button>
+                </div>
+                <th:block th:if="${transactions.isEmpty()}">
+                    <div th:replace="~{fragments/common :: empty('bi-wallet2', 'Chưa có giao dịch ví', 'Hãy nạp tiền từ ngân hàng vào Ví MultiMart để thanh toán đơn hàng nhanh chóng')}"></div>
+                </th:block>
+                <div class="table-responsive" th:unless="${transactions.isEmpty()}">
+                    <table class="table mb-0 align-middle">
+                        <thead>
+                        <tr>
+                            <th>Thời gian</th>
+                            <th>Loại giao dịch</th>
+                            <th>Nội dung chi tiết</th>
+                            <th>Mã GD</th>
+                            <th class="text-end">Số tiền</th>
+                            <th class="text-end">Số dư sau GD</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="t : ${transactions.content}">
+                            <td class="small text-muted text-nowrap" th:text="${@fmt.dateTime(t.createdAt)}">ngày</td>
+                            <td>
+                                <span class="badge" th:classappend="'badge-soft-' + ${t.type.color}">
+                                    <i th:class="'bi me-1 ' + ${t.type.icon}"></i>
+                                    <span th:text="${t.type.label}">Loại</span>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="small fw-semibold" th:text="${t.description}">Mô tả</div>
+                                <div class="small text-muted" th:if="${t.bankName != null}">
+                                    <i class="bi bi-bank me-1"></i><span th:text="${t.bankName}">Ngân hàng</span> · <span th:text="${t.bankAccount}">****</span>
+                                </div>
+                            </td>
+                            <td><code class="small" th:text="${t.reference != null ? t.reference : '-'}">REF</code></td>
+                            <td class="text-end fw-bold text-nowrap" th:classappend="${t.type.credit} ? 'text-success' : 'text-danger'"
+                                th:text="(${t.type.credit} ? '+' : '-') + ${@fmt.money(t.amount)}">0₫</td>
+                            <td class="text-end small fw-semibold text-nowrap" th:text="${@fmt.money(t.balanceAfter)}">0₫</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav class="p-2" th:if="${transactions.totalPages > 1}">
+                    <ul class="pagination pagination-sm justify-content-center mb-0">
+                        <li class="page-item" th:each="i : ${#numbers.sequence(0, transactions.totalPages - 1)}" th:classappend="${i == transactions.number} ? 'active'">
+                            <a class="page-link" th:href="@{/account/wallet(page=${i})}" th:text="${i + 1}">1</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nạp tiền từ ngân hàng -->
+    <div class="modal fade" id="topUpModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" th:action="@{/account/wallet/topup}" th:object="${topUpForm}" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-bank text-primary me-2"></i>Nạp tiền từ ngân hàng vào Ví MultiMart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Chọn ngân hàng nguồn</label>
+                        <select class="form-select" th:field="*{bankName}">
+                            <option value="Vietcombank">Vietcombank - Ngân hàng TMCP Ngoại thương Việt Nam</option>
+                            <option value="MB Bank">MB Bank - Ngân hàng TMCP Quân đội</option>
+                            <option value="Techcombank">Techcombank - Ngân hàng TMCP Kỹ thương Việt Nam</option>
+                            <option value="BIDV">BIDV - Ngân hàng TMCP Đầu tư và Phát triển Việt Nam</option>
+                            <option value="VietinBank">VietinBank - Ngân hàng TMCP Công thương Việt Nam</option>
+                            <option value="ACB">ACB - Ngân hàng TMCP Á Châu</option>
+                            <option value="VPBank">VPBank - Ngân hàng TMCP Việt Nam Thịnh Vượng</option>
+                            <option value="TPBank">TPBank - Ngân hàng TMCP Tiên Phong</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Số tài khoản / Số thẻ ngân hàng</label>
+                        <input type="text" class="form-control" th:field="*{bankAccount}" placeholder="Nhập số tài khoản ngân hàng" required>
+                        <div class="form-text">Tài khoản ngân hàng liên kết dùng để trích nợ nạp tiền vào ví.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Số tiền cần nạp (₫)</label>
+                        <input type="number" class="form-control form-control-lg fw-bold text-primary" id="topup-amount-input" th:field="*{amount}" min="10000" max="100000000" step="10000" placeholder="Tối thiểu 10.000₫" required>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('topup-amount-input').value=100000">100.000₫</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('topup-amount-input').value=200000">200.000₫</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('topup-amount-input').value=500000">500.000₫</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('topup-amount-input').value=1000000">1.000.000₫</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('topup-amount-input').value=2000000">2.000.000₫</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('topup-amount-input').value=5000000">5.000.000₫</button>
+                        </div>
+                    </div>
+                    <div class="alert alert-info small mb-0">
+                        <i class="bi bi-info-circle me-1"></i>Số dư hiện tại: <strong th:text="${@fmt.money(currentUser.walletBalance)}">0₫</strong>. Miễn phí giao dịch nạp tiền từ ngân hàng vào Ví MultiMart.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i>Xác nhận nạp tiền</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

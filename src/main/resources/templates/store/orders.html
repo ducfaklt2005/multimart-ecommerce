@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Đơn mua</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row g-3">
+        <div class="col-lg-3"><div th:replace="~{fragments/account-nav :: nav}"></div></div>
+        <div class="col-lg-9">
+            <div class="card mb-3">
+                <ul class="nav nav-tabs px-2 flex-nowrap overflow-auto">
+                    <li class="nav-item"><a class="nav-link" th:classappend="${status == null} ? 'active'" href="/orders">Tất cả</a></li>
+                    <li class="nav-item" th:each="s : ${statuses}">
+                        <a class="nav-link text-nowrap" th:classappend="${status == s} ? 'active'" th:href="@{/orders(status=${s})}">
+                            <span th:text="${s.label}">Trạng thái</span>
+                            <span class="badge badge-soft-secondary ms-1" th:if="${counts.get(s) != null && counts.get(s) > 0}" th:text="${counts.get(s)}">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div th:if="${page.isEmpty()}" class="card"><div th:replace="~{fragments/common :: empty('bi-receipt', 'Chưa có đơn hàng', 'Bạn chưa có đơn hàng nào ở mục này')}"></div></div>
+
+            <div class="order-card" th:each="o : ${page.content}">
+                <div class="head">
+                    <div class="d-flex align-items-center gap-2">
+                        <div th:replace="~{fragments/common :: shopAvatar(${o.shop}, 'avatar-sm')}"></div>
+                        <a class="fw-bold text-dark" th:href="@{/shops/{slug}(slug=${o.shop.slug})}" th:text="${o.shop.name}">Shop</a>
+                        <span class="text-muted small">· <span th:text="${o.code}">MM</span> · <span th:text="${@fmt.dateTime(o.createdAt)}">ngày</span></span>
+                    </div>
+                    <div class="d-flex gap-2 align-items-center">
+                        <span th:replace="~{fragments/common :: paymentStatus(${o})}"></span>
+                        <span th:replace="~{fragments/common :: orderStatus(${o.status})}"></span>
+                    </div>
+                </div>
+                <a class="item text-dark" th:each="it, st : ${o.items}" th:if="${st.index < 3}" th:href="@{/orders/{code}(code=${o.code})}">
+                    <img th:src="${it.productThumbnail != null ? it.productThumbnail : '/images/placeholder.svg'}" alt="" onerror="this.src='/images/placeholder.svg'">
+                    <div class="flex-grow-1 min-w-0"><div class="fw-semibold line-clamp-1" th:text="${it.productName}">Tên</div><div class="small text-muted">x<span th:text="${it.quantity}">1</span></div></div>
+                    <div class="price" th:text="${@fmt.money(it.lineTotal)}">0₫</div>
+                </a>
+                <div class="px-3 small text-muted" th:if="${o.items.size() > 3}">+ <span th:text="${o.items.size() - 3}">1</span> sản phẩm khác</div>
+                <div class="foot">
+                    <div>Thành tiền: <span class="price fs-5" th:text="${@fmt.money(o.total)}">0₫</span></div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a class="btn btn-primary btn-sm" th:if="${o.awaitingOnlinePayment}" th:href="@{/payment/{g}(g=${o.checkoutGroup})}"><i class="bi bi-credit-card me-1"></i>Thanh toán</a>
+                        <form th:if="${o.canComplete()}" th:action="@{/orders/{code}/received(code=${o.code})}" method="post" data-confirm="Xác nhận bạn đã nhận được hàng và hài lòng với sản phẩm?" data-confirm-class="btn-primary" data-confirm-label="Đã nhận hàng">
+                            <button class="btn btn-primary btn-sm" type="submit"><i class="bi bi-check2-circle me-1"></i>Đã nhận hàng</button>
+                        </form>
+                        <a class="btn btn-outline-primary btn-sm" th:if="${o.canReview()}" th:href="@{/orders/{code}/review(code=${o.code})}"><i class="bi bi-star me-1"></i>Đánh giá</a>
+                        <form th:if="${o.canCustomerCancel()}" th:action="@{/orders/{code}/cancel(code=${o.code})}" method="post" data-confirm="Bạn có chắc muốn hủy đơn hàng này?" data-confirm-label="Hủy đơn">
+                            <button class="btn btn-light btn-sm text-danger" type="submit">Hủy đơn</button>
+                        </form>
+                        <form th:if="${o.status.name() == 'COMPLETED' || o.status.name() == 'CANCELLED'}" th:action="@{/orders/{code}/reorder(code=${o.code})}" method="post">
+                            <button class="btn btn-light btn-sm" type="submit"><i class="bi bi-arrow-repeat me-1"></i>Mua lại</button>
+                        </form>
+                        <a class="btn btn-light btn-sm" th:href="@{/orders/{code}(code=${o.code})}">Chi tiết</a>
+                    </div>
+                </div>
+            </div>
+            <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

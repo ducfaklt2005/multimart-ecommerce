@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Sản phẩm của shop</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h4 mb-0"><i class="bi bi-box-seam text-primary me-2"></i>Sản phẩm <span class="text-muted fs-6">(<span th:text="${page.totalElements}">0</span>)</span></h2>
+        <a class="btn btn-primary" href="/seller/products/new"><i class="bi bi-plus-lg me-1"></i>Thêm sản phẩm</a>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <form class="row g-2 align-items-center" method="get" action="/seller/products">
+                <div class="col-md-5"><input type="text" class="form-control" name="keyword" placeholder="Tìm theo tên sản phẩm..." th:value="${keyword}"></div>
+                <div class="col-md-3">
+                    <select class="form-select" name="status">
+                        <option value="">Tất cả trạng thái</option>
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${s == status}">Trạng thái</option>
+                    </select>
+                </div>
+                <div class="col-md-2"><button class="btn btn-dark w-100" type="submit"><i class="bi bi-funnel me-1"></i>Lọc</button></div>
+                <div class="col-md-2" th:if="${keyword != null || status != null}"><a class="btn btn-light w-100" href="/seller/products">Xóa lọc</a></div>
+            </form>
+        </div>
+        <th:block th:if="${page.isEmpty()}"><div th:replace="~{fragments/common :: empty('bi-box', 'Chưa có sản phẩm', 'Bấm Thêm sản phẩm để bắt đầu bán hàng')}"></div></th:block>
+        <div class="table-responsive" th:unless="${page.isEmpty()}">
+            <table class="table table-hover mb-0 align-middle">
+                <thead><tr><th style="width:44%">Sản phẩm</th><th>Giá</th><th>Kho</th><th>Đã bán</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${page.content}">
+                    <td>
+                        <div class="d-flex gap-2 align-items-center">
+                            <img class="table-thumb" th:src="${p.thumbnail != null ? p.thumbnail : '/images/placeholder.svg'}" alt="" onerror="this.src='/images/placeholder.svg'">
+                            <div class="min-w-0">
+                                <a class="fw-semibold text-dark line-clamp-1" th:href="@{/seller/products/{id}/edit(id=${p.id})}" th:text="${p.name}">Tên</a>
+                                <div class="small text-muted"><span th:text="${p.category.name}">DM</span><span th:if="${p.brand != null}"> · <span th:text="${p.brand}">Brand</span></span><span th:if="${p.featured}"> · <i class="bi bi-star-fill text-warning"></i> Nổi bật</span></div>
+                                <div class="small text-danger" th:if="${p.banReason != null}"><i class="bi bi-slash-circle me-1"></i><span th:text="${p.banReason}">Lý do</span></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><div class="price" th:text="${@fmt.money(p.effectivePrice)}">0₫</div><div class="price-old" th:if="${p.onSale}" th:text="${@fmt.money(p.price)}">0₫</div></td>
+                    <td>
+                        <form th:action="@{/seller/products/{id}/stock(id=${p.id})}" method="post" class="d-flex gap-1" style="width:120px">
+                            <input type="number" class="form-control form-control-sm" name="stock" th:value="${p.stock}" min="0" th:classappend="${p.stock <= 5} ? 'border-danger'">
+                            <button class="btn btn-light btn-sm" type="submit" title="Cập nhật kho"><i class="bi bi-check2"></i></button>
+                        </form>
+                    </td>
+                    <td th:text="${@fmt.number(p.soldCount)}">0</td>
+                    <td><span class="badge" th:classappend="'badge-soft-' + ${p.status.color}" th:text="${p.status.label}">Trạng thái</span></td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-light btn-sm" th:href="@{/products/{slug}(slug=${p.slug})}" target="_blank" title="Xem"><i class="bi bi-eye"></i></a>
+                        <a class="btn btn-light btn-sm" th:href="@{/seller/products/{id}/edit(id=${p.id})}" title="Sửa"><i class="bi bi-pencil"></i></a>
+                        <form class="d-inline" th:action="@{/seller/products/{id}/toggle(id=${p.id})}" method="post" th:if="${p.status.name() != 'BANNED'}">
+                            <button class="btn btn-light btn-sm" type="submit" th:title="${p.active} ? 'Ẩn sản phẩm' : 'Bật bán'"><i th:class="${p.active} ? 'bi bi-eye-slash' : 'bi bi-toggle-on text-success'"></i></button>
+                        </form>
+                        <form class="d-inline" th:action="@{/seller/products/{id}/delete(id=${p.id})}" method="post" data-confirm="Xóa sản phẩm này? Không thể xóa nếu đã có đơn hàng.">
+                            <button class="btn btn-light btn-sm text-danger" type="submit" title="Xóa"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+</div>
+</body>
+</html>

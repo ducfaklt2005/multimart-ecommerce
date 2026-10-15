@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Đánh giá của khách</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h4 mb-0"><i class="bi bi-chat-square-text text-primary me-2"></i>Đánh giá của khách hàng</h2>
+        <div class="status-tabs">
+            <a class="btn" th:classappend="${replied == null} ? 'btn-primary' : 'btn-light'" href="/seller/reviews">Tất cả</a>
+            <a class="btn" th:classappend="${replied == false} ? 'btn-primary' : 'btn-light'" href="/seller/reviews?replied=false">Chưa phản hồi</a>
+            <a class="btn" th:classappend="${replied == true} ? 'btn-primary' : 'btn-light'" href="/seller/reviews?replied=true">Đã phản hồi</a>
+        </div>
+    </div>
+    <div class="card">
+        <th:block th:if="${page.isEmpty()}"><div th:replace="~{fragments/common :: empty('bi-chat-square-dots', 'Chưa có đánh giá', 'Đánh giá của khách sẽ hiển thị ở đây sau khi đơn hoàn thành')}"></div></th:block>
+        <div class="card-body" th:unless="${page.isEmpty()}">
+            <div class="review-item" th:each="r : ${page.content}">
+                <div class="d-flex gap-3">
+                    <div th:replace="~{fragments/common :: userAvatar(${r.user}, '')}"></div>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                            <div><span class="fw-semibold" th:text="${r.user.fullName}">Khách</span> <span th:replace="~{fragments/common :: stars(${r.rating})}"></span></div>
+                            <span class="small text-muted" th:text="${@fmt.dateTime(r.createdAt)}">ngày</span>
+                        </div>
+                        <a class="small text-muted d-inline-flex align-items-center gap-1" th:href="@{/products/{slug}(slug=${r.product.slug})}" target="_blank"><img class="table-thumb" style="width:28px;height:28px" th:src="${r.product.thumbnail != null ? r.product.thumbnail : '/images/placeholder.svg'}" alt=""><span class="line-clamp-1" th:text="${r.product.name}">SP</span></a>
+                        <p class="mb-1 mt-1" th:text="${r.comment != null ? r.comment : '(Khách không để lại nội dung)'}">Nội dung</p>
+                        <div class="seller-reply" th:if="${r.hasReply()}"><div class="fw-semibold small text-primary mb-1"><i class="bi bi-reply-fill me-1"></i>Phản hồi của bạn · <span class="text-muted fw-normal" th:text="${@fmt.dateTime(r.repliedAt)}">ngày</span></div><div th:text="${r.sellerReply}">Trả lời</div></div>
+                        <div class="mt-2">
+                            <button class="btn btn-light btn-sm" type="button" data-bs-toggle="collapse" th:attr="data-bs-target='#reply-' + ${r.id}"><i class="bi bi-reply me-1"></i><span th:text="${r.hasReply()} ? 'Sửa phản hồi' : 'Phản hồi'">Phản hồi</span></button>
+                            <form class="collapse mt-2" th:id="'reply-' + ${r.id}" th:action="@{/seller/reviews/{id}/reply(id=${r.id})}" method="post">
+                                <textarea class="form-control mb-2" name="reply" rows="2" required placeholder="Cảm ơn khách hàng..." th:text="${r.sellerReply}"></textarea>
+                                <button class="btn btn-primary btn-sm" type="submit"><i class="bi bi-send me-1"></i>Gửi phản hồi</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+</div>
+</body>
+</html>

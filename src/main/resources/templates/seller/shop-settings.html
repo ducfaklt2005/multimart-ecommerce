@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Cài đặt shop</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h4 mb-0"><i class="bi bi-gear text-primary me-2"></i>Cài đặt shop</h2>
+        <a class="btn btn-light" th:href="@{/shops/{slug}(slug=${shop.slug})}" target="_blank"><i class="bi bi-box-arrow-up-right me-1"></i>Xem trang shop</a>
+    </div>
+    <form th:action="@{/seller/shop}" th:object="${form}" method="post" enctype="multipart/form-data">
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <div class="card mb-3">
+                    <div class="card-header"><i class="bi bi-shop text-primary me-2"></i>Thông tin shop</div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label">Tên shop *</label><input type="text" class="form-control" th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{name}"></div><div class="form-text">Đường dẫn: /shops/<span th:text="${shop.slug}">slug</span></div></div>
+                            <div class="col-md-6"><label class="form-label">Số điện thoại *</label><input type="text" class="form-control" th:field="*{phone}" th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{phone}"></div></div>
+                            <div class="col-md-6"><label class="form-label">Email liên hệ</label><input type="email" class="form-control" th:field="*{email}" th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{email}"></div></div>
+                            <div class="col-md-6"><label class="form-label">Địa chỉ kho / cửa hàng *</label><input type="text" class="form-control" th:field="*{address}" th:classappend="${#fields.hasErrors('address')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{address}"></div></div>
+                            <div class="col-12"><label class="form-label">Giới thiệu shop</label><textarea class="form-control" rows="4" th:field="*{description}"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-bank text-primary me-2"></i>Tài khoản nhận tiền</div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4"><label class="form-label">Ngân hàng</label><input type="text" class="form-control" th:field="*{bankName}" placeholder="Vietcombank"></div>
+                            <div class="col-md-4"><label class="form-label">Số tài khoản</label><input type="text" class="form-control" th:field="*{bankAccountNumber}"></div>
+                            <div class="col-md-4"><label class="form-label">Chủ tài khoản</label><input type="text" class="form-control" th:field="*{bankAccountName}"></div>
+                        </div>
+                        <div class="form-text mt-2">Thông tin này được dùng khi bạn yêu cầu rút tiền từ ví shop.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card mb-3">
+                    <div class="card-header"><i class="bi bi-image text-primary me-2"></i>Logo & ảnh bìa</div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div th:replace="~{fragments/common :: shopAvatar(${shop}, 'avatar-lg')}"></div>
+                            <div class="flex-grow-1"><label class="form-label mb-1">Logo mới</label><input type="file" class="form-control form-control-sm" th:field="*{logo}" accept="image/*" data-preview="#logo-preview"><div class="preview-list" id="logo-preview"></div></div>
+                        </div>
+                        <div class="rounded-3 mb-2" style="height:110px;background:linear-gradient(135deg,var(--ink),var(--ink-3));background-size:cover;background-position:center" th:style="${shop.banner != null} ? 'height:110px;background-image:url(' + ${shop.banner} + ');background-size:cover;background-position:center'"></div>
+                        <label class="form-label mb-1">Ảnh bìa mới</label><input type="file" class="form-control form-control-sm" th:field="*{banner}" accept="image/*" data-preview="#banner-preview"><div class="preview-list" id="banner-preview"></div>
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-body small">
+                        <dl class="kv mb-0" style="grid-template-columns:120px 1fr">
+                            <dt>Trạng thái</dt><dd><span class="badge" th:classappend="'badge-soft-' + ${shop.status.color}" th:text="${shop.status.label}">Trạng thái</span></dd>
+                            <dt>Ngày duyệt</dt><dd th:text="${@fmt.date(shop.approvedAt)}">ngày</dd>
+                            <dt>Người theo dõi</dt><dd th:text="${shop.followerCount}">0</dd>
+                            <dt>Đánh giá</dt><dd th:text="${@fmt.rating(shop.rating)} + ' (' + ${shop.reviewCount} + ')'">0</dd>
+                        </dl>
+                    </div>
+                </div>
+                <div class="d-grid"><button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-save me-1"></i>Lưu thay đổi</button></div>
+            </div>
+        </div>
+    </form>
+</div>
+</body>
+</html>

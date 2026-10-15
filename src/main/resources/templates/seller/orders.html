@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Đơn hàng của shop</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h4 mb-0"><i class="bi bi-receipt text-primary me-2"></i>Đơn hàng</h2>
+        <form class="d-flex gap-2" method="get" action="/seller/orders">
+            <input type="hidden" name="status" th:value="${status}" th:if="${status != null}">
+            <input type="text" class="form-control" name="keyword" placeholder="Mã đơn / tên khách..." th:value="${keyword}">
+            <button class="btn btn-dark" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+    </div>
+    <div class="status-tabs mb-3">
+        <a class="btn" th:classappend="${status == null} ? 'btn-primary' : 'btn-light'" href="/seller/orders">Tất cả</a>
+        <a class="btn" th:each="s : ${statuses}" th:classappend="${status == s} ? 'btn-primary' : 'btn-light'" th:href="@{/seller/orders(status=${s})}">
+            <span th:text="${s.label}">Trạng thái</span><span class="badge" th:classappend="${status == s} ? 'bg-white text-primary' : 'badge-soft-secondary'" th:text="${counts.get(s)}">0</span>
+        </a>
+    </div>
+    <div class="card">
+        <th:block th:if="${page.isEmpty()}"><div th:replace="~{fragments/common :: empty('bi-inbox', 'Không có đơn hàng', 'Chưa có đơn nào ở trạng thái này')}"></div></th:block>
+        <div class="table-responsive" th:unless="${page.isEmpty()}">
+            <table class="table table-hover mb-0 align-middle">
+                <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th><th>Ngày đặt</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="o : ${page.content}">
+                    <td><a class="fw-semibold" th:href="@{/seller/orders/{code}(code=${o.code})}" th:text="${o.code}">MM</a></td>
+                    <td><div class="fw-semibold" th:text="${o.recipientName}">Khách</div><div class="small text-muted" th:text="${o.phone}">SĐT</div></td>
+                    <td><div class="d-flex align-items-center gap-1"><img class="table-thumb" style="width:36px;height:36px" th:src="${o.items[0].productThumbnail != null ? o.items[0].productThumbnail : '/images/placeholder.svg'}" alt="" onerror="this.src='/images/placeholder.svg'"><span class="small" th:text="${o.itemCount} + ' sản phẩm'">1</span></div></td>
+                    <td class="price" th:text="${@fmt.money(o.total)}">0₫</td>
+                    <td><span th:replace="~{fragments/common :: paymentStatus(${o})}"></span></td>
+                    <td><span th:replace="~{fragments/common :: orderStatus(${o.status})}"></span></td>
+                    <td class="small text-muted" th:text="${@fmt.dateTime(o.createdAt)}">ngày</td>
+                    <td class="text-end">
+                        <form class="d-inline" th:if="${o.canConfirm() && (o.paymentMethod.name() == 'COD' || o.paid)}" th:action="@{/seller/orders/{code}/confirm(code=${o.code})}" method="post"><button class="btn btn-primary btn-sm" type="submit">Xác nhận</button></form>
+                        <a class="btn btn-light btn-sm" th:href="@{/seller/orders/{code}(code=${o.code})}">Chi tiết</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+</div>
+</body>
+</html>

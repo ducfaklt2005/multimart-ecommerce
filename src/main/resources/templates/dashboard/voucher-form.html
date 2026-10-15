@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title th:text="${form.id == null} ? 'Tạo voucher' : 'Sửa voucher'">Voucher</title>
+</head>
+<body>
+<div layout:fragment="content" th:with="base=${#strings.startsWith(currentPath, '/admin')} ? '/admin/vouchers' : '/seller/vouchers'">
+    <div class="mb-3"><a th:href="${base}" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Danh sách voucher</a><h2 class="h4 mb-0" th:text="${form.id == null} ? 'Tạo voucher mới' : 'Chỉnh sửa voucher'">Voucher</h2></div>
+    <form th:action="${actionUrl}" th:object="${form}" method="post">
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label">Mã voucher *</label><input type="text" class="form-control text-uppercase" th:field="*{code}" placeholder="VD: SALE20" th:classappend="${#fields.hasErrors('code')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{code}"></div></div>
+                            <div class="col-md-6"><label class="form-label">Mô tả</label><input type="text" class="form-control" th:field="*{description}" placeholder="Giảm 20% cho đơn từ 300k"></div>
+                            <div class="col-md-4"><label class="form-label">Loại giảm *</label>
+                                <select class="form-select" th:field="*{discountType}"><option th:each="t : ${discountTypes}" th:value="${t}" th:text="${t.label}">Loại</option></select></div>
+                            <div class="col-md-4"><label class="form-label">Giá trị giảm * <span class="text-muted fw-normal">(% hoặc ₫)</span></label><input type="number" class="form-control" th:field="*{discountValue}" min="1" th:classappend="${#fields.hasErrors('discountValue') || #fields.hasErrors('percentValid')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{discountValue}"></div><div class="invalid-feedback" th:errors="*{percentValid}"></div></div>
+                            <div class="col-md-4"><label class="form-label">Giảm tối đa (₫)</label><input type="number" class="form-control" th:field="*{maxDiscount}" min="0" step="1000" placeholder="Chỉ áp dụng với %"></div>
+                            <div class="col-md-4"><label class="form-label">Đơn tối thiểu (₫)</label><input type="number" class="form-control" th:field="*{minOrderValue}" min="0" step="1000"></div>
+                            <div class="col-md-4"><label class="form-label">Số lượng phát hành *</label><input type="number" class="form-control" th:field="*{quantity}" min="1" th:classappend="${#fields.hasErrors('quantity')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{quantity}"></div></div>
+                            <div class="col-md-4"><label class="form-label">Lượt dùng / khách *</label><input type="number" class="form-control" th:field="*{perUserLimit}" min="1" th:classappend="${#fields.hasErrors('perUserLimit')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{perUserLimit}"></div></div>
+                            <div class="col-md-6"><label class="form-label">Bắt đầu *</label><input type="datetime-local" class="form-control" th:field="*{startAt}" th:classappend="${#fields.hasErrors('startAt')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{startAt}"></div></div>
+                            <div class="col-md-6"><label class="form-label">Kết thúc *</label><input type="datetime-local" class="form-control" th:field="*{endAt}" th:classappend="${#fields.hasErrors('endAt') || #fields.hasErrors('periodValid')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{endAt}"></div><div class="invalid-feedback" th:errors="*{periodValid}"></div></div>
+                            <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" th:field="*{active}" id="active"><label class="form-check-label" for="active">Kích hoạt voucher</label></div></div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-end gap-2">
+                        <a class="btn btn-light" th:href="${base}">Hủy</a>
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Lưu voucher</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card bg-soft border-0">
+                    <div class="card-body small">
+                        <h6 class="fw-bold"><i class="bi bi-lightbulb text-primary me-1"></i>Gợi ý</h6>
+                        <ul class="mb-0 ps-3">
+                            <li>Voucher <strong>%</strong> nên đặt mức giảm tối đa để kiểm soát chi phí.</li>
+                            <li>Đơn tối thiểu giúp tăng giá trị trung bình mỗi đơn.</li>
+                            <li>Mã sẽ tự động chuyển thành chữ in hoa.</li>
+                            <li th:if="${!#strings.startsWith(currentPath, '/admin')}">Voucher shop chỉ áp dụng cho sản phẩm của shop bạn trong giỏ hàng.</li>
+                            <li th:if="${#strings.startsWith(currentPath, '/admin')}">Voucher toàn sàn được phân bổ giảm giá theo tỷ lệ tiền hàng của từng shop.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+</body>
+</html>

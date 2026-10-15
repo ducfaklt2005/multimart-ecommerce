@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- ===== Flash messages -> toast ===== -->
+<th:block th:fragment="flash">
+    <div th:if="${success}" data-flash-type="success" th:attr="data-flash=${success}"></div>
+    <div th:if="${error}" data-flash-type="error" th:attr="data-flash=${error}"></div>
+    <div th:if="${info}" data-flash-type="info" th:attr="data-flash=${info}"></div>
+    <div th:if="${openAddressModal}" data-open-modal="addressModal"></div>
+    <div th:if="${openTopUpModal}" data-open-modal="topUpModal"></div>
+</th:block>
+
+<!-- ===== Modal xác nhận dùng chung ===== -->
+<div th:fragment="confirmModal" class="modal fade" id="confirmModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-body text-center p-4">
+                <div class="icon-box bg-danger-subtle text-danger mx-auto mb-3" style="width:60px;height:60px;font-size:1.5rem;border-radius:50%"><i class="bi bi-exclamation-triangle"></i></div>
+                <p class="mb-0 fw-semibold" data-confirm-message>Bạn có chắc chắn?</p>
+            </div>
+            <div class="modal-footer justify-content-center border-0 pt-0">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" data-confirm-ok>Xác nhận</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Phân trang: dùng biến toàn cục pagingBase ===== -->
+<nav th:fragment="pagination(page)" th:if="${page != null && page.totalPages > 1}" class="mt-4">
+    <ul class="pagination justify-content-center mb-0" th:with="cur=${page.number}, last=${page.totalPages - 1}, start=${T(java.lang.Math).max(0, page.number - 2)}, end=${T(java.lang.Math).min(page.totalPages - 1, page.number + 2)}">
+        <li class="page-item" th:classappend="${page.first} ? 'disabled'"><a class="page-link" th:href="${pagingBase + 'page=' + (cur - 1)}"><i class="bi bi-chevron-left"></i></a></li>
+        <li class="page-item" th:if="${start > 0}"><a class="page-link" th:href="${pagingBase + 'page=0'}">1</a></li>
+        <li class="page-item disabled" th:if="${start > 1}"><span class="page-link">…</span></li>
+        <li class="page-item" th:each="i : ${#numbers.sequence(start, end)}" th:classappend="${i == cur} ? 'active'"><a class="page-link" th:href="${pagingBase + 'page=' + i}" th:text="${i + 1}">1</a></li>
+        <li class="page-item disabled" th:if="${end < last - 1}"><span class="page-link">…</span></li>
+        <li class="page-item" th:if="${end < last}"><a class="page-link" th:href="${pagingBase + 'page=' + last}" th:text="${last + 1}">N</a></li>
+        <li class="page-item" th:classappend="${page.last} ? 'disabled'"><a class="page-link" th:href="${pagingBase + 'page=' + (cur + 1)}"><i class="bi bi-chevron-right"></i></a></li>
+    </ul>
+    <div class="text-center text-muted small mt-2">Trang <span th:text="${page.number + 1}">1</span>/<span th:text="${page.totalPages}">1</span> · <span th:text="${page.totalElements}">0</span> kết quả</div>
+</nav>
+
+<!-- ===== Sao đánh giá ===== -->
+<span th:fragment="stars(value)" class="rating-stars">
+    <th:block th:each="i : ${#numbers.sequence(1, 5)}">
+        <i th:class="${i <= value} ? 'bi bi-star-fill' : (${i - value < 1} ? 'bi bi-star-half' : 'bi bi-star')"></i>
+    </th:block>
+</span>
+
+<!-- ===== Avatar người dùng ===== -->
+<span th:fragment="userAvatar(user, size)" class="avatar" th:classappend="${size}">
+    <img th:if="${user != null && user.avatar != null}" th:src="${user.avatar}" alt="">
+    <th:block th:if="${user == null || user.avatar == null}" th:text="${user != null ? user.initials : '?'}">A</th:block>
+</span>
+
+<!-- ===== Logo shop ===== -->
+<span th:fragment="shopAvatar(shop, size)" class="avatar shop-logo" th:classappend="${size}">
+    <img th:if="${shop.logo != null}" th:src="${shop.logo}" alt="">
+    <th:block th:if="${shop.logo == null}" th:text="${shop.initials}">S</th:block>
+</span>
+
+<!-- ===== Thẻ sản phẩm ===== -->
+<div th:fragment="productCard(product, wishlistIds)" class="product-card" th:classappend="${!product.inStock} ? 'sold-out'">
+    <div class="thumb-wrap">
+        <a class="thumb" th:href="@{/products/{slug}(slug=${product.slug})}">
+            <img class="fade-img" th:src="${product.thumbnail != null ? product.thumbnail : '/images/placeholder.svg'}" th:alt="${product.name}" loading="lazy" onerror="this.src='/images/placeholder.svg'">
+            <div class="badges">
+                <span class="badge-discount" th:if="${product.onSale}" th:text="'-' + ${product.discountPercent} + '%'">-20%</span>
+                <span class="badge-hot" th:if="${product.soldCount >= 500}"><i class="bi bi-fire"></i> Bán chạy</span>
+            </div>
+        </a>
+        <button type="button" class="wish" th:classappend="${wishlistIds != null && wishlistIds.contains(product.id)} ? 'active'" data-wishlist th:attr="data-product-id=${product.id}" title="Yêu thích" aria-label="Yêu thích">
+            <i th:class="${wishlistIds != null && wishlistIds.contains(product.id)} ? 'bi bi-heart-fill' : 'bi bi-heart'"></i>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm add-cart" th:if="${product.inStock}" data-add-to-cart th:attr="data-product-id=${product.id}"><i class="bi bi-bag-plus me-1"></i>Thêm vào giỏ</button>
+    </div>
+    <div class="body">
+        <span class="shop"><i class="bi bi-shop"></i><span class="line-clamp-1" th:text="${product.shop.name}">Shop</span></span>
+        <a class="name line-clamp-2" th:href="@{/products/{slug}(slug=${product.slug})}" th:text="${product.name}">Tên sản phẩm</a>
+        <div class="price-row">
+            <span class="price" th:text="${@fmt.money(product.effectivePrice)}">0₫</span>
+            <span class="price-old" th:if="${product.onSale}" th:text="${@fmt.money(product.price)}">0₫</span>
+        </div>
+        <div class="meta">
+            <span class="rating-pill"><i class="bi bi-star-fill"></i><span th:text="${@fmt.rating(product.avgRating)}">0</span><span class="fw-normal opacity-75" th:text="'(' + ${product.reviewCount} + ')'">(0)</span></span>
+            <span>Đã bán <span class="num" th:text="${@fmt.compact(product.soldCount)}">0</span></span>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Trạng thái đơn ===== -->
+<span th:fragment="orderStatus(status)" class="badge" th:classappend="'badge-soft-' + ${status.color}"><i th:class="'bi me-1 ' + ${status.icon}"></i><span th:text="${status.label}">Trạng thái</span></span>
+<span th:fragment="paymentStatus(order)" class="badge" th:classappend="'badge-soft-' + ${order.paymentStatus.color}"><i th:class="'bi me-1 ' + ${order.paymentMethod.icon}"></i><span th:text="${order.paymentStatus.label}">Thanh toán</span></span>
+
+<!-- ===== Voucher ticket ===== -->
+<div th:fragment="voucher(v)" class="voucher" th:classappend="${v.platform} ? 'platform'">
+    <div class="left">
+        <i th:class="${v.platform} ? 'bi bi-ticket-perforated-fill' : 'bi bi-shop'"></i>
+        <div th:text="${v.discountType.name() == 'PERCENT'} ? ('-' + ${v.discountValue.stripTrailingZeros().toPlainString()} + '%') : ('-' + ${@fmt.compact(v.discountValue)})">-10%</div>
+        <small th:text="${v.platform} ? 'Toàn sàn' : 'Shop'">Toàn sàn</small>
+    </div>
+    <div class="right">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+            <span class="code" th:text="${v.code}">CODE</span>
+            <button type="button" class="btn btn-soft btn-sm" th:attr="data-copy=${v.code}"><i class="bi bi-clipboard me-1"></i>Sao chép</button>
+        </div>
+        <div class="desc" th:text="${v.summary}">Giảm 10%</div>
+        <div class="exp"><i class="bi bi-clock me-1"></i>HSD: <span th:text="${@fmt.date(v.endAt)}">31/12</span> · Còn <span th:text="${v.remaining}">10</span> lượt<span th:if="${!v.platform && v.shop != null}"> · <a th:href="@{/shops/{slug}(slug=${v.shop.slug})}" th:text="${v.shop.name}">Shop</a></span></div>
+    </div>
+</div>
+
+<!-- ===== Empty state ===== -->
+<div th:fragment="empty(icon, title, text)" class="empty-state">
+    <i th:class="'bi ' + ${icon}"></i>
+    <h5 th:text="${title}">Không có dữ liệu</h5>
+    <p class="mb-0" th:text="${text}">Hãy thử lại sau</p>
+</div>
+
+</body>
+</html>

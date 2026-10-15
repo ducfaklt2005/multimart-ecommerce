@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title th:text="${shop.name}">Shop</title>
+</head>
+<body>
+<div layout:fragment="content" th:with="base='/shops/' + ${shop.slug}">
+
+    <!-- ===== Header shop ===== -->
+    <div class="card overflow-hidden mb-3">
+        <div style="height:200px;background:linear-gradient(135deg,var(--ink),var(--ink-3));background-size:cover;background-position:center" th:style="${shop.banner != null} ? 'height:200px;background-image:url(' + ${shop.banner} + ');background-size:cover;background-position:center'"></div>
+        <div class="p-3 p-lg-4">
+            <div class="d-flex flex-wrap gap-3 align-items-end" style="margin-top:-64px">
+                <div th:replace="~{fragments/common :: shopAvatar(${shop}, 'avatar-xl border border-4 border-white shadow-soft')}"></div>
+                <div class="flex-grow-1 pt-3">
+                    <h1 class="h4 mb-1 d-flex align-items-center gap-2" th:text="${shop.name}">Tên shop</h1>
+                    <div class="small text-muted"><i class="bi bi-geo-alt me-1"></i><span th:text="${shop.address}">Địa chỉ</span> · Tham gia <span th:text="${@fmt.date(shop.createdAt)}">ngày</span></div>
+                </div>
+                <div class="d-flex gap-2 pt-3">
+                    <button type="button" class="btn" th:if="${!isOwner}" th:classappend="${following} ? 'btn-outline-primary' : 'btn-primary'" data-follow th:attr="data-shop-id=${shop.id}">
+                        <i th:class="${following} ? 'bi bi-check2 me-1' : 'bi bi-plus-lg me-1'"></i><span th:text="${following} ? 'Đang theo dõi' : 'Theo dõi'">Theo dõi</span>
+                    </button>
+                    <a class="btn btn-primary" th:if="${isOwner}" href="/seller/dashboard"><i class="bi bi-speedometer2 me-1"></i>Quản lý shop</a>
+                </div>
+            </div>
+            <div class="row g-3 mt-2 text-center text-lg-start">
+                <div class="col-6 col-lg-2"><div class="small text-muted">Đánh giá</div><div class="fw-bold text-primary"><i class="bi bi-star-fill text-warning"></i> <span th:text="${@fmt.rating(shop.rating)}">0</span> <span class="text-muted fw-normal small">(<span th:text="${shop.reviewCount}">0</span>)</span></div></div>
+                <div class="col-6 col-lg-2"><div class="small text-muted">Sản phẩm</div><div class="fw-bold text-primary" th:text="${shop.productCount}">0</div></div>
+                <div class="col-6 col-lg-2"><div class="small text-muted">Người theo dõi</div><div class="fw-bold text-primary" data-follower-count th:text="${@fmt.compact(shop.followerCount)}">0</div></div>
+                <div class="col-6 col-lg-2"><div class="small text-muted">Đã bán</div><div class="fw-bold text-primary" th:text="${@fmt.compact(shop.soldCount)}">0</div></div>
+                <div class="col-12 col-lg-4"><div class="small text-muted">Liên hệ</div><div class="fw-semibold small"><i class="bi bi-telephone me-1"></i><span th:text="${shop.phone}">SĐT</span><span th:if="${shop.email != null}"> · <i class="bi bi-envelope me-1"></i><span th:text="${shop.email}">email</span></span></div></div>
+            </div>
+            <p class="text-muted small mt-3 mb-0" th:if="${shop.description != null}" th:text="${shop.description}">Mô tả</p>
+        </div>
+    </div>
+
+    <!-- ===== Voucher shop ===== -->
+    <section class="mb-3" th:if="${!#lists.isEmpty(vouchers)}">
+        <div class="row g-3">
+            <div class="col-md-6 col-xl-4" th:each="v : ${vouchers}"><div th:replace="~{fragments/common :: voucher(${v})}"></div></div>
+        </div>
+    </section>
+
+    <div class="row g-3">
+        <div class="col-lg-9">
+            <div class="sort-bar mb-3">
+                <form class="d-flex gap-2 me-2" th:action="${base}" method="get">
+                    <input type="hidden" name="sort" th:value="${filter.sort}">
+                    <input type="text" class="form-control form-control-sm" name="keyword" placeholder="Tìm trong shop..." th:value="${filter.keyword}" style="width:200px">
+                    <button class="btn btn-light btn-sm" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+                <a class="btn" th:classappend="${filter.sort == 'newest'} ? 'btn-primary' : 'btn-light'" th:href="${base + filter.withSort('newest')}">Mới nhất</a>
+                <a class="btn" th:classappend="${filter.sort == 'best_selling'} ? 'btn-primary' : 'btn-light'" th:href="${base + filter.withSort('best_selling')}">Bán chạy</a>
+                <a class="btn" th:classappend="${filter.sort == 'price_asc'} ? 'btn-primary' : 'btn-light'" th:href="${base + filter.withSort('price_asc')}">Giá <i class="bi bi-arrow-up"></i></a>
+                <a class="btn" th:classappend="${filter.sort == 'price_desc'} ? 'btn-primary' : 'btn-light'" th:href="${base + filter.withSort('price_desc')}">Giá <i class="bi bi-arrow-down"></i></a>
+                <span class="ms-auto small text-muted"><strong th:text="${page.totalElements}">0</strong> sản phẩm</span>
+            </div>
+
+            <div th:if="${page.isEmpty()}" class="card"><div th:replace="~{fragments/common :: empty('bi-box-seam', 'Shop chưa có sản phẩm phù hợp', 'Hãy quay lại sau nhé')}"></div></div>
+            <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-xl-4" th:unless="${page.isEmpty()}">
+                <div class="col" th:each="p : ${page.content}"><div th:replace="~{fragments/common :: productCard(${p}, ${wishlistIds})}"></div></div>
+            </div>
+            <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+        </div>
+        <div class="col-lg-3">
+            <div class="card">
+                <div class="card-header"><i class="bi bi-chat-square-heart me-2 text-primary"></i>Đánh giá gần đây</div>
+                <div class="card-body">
+                    <div th:if="${#lists.isEmpty(latestReviews)}" class="text-muted small text-center py-3">Chưa có đánh giá</div>
+                    <div class="mb-3" th:each="r : ${latestReviews}">
+                        <div class="d-flex align-items-center gap-2 small">
+                            <div th:replace="~{fragments/common :: userAvatar(${r.user}, 'avatar-sm')}"></div>
+                            <div><div class="fw-semibold" th:text="${r.user.fullName}">Người dùng</div><div th:replace="~{fragments/common :: stars(${r.rating})}"></div></div>
+                        </div>
+                        <div class="small mt-1 line-clamp-2" th:text="${r.comment != null ? r.comment : '(Không có nội dung)'}">Nội dung</div>
+                        <a class="small text-muted line-clamp-1" th:href="@{/products/{slug}(slug=${r.product.slug})}"><i class="bi bi-box me-1"></i><span th:text="${r.product.name}">Sản phẩm</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

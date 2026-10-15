@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Hóa đơn ' + ${order.code}">Hóa đơn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/app.css" rel="stylesheet">
+    <style>
+        body { background: #eef0f5; }
+        .invoice { max-width: 820px; margin: 2rem auto; background: #fff; padding: 2.5rem; border-radius: 16px; box-shadow: var(--mm-shadow); }
+        @media print { body { background: #fff; } .invoice { box-shadow: none; margin: 0; max-width: none; padding: 0; } }
+    </style>
+</head>
+<body>
+<div class="invoice">
+    <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+            <div class="brand"><span class="mark"><i class="bi bi-bag-heart-fill"></i></span><span>Multi<em>Mart</em></span></div>
+            <div class="small text-muted mt-2">Sàn thương mại điện tử đa nhà bán<br><span th:text="${siteAddress}">Địa chỉ</span> · Hotline <span th:text="${siteHotline}">1900</span></div>
+        </div>
+        <div class="text-end">
+            <h2 class="fw-bold mb-1">HÓA ĐƠN BÁN HÀNG</h2>
+            <div>Mã đơn: <strong th:text="${order.code}">MM</strong></div>
+            <div class="small text-muted">Ngày đặt: <span th:text="${@fmt.dateTime(order.createdAt)}">ngày</span></div>
+            <span th:replace="~{fragments/common :: orderStatus(${order.status})}"></span>
+        </div>
+    </div>
+    <div class="row g-4 mb-4">
+        <div class="col-6">
+            <div class="text-uppercase small fw-bold text-muted mb-1">Người bán</div>
+            <div class="fw-bold" th:text="${order.shop.name}">Shop</div>
+            <div class="small" th:text="${order.shop.address}">Địa chỉ</div>
+            <div class="small">ĐT: <span th:text="${order.shop.phone}">SĐT</span></div>
+        </div>
+        <div class="col-6">
+            <div class="text-uppercase small fw-bold text-muted mb-1">Người nhận</div>
+            <div class="fw-bold" th:text="${order.recipientName}">Tên</div>
+            <div class="small" th:text="${order.shippingAddress}">Địa chỉ</div>
+            <div class="small">ĐT: <span th:text="${order.phone}">SĐT</span></div>
+        </div>
+    </div>
+    <table class="table align-middle">
+        <thead><tr><th>#</th><th>Sản phẩm</th><th class="text-end">Đơn giá</th><th class="text-center">SL</th><th class="text-end">Thành tiền</th></tr></thead>
+        <tbody>
+        <tr th:each="it, st : ${order.items}">
+            <td th:text="${st.count}">1</td>
+            <td th:text="${it.productName}">Tên</td>
+            <td class="text-end" th:text="${@fmt.money(it.unitPrice)}">0₫</td>
+            <td class="text-center" th:text="${it.quantity}">1</td>
+            <td class="text-end" th:text="${@fmt.money(it.lineTotal)}">0₫</td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="row justify-content-end">
+        <div class="col-6">
+            <div class="summary-row"><span>Tiền hàng</span><span th:text="${@fmt.money(order.subtotal)}">0₫</span></div>
+            <div class="summary-row"><span>Phí vận chuyển</span><span th:text="${@fmt.money(order.shippingFee)}">0₫</span></div>
+            <div class="summary-row" th:if="${order.discount.signum() > 0}"><span>Giảm giá (<span th:text="${order.voucherCode}">CODE</span>)</span><span th:text="'-' + ${@fmt.money(order.discount)}">0₫</span></div>
+            <div class="summary-row total"><span>Tổng thanh toán</span><span th:text="${@fmt.money(order.total)}">0₫</span></div>
+            <div class="small text-muted mt-1">Hình thức: <span th:text="${order.paymentMethod.label}">COD</span> · <span th:text="${order.paymentStatus.label}">Chưa thanh toán</span></div>
+        </div>
+    </div>
+    <div class="text-center small text-muted mt-5">Cảm ơn quý khách đã mua sắm tại MultiMart!</div>
+    <div class="text-center mt-4 no-print">
+        <button class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer me-1"></i>In hóa đơn</button>
+        <a class="btn btn-light" th:href="@{/seller/orders/{code}(code=${order.code})}">Quay lại</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Lỗi hệ thống</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="error-page">
+        <div>
+            <div class="code">500</div>
+            <h2 class="mt-2">Đã có lỗi xảy ra</h2>
+            <p class="text-muted">Hệ thống gặp sự cố khi xử lý yêu cầu. Vui lòng thử lại sau ít phút.</p>
+            <a class="btn btn-primary" href="/"><i class="bi bi-house me-1"></i>Về trang chủ</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

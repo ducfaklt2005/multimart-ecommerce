@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Voucher</title>
+</head>
+<body>
+<div layout:fragment="content" th:with="admin=${#strings.startsWith(currentPath, '/admin')}, base=${#strings.startsWith(currentPath, '/admin')} ? '/admin/vouchers' : '/seller/vouchers'">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h4 mb-0"><i class="bi bi-ticket-perforated text-primary me-2"></i><span th:text="${admin} ? 'Voucher toàn sàn' : 'Voucher của shop'">Voucher</span> <span class="text-muted fs-6">(<span th:text="${page.totalElements}">0</span>)</span></h2>
+        <a class="btn btn-primary" th:href="${base + '/new'}"><i class="bi bi-plus-lg me-1"></i>Tạo voucher</a>
+    </div>
+    <div class="card">
+        <th:block th:if="${page.isEmpty()}"><div th:replace="~{fragments/common :: empty('bi-ticket-perforated', 'Chưa có voucher', 'Tạo mã giảm giá để thu hút khách hàng')}"></div></th:block>
+        <div class="table-responsive" th:unless="${page.isEmpty()}">
+            <table class="table table-hover mb-0 align-middle">
+                <thead><tr><th>Mã</th><th>Ưu đãi</th><th>Đơn tối thiểu</th><th>Đã dùng / SL</th><th>Hiệu lực</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+                <tbody>
+                <tr th:each="v : ${page.content}">
+                    <td><span class="code fw-bold font-monospace" th:text="${v.code}">CODE</span><div class="small text-muted line-clamp-1" th:if="${v.description != null}" th:text="${v.description}">mô tả</div></td>
+                    <td th:text="${v.summary}">Giảm</td>
+                    <td th:text="${v.minOrderValue.signum() > 0 ? @fmt.money(v.minOrderValue) : 'Không'}">0₫</td>
+                    <td><span th:text="${v.usedCount}">0</span> / <span th:text="${v.quantity}">100</span><div class="progress mt-1" style="height:5px;width:90px"><div class="progress-bar" th:style="'width:' + ${v.quantity > 0 ? v.usedCount * 100 / v.quantity : 0} + '%'"></div></div></td>
+                    <td class="small"><div th:text="${@fmt.dateTime(v.startAt)}">từ</div><div class="text-muted" th:text="${@fmt.dateTime(v.endAt)}">đến</div></td>
+                    <td>
+                        <span class="badge badge-soft-secondary" th:if="${!v.active}">Đã tắt</span>
+                        <span class="badge badge-soft-danger" th:if="${v.active && v.expired}">Hết hạn</span>
+                        <span class="badge badge-soft-warning" th:if="${v.active && !v.expired && v.notStarted}">Chưa bắt đầu</span>
+                        <span class="badge badge-soft-danger" th:if="${v.active && !v.expired && !v.notStarted && v.remaining == 0}">Hết lượt</span>
+                        <span class="badge badge-soft-success" th:if="${v.usableNow}">Đang chạy</span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-light btn-sm" th:href="${base + '/' + v.id + '/edit'}"><i class="bi bi-pencil"></i></a>
+                        <form class="d-inline" th:action="${base + '/' + v.id + '/toggle'}" method="post"><button class="btn btn-light btn-sm" type="submit" th:title="${v.active} ? 'Tắt' : 'Bật'"><i th:class="${v.active} ? 'bi bi-toggle-on text-success' : 'bi bi-toggle-off'"></i></button></form>
+                        <form class="d-inline" th:action="${base + '/' + v.id + '/delete'}" method="post" data-confirm="Xóa voucher này?"><button class="btn btn-light btn-sm text-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="header">
+    <!-- Topbar -->
+    <div class="topbar py-1 d-none d-md-block">
+        <div class="container d-flex align-items-center">
+            <div class="d-flex align-items-center">
+                <a th:href="${myShop != null && myShop.active} ? '/seller/dashboard' : '/seller/register'"><i class="bi bi-shop me-1"></i><span th:text="${myShop != null && myShop.active} ? 'Kênh người bán' : 'Trở thành người bán'">Kênh người bán</span></a>
+                <span class="sep">|</span>
+                <a th:if="${currentUser != null && currentUser.admin}" href="/admin"><i class="bi bi-shield-check me-1"></i>Quản trị</a>
+                <span class="sep" th:if="${currentUser != null && currentUser.admin}">|</span>
+                <a href="/vouchers"><i class="bi bi-ticket-perforated me-1"></i>Mã giảm giá</a>
+                <span class="sep">|</span>
+                <a href="/about"><i class="bi bi-info-circle me-1"></i>Về chúng tôi</a>
+            </div>
+            <div class="ms-auto d-flex align-items-center">
+                <a th:href="'tel:' + ${siteHotline}"><i class="bi bi-headset me-1"></i>Hỗ trợ: <span th:text="${siteHotline}">1900</span></a>
+                <span class="sep">|</span>
+                <th:block th:if="${currentUser == null}">
+                    <a href="/register">Đăng ký</a>
+                    <span class="sep">|</span>
+                    <a href="/login">Đăng nhập</a>
+                </th:block>
+                <th:block th:if="${currentUser != null}">
+                    <a href="/account"><i class="bi bi-person-circle me-1"></i><span th:text="${currentUser.fullName}">Người dùng</span></a>
+                </th:block>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main navbar -->
+    <div class="navbar-main py-2">
+        <div class="container d-flex align-items-center gap-3">
+            <button class="btn btn-light d-lg-none px-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Menu"><i class="bi bi-list fs-5"></i></button>
+            <a class="brand" href="/">
+                <span class="mark"><i class="bi bi-bag-heart-fill"></i></span>
+                <span class="d-none d-sm-inline">Multi<em>Mart</em><span class="dot">.</span></span>
+            </a>
+            <form class="search-box mx-auto" action="/products" method="get" autocomplete="off">
+                <input type="text" class="form-control" id="search-input" name="keyword" placeholder="Tìm sản phẩm, thương hiệu, shop..." th:value="${filter != null} ? ${filter.keyword} : ''">
+                <button class="btn btn-primary btn-search" type="submit" aria-label="Tìm kiếm"><i class="bi bi-search"></i></button>
+                <div class="search-suggest" id="search-suggest"></div>
+            </form>
+            <div class="d-flex align-items-center gap-1">
+                <button type="button" class="theme-toggle d-none d-md-inline-flex" data-theme-toggle title="Đổi giao diện"><i class="bi bi-moon-stars"></i></button>
+                <!-- Thông báo -->
+                <div class="dropdown" th:if="${currentUser != null}">
+                    <a class="nav-icon" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                        <i class="bi bi-bell"></i><span class="label">Thông báo</span>
+                        <span class="count" th:if="${unreadNotifications > 0}" th:text="${unreadNotifications > 99 ? '99+' : unreadNotifications}">0</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end notif-menu">
+                        <div class="d-flex align-items-center justify-content-between px-2 pb-2 border-bottom mb-1">
+                            <strong>Thông báo</strong>
+                            <form th:action="@{/notifications/read-all}" method="post" th:if="${unreadNotifications > 0}">
+                                <button class="btn btn-link btn-sm p-0" type="submit">Đánh dấu đã đọc</button>
+                            </form>
+                        </div>
+                        <div th:if="${#lists.isEmpty(latestNotifications)}" class="text-center text-muted small py-4">Chưa có thông báo nào</div>
+                        <a class="notif-item" th:each="n : ${latestNotifications}" th:classappend="${!n.read} ? 'unread'" th:href="@{/notifications/{id}(id=${n.id})}">
+                            <span class="icon-box" th:classappend="'bg-' + ${n.type.color} + '-subtle text-' + ${n.type.color}"><i th:class="'bi ' + ${n.type.icon}"></i></span>
+                            <div class="min-w-0">
+                                <div class="fw-semibold line-clamp-1" th:text="${n.title}">Tiêu đề</div>
+                                <div class="small text-muted line-clamp-2" th:text="${n.message}">Nội dung</div>
+                                <div class="small text-muted" th:text="${@fmt.ago(n.createdAt)}">1 phút trước</div>
+                            </div>
+                        </a>
+                        <a class="d-block text-center small fw-semibold pt-2 border-top mt-1" href="/notifications">Xem tất cả</a>
+                    </div>
+                </div>
+                <!-- Giỏ hàng -->
+                <a class="nav-icon" th:href="${currentUser != null} ? '/cart' : '/login'">
+                    <i class="bi bi-bag"></i><span class="label">Giỏ hàng</span>
+                    <span class="count" data-cart-count th:classappend="${cartCount == 0} ? 'd-none'" th:text="${cartCount}">0</span>
+                </a>
+                <!-- Tài khoản -->
+                <div class="dropdown">
+                    <a class="nav-icon" href="#" data-bs-toggle="dropdown">
+                        <i class="bi bi-person"></i><span class="label" th:text="${currentUser != null} ? 'Tài khoản' : 'Đăng nhập'">Tài khoản</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" th:if="${currentUser == null}">
+                        <li><a class="dropdown-item" href="/login"><i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập</a></li>
+                        <li><a class="dropdown-item" href="/register"><i class="bi bi-person-plus me-2"></i>Đăng ký</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><button class="dropdown-item" type="button" data-theme-toggle><i class="bi bi-moon-stars me-2"></i>Đổi giao diện sáng/tối</button></li>
+                    </ul>
+                    <ul class="dropdown-menu dropdown-menu-end" th:if="${currentUser != null}">
+                        <li class="px-3 py-2 d-flex align-items-center gap-2 border-bottom mb-1">
+                            <div th:replace="~{fragments/common :: userAvatar(${currentUser}, '')}"></div>
+                            <div class="min-w-0"><div class="fw-bold line-clamp-1" th:text="${currentUser.fullName}">Tên</div><small class="text-muted" th:text="${currentUser.email}">email</small></div>
+                        </li>
+                        <li><a class="dropdown-item" href="/account"><i class="bi bi-person me-2"></i>Hồ sơ của tôi</a></li>
+                        <li><a class="dropdown-item d-flex align-items-center justify-content-between" href="/account/wallet"><span><i class="bi bi-wallet2 me-2"></i>Ví MultiMart</span><span class="badge badge-soft-success ms-2" th:text="${@fmt.money(currentUser.walletBalance)}">0₫</span></a></li>
+                        <li><a class="dropdown-item" href="/orders"><i class="bi bi-receipt me-2"></i>Đơn mua</a></li>
+                        <li><a class="dropdown-item" href="/account/wishlist"><i class="bi bi-heart me-2"></i>Yêu thích</a></li>
+                        <li><a class="dropdown-item" href="/account/addresses"><i class="bi bi-geo-alt me-2"></i>Sổ địa chỉ</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li th:if="${currentUser.admin}"><a class="dropdown-item" href="/admin"><i class="bi bi-shield-check me-2"></i>Trang quản trị</a></li>
+                        <li><a class="dropdown-item" th:href="${myShop != null && myShop.active} ? '/seller/dashboard' : '/seller/register'"><i class="bi bi-shop me-2"></i><span th:text="${myShop != null && myShop.active} ? 'Kênh người bán' : 'Đăng ký bán hàng'">Kênh người bán</span></a></li>
+                        <li><button class="dropdown-item d-md-none" type="button" data-theme-toggle><i class="bi bi-moon-stars me-2"></i>Đổi giao diện sáng/tối</button></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form th:action="@{/logout}" method="post">
+                                <button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category bar -->
+    <div class="category-bar d-none d-lg-block">
+        <div class="container">
+            <ul class="nav">
+                <li class="nav-item"><a class="nav-link" href="/products"><i class="bi bi-grid-fill"></i>Tất cả</a></li>
+                <li class="nav-item dropdown" th:each="c : ${menuCategories}">
+                    <a class="nav-link" th:href="@{/categories/{slug}(slug=${c.slug})}"><i th:class="'bi ' + ${c.icon != null ? c.icon : 'bi-tag'}"></i><span th:text="${c.name}">Danh mục</span></a>
+                    <ul class="dropdown-menu" th:if="${!#lists.isEmpty(c.children)}">
+                        <li th:each="child : ${c.children}" th:if="${child.active}"><a class="dropdown-item" th:href="@{/categories/{slug}(slug=${child.slug})}" th:text="${child.name}">Con</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item ms-auto"><a class="nav-link hot" href="/products?onSale=true&sort=discount"><i class="bi bi-lightning-charge-fill"></i>Flash Sale</a></li>
+                <li class="nav-item"><a class="nav-link" href="/shops"><i class="bi bi-shop"></i>Shop nổi bật</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header border-bottom">
+            <a class="brand text-dark" href="/"><span class="mark"><i class="bi bi-bag-heart-fill"></i></span><span style="color:var(--bs-heading-color)">Multi<em style="color:var(--teal)">Mart</em></span></a>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="list-group list-group-flush">
+                <a class="list-group-item" href="/products"><i class="bi bi-grid-fill me-2 text-primary"></i>Tất cả sản phẩm</a>
+                <a class="list-group-item" th:each="c : ${menuCategories}" th:href="@{/categories/{slug}(slug=${c.slug})}"><i th:class="'bi me-2 text-primary ' + ${c.icon != null ? c.icon : 'bi-tag'}"></i><span th:text="${c.name}">Danh mục</span></a>
+                <a class="list-group-item" href="/shops"><i class="bi bi-shop me-2 text-primary"></i>Shop nổi bật</a>
+                <a class="list-group-item" href="/vouchers"><i class="bi bi-ticket-perforated me-2 text-primary"></i>Mã giảm giá</a>
+                <a class="list-group-item" th:href="${myShop != null && myShop.active} ? '/seller/dashboard' : '/seller/register'"><i class="bi bi-shop-window me-2 text-primary"></i>Kênh người bán</a>
+                <a class="list-group-item" th:if="${currentUser != null && currentUser.admin}" href="/admin"><i class="bi bi-shield-check me-2 text-primary"></i>Quản trị</a>
+                <a class="list-group-item" th:if="${currentUser == null}" href="/login"><i class="bi bi-box-arrow-in-right me-2 text-primary"></i>Đăng nhập / Đăng ký</a>
+                <button class="list-group-item text-start" type="button" data-theme-toggle><i class="bi bi-moon-stars me-2 text-primary"></i>Đổi giao diện sáng/tối</button>
+            </div>
+        </div>
+    </div>
+</header>
+</body>
+</html>

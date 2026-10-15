@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Trang chủ</title>
+</head>
+<body>
+<div layout:fragment="content">
+
+    <!-- ===== Hero bento ===== -->
+    <div class="hero-grid mb-4">
+        <div id="heroCarousel" class="carousel slide hero grain" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-indicators" th:if="${banners.size() > 1}">
+                <button type="button" data-bs-target="#heroCarousel" th:each="b, st : ${banners}" th:attr="data-bs-slide-to=${st.index}" th:classappend="${st.first} ? 'active'"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item" th:each="b, st : ${banners}" th:classappend="${st.first} ? 'active'">
+                    <img th:src="${b.imageUrl}" th:alt="${b.title}" onerror="this.src='/images/banner-default.svg'">
+                    <div class="caption">
+                        <div>
+                            <span class="eyebrow">Ưu đãi hôm nay</span>
+                            <h2 th:text="${b.title}">Tiêu đề</h2>
+                            <p th:text="${b.subtitle}">Mô tả</p>
+                            <a class="btn btn-accent btn-lg mt-2" th:href="${b.link != null ? b.link : '/products'}"><span th:text="${b.buttonText != null ? b.buttonText : 'Mua ngay'}">Mua ngay</span><i class="bi bi-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item active" th:if="${#lists.isEmpty(banners)}">
+                    <img src="/images/banner-default.svg" alt="">
+                    <div class="caption"><div><span class="eyebrow">MultiMart</span><h2>Chào mừng đến với MultiMart</h2><p>Hàng nghìn sản phẩm từ các shop uy tín.</p><a class="btn btn-accent btn-lg mt-2" href="/products">Khám phá ngay</a></div></div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" th:if="${banners.size() > 1}"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" th:if="${banners.size() > 1}"><span class="carousel-control-next-icon"></span></button>
+        </div>
+        <a class="hero-side a" href="/products?onSale=true&sort=discount">
+            <i class="bi bi-lightning-charge-fill big"></i>
+            <span class="tag">Hôm nay</span>
+            <h5>Flash Sale</h5>
+            <p>Giảm đến 50% – số lượng có hạn</p>
+            <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+        </a>
+        <a class="hero-side b" th:href="${myShop != null && myShop.active} ? '/seller/dashboard' : '/seller/register'">
+            <i class="bi bi-shop big"></i>
+            <span class="tag">Người bán</span>
+            <h5>Mở shop miễn phí</h5>
+            <p>Bán hàng cùng hàng nghìn nhà bán khác</p>
+            <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+        </a>
+    </div>
+
+    <!-- ===== Cam kết ===== -->
+    <div class="trust-strip mb-5 reveal">
+        <div class="item"><i class="bi bi-truck"></i><div><strong>Miễn phí vận chuyển</strong><span>Đơn từ <span th:text="${@fmt.money(freeShipThreshold)}">500.000₫</span> mỗi shop</span></div></div>
+        <div class="item"><i class="bi bi-patch-check"></i><div><strong>Hàng chính hãng</strong><span>Hoàn tiền 100% nếu hàng giả</span></div></div>
+        <div class="item"><i class="bi bi-arrow-repeat"></i><div><strong>Đổi trả dễ dàng</strong><span>Trong vòng 7 ngày</span></div></div>
+        <div class="item"><i class="bi bi-headset"></i><div><strong>Hỗ trợ 24/7</strong><span>Hotline <span th:text="${siteHotline}">1900</span></span></div></div>
+    </div>
+
+    <!-- ===== Danh mục ===== -->
+    <section class="mb-5 reveal">
+        <div class="section-title">
+            <div><span class="eyebrow">Khám phá</span><h2>Danh mục nổi bật</h2></div>
+            <a class="more" href="/products">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-2 row-cols-4 row-cols-sm-6 row-cols-lg-12">
+            <div class="col" th:each="c : ${menuCategories}">
+                <a class="cat-tile" th:href="@{/categories/{slug}(slug=${c.slug})}">
+                    <i th:class="'bi ' + ${c.icon != null ? c.icon : 'bi-tag'}"></i>
+                    <span class="line-clamp-2" th:text="${c.name}">Danh mục</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Flash sale ===== -->
+    <section class="flash-sale mb-5 reveal" th:if="${!#lists.isEmpty(flashSale)}">
+        <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="title"><i class="bi bi-lightning-charge-fill"></i>FLASH SALE</div>
+                <div class="d-flex align-items-center gap-2 small fw-semibold opacity-75">Kết thúc sau <span class="countdown" data-countdown></span></div>
+            </div>
+            <a class="more" href="/products?onSale=true&sort=discount">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="h-scroll">
+            <div th:each="p : ${flashSale}"><div th:replace="~{fragments/common :: productCard(${p}, null)}"></div></div>
+        </div>
+    </section>
+
+    <!-- ===== Voucher ===== -->
+    <section class="mb-5 reveal" th:if="${!#lists.isEmpty(vouchers)}">
+        <div class="section-title">
+            <div><span class="eyebrow">Săn ưu đãi</span><h2>Mã giảm giá toàn sàn</h2></div>
+            <a class="more" href="/vouchers">Kho voucher <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6 col-xl-3" th:each="v : ${vouchers}"><div th:replace="~{fragments/common :: voucher(${v})}"></div></div>
+        </div>
+    </section>
+
+    <!-- ===== Gợi ý ===== -->
+    <section class="mb-5">
+        <div class="section-title reveal">
+            <div><span class="eyebrow">Dành cho bạn</span><h2>Gợi ý hôm nay</h2></div>
+            <a class="more" href="/products?sort=popular">Xem thêm <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-4">
+            <div class="col reveal" th:each="p : ${featured}"><div th:replace="~{fragments/common :: productCard(${p}, null)}"></div></div>
+        </div>
+    </section>
+
+    <!-- ===== Shop nổi bật ===== -->
+    <section class="mb-5" th:if="${!#lists.isEmpty(topShops)}">
+        <div class="section-title reveal">
+            <div><span class="eyebrow">Nhà bán uy tín</span><h2>Shop nổi bật</h2></div>
+            <a class="more" href="/shops">Tất cả shop <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-xl-6">
+            <div class="col reveal" th:each="s : ${topShops}">
+                <a class="shop-card d-block" th:href="@{/shops/{slug}(slug=${s.slug})}">
+                    <div class="cover" th:style="${s.banner != null} ? 'background-image:url(' + ${s.banner} + ')'"></div>
+                    <div class="logo-wrap"><div th:replace="~{fragments/common :: shopAvatar(${s}, '')}"></div></div>
+                    <div class="p-3 pt-2">
+                        <div class="fw-bold line-clamp-1 text-dark" th:text="${s.name}">Shop</div>
+                        <div class="small text-muted"><span th:replace="~{fragments/common :: stars(${s.rating})}"></span> <span th:text="${@fmt.rating(s.rating)}">0</span></div>
+                        <div class="stats mt-2">
+                            <div><strong th:text="${s.productCount}">0</strong>sản phẩm</div>
+                            <div><strong th:text="${@fmt.compact(s.followerCount)}">0</strong>theo dõi</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Bán chạy ===== -->
+    <section class="mb-5" th:if="${!#lists.isEmpty(bestSellers)}">
+        <div class="section-title reveal">
+            <div><span class="eyebrow">Được yêu thích</span><h2>Bán chạy nhất</h2></div>
+            <a class="more" href="/products?sort=best_selling">Xem thêm <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-4">
+            <div class="col reveal" th:each="p : ${bestSellers}"><div th:replace="~{fragments/common :: productCard(${p}, null)}"></div></div>
+        </div>
+    </section>
+
+    <!-- ===== Mới nhất ===== -->
+    <section class="mb-5">
+        <div class="section-title reveal">
+            <div><span class="eyebrow">Vừa lên kệ</span><h2>Sản phẩm mới</h2></div>
+            <a class="more" href="/products?sort=newest">Xem thêm <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6">
+            <div class="col reveal" th:each="p : ${newest}"><div th:replace="~{fragments/common :: productCard(${p}, null)}"></div></div>
+        </div>
+    </section>
+
+    <!-- ===== CTA người bán ===== -->
+    <section class="cta-band reveal">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <span class="eyebrow" style="color:#5ad0c8">Dành cho người bán</span>
+                <h3 class="mt-2 mb-2">Bắt đầu bán hàng trên MultiMart</h3>
+                <p class="mb-0 text-white-50">Mở shop miễn phí, tiếp cận hàng nghìn khách hàng, quản lý đơn hàng – doanh thu – voucher trong một kênh người bán chuyên nghiệp.</p>
+                <div class="chips"><span>Duyệt shop trong 24h</span><span>Hoa hồng minh bạch</span><span>Rút tiền về ngân hàng</span><span>Báo cáo theo thời gian thực</span></div>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a class="btn btn-accent btn-lg" th:href="${myShop != null && myShop.active} ? '/seller/dashboard' : '/seller/register'"><i class="bi bi-shop me-2"></i>Mở shop ngay</a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

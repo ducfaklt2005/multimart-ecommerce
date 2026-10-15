@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Về MultiMart</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="rounded-4 p-4 p-lg-5 mb-4 text-white" style="background:linear-gradient(135deg,var(--ink),var(--ink-3))">
+        <h1 class="fw-bold">Về MultiMart</h1>
+        <p class="mb-0 text-white-50" style="max-width:720px">MultiMart là sàn thương mại điện tử đa nhà bán (multi-vendor marketplace) được xây dựng bằng Spring Boot, Spring Security, Spring Data JPA, Thymeleaf và MySQL. Nền tảng kết nối người mua với nhiều shop độc lập, xử lý tách đơn theo shop, thanh toán, voucher, đánh giá và đối soát doanh thu.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="card h-100 p-4"><div class="icon-box bg-soft text-primary mb-3"><i class="bi bi-people"></i></div><h5>3 vai trò rõ ràng</h5><p class="text-muted small mb-0">Khách hàng mua sắm, người bán quản lý shop, quản trị viên vận hành sàn – mỗi vai trò có khu vực riêng, phân quyền bằng Spring Security.</p></div></div>
+        <div class="col-md-4"><div class="card h-100 p-4"><div class="icon-box bg-soft text-primary mb-3"><i class="bi bi-diagram-3"></i></div><h5>Tách đơn theo shop</h5><p class="text-muted small mb-0">Một lần thanh toán có thể tạo nhiều đơn hàng, mỗi đơn thuộc một shop, có phí ship, voucher và hoa hồng riêng.</p></div></div>
+        <div class="col-md-4"><div class="card h-100 p-4"><div class="icon-box bg-soft text-primary mb-3"><i class="bi bi-wallet2"></i></div><h5>Ví & đối soát</h5><p class="text-muted small mb-0">Doanh thu được cộng vào ví shop sau khi trừ hoa hồng sàn; người bán yêu cầu rút tiền và admin duyệt.</p></div></div>
+    </div>
+
+    <div class="card p-4 mb-3" id="shipping">
+        <h4><i class="bi bi-truck text-primary me-2"></i>Chính sách vận chuyển</h4>
+        <p class="mb-0 text-muted">Phí vận chuyển tính theo từng shop. Đơn hàng của một shop đạt giá trị từ <strong th:text="${@fmt.money(freeShipThreshold)}">500.000₫</strong> được miễn phí vận chuyển. Thời gian giao dự kiến 2–5 ngày làm việc.</p>
+    </div>
+    <div class="card p-4 mb-3" id="return">
+        <h4><i class="bi bi-arrow-repeat text-primary me-2"></i>Đổi trả & hoàn tiền</h4>
+        <p class="mb-0 text-muted">Khách hàng có thể hủy đơn khi shop chưa xác nhận. Với đơn đã thanh toán trực tuyến bị hủy, số tiền sẽ được hoàn lại. Sau khi nhận hàng, khách có 7 ngày để phản ánh nếu sản phẩm không đúng mô tả.</p>
+    </div>
+    <div class="card p-4 mb-3" id="payment">
+        <h4><i class="bi bi-credit-card text-primary me-2"></i>Hướng dẫn thanh toán</h4>
+        <p class="mb-0 text-muted">Hỗ trợ thanh toán khi nhận hàng (COD) và thanh toán trực tuyến (mô phỏng cổng ví điện tử/thẻ). Đơn COD được ghi nhận thanh toán khi giao thành công.</p>
+    </div>
+    <div class="card p-4" id="seller">
+        <h4><i class="bi bi-shop text-primary me-2"></i>Chính sách người bán</h4>
+        <p class="text-muted">Bất kỳ tài khoản nào cũng có thể đăng ký mở shop. Hồ sơ được quản trị viên duyệt trước khi hoạt động. Sàn thu hoa hồng trên giá trị hàng hóa của mỗi đơn hoàn thành; phần còn lại được cộng vào ví shop.</p>
+        <a class="btn btn-primary" th:href="${myShop != null && myShop.active} ? '/seller/dashboard' : '/seller/register'"><i class="bi bi-shop me-2"></i>Đăng ký bán hàng</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Thông báo</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row g-3">
+        <div class="col-lg-3"><div th:replace="~{fragments/account-nav :: nav}"></div></div>
+        <div class="col-lg-9">
+            <div class="card">
+                <div class="card-header d-flex align-items-center justify-content-between">
+                    <span><i class="bi bi-bell text-primary me-2"></i>Thông báo <span class="badge bg-primary ms-1" th:if="${unreadNotifications > 0}" th:text="${unreadNotifications} + ' mới'">0</span></span>
+                    <form th:action="@{/notifications/read-all}" method="post" th:if="${unreadNotifications > 0}"><button class="btn btn-light btn-sm" type="submit"><i class="bi bi-check2-all me-1"></i>Đánh dấu tất cả đã đọc</button></form>
+                </div>
+                <th:block th:if="${page.isEmpty()}"><div th:replace="~{fragments/common :: empty('bi-bell-slash', 'Chưa có thông báo', 'Các cập nhật về đơn hàng, khuyến mãi sẽ hiển thị ở đây')}"></div></th:block>
+                <div class="list-group list-group-flush">
+                    <a class="list-group-item list-group-item-action d-flex gap-3 py-3" th:each="n : ${page.content}" th:classappend="${!n.read} ? 'bg-soft'" th:href="@{/notifications/{id}(id=${n.id})}">
+                        <span class="icon-box" th:classappend="'bg-' + ${n.type.color} + '-subtle text-' + ${n.type.color}"><i th:class="'bi ' + ${n.type.icon}"></i></span>
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="d-flex justify-content-between gap-2"><span class="fw-semibold" th:text="${n.title}">Tiêu đề</span><small class="text-muted text-nowrap" th:text="${@fmt.ago(n.createdAt)}">lúc</small></div>
+                            <div class="small text-muted" th:text="${n.message}">Nội dung</div>
+                        </div>
+                        <span class="align-self-center" th:if="${!n.read}"><span class="badge rounded-pill bg-primary">&nbsp;</span></span>
+                    </a>
+                </div>
+            </div>
+            <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

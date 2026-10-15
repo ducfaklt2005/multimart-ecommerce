@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Danh sách shop</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <div>
+            <h1 class="h4 mb-1"><i class="bi bi-shop text-primary me-2"></i>Các shop trên MultiMart</h1>
+            <p class="text-muted mb-0 small">Hơn <strong th:text="${page.totalElements}">0</strong> nhà bán đang hoạt động</p>
+        </div>
+        <form class="d-flex gap-2" action="/shops" method="get">
+            <input type="text" class="form-control" name="keyword" placeholder="Tìm shop..." th:value="${keyword}">
+            <button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+    </div>
+
+    <div th:if="${page.isEmpty()}" class="card"><div th:replace="~{fragments/common :: empty('bi-shop', 'Không tìm thấy shop', 'Thử từ khóa khác nhé')}"></div></div>
+
+    <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4">
+        <div class="col" th:each="s : ${page.content}">
+            <div class="shop-card">
+                <div class="cover" th:style="${s.banner != null} ? 'background-image:url(' + ${s.banner} + ')'"></div>
+                <div class="logo-wrap"><div th:replace="~{fragments/common :: shopAvatar(${s}, '')}"></div></div>
+                <div class="p-3 pt-2">
+                    <a class="fw-bold text-dark fs-6 line-clamp-1" th:href="@{/shops/{slug}(slug=${s.slug})}" th:text="${s.name}">Shop</a>
+                    <div class="small text-muted line-clamp-2 mt-1" th:text="${s.description != null ? s.description : 'Shop chưa có mô tả'}">Mô tả</div>
+                    <div class="stats mt-2">
+                        <div><strong><i class="bi bi-star-fill text-warning"></i> <span th:text="${@fmt.rating(s.rating)}">0</span></strong>đánh giá</div>
+                        <div><strong th:text="${s.productCount}">0</strong>sản phẩm</div>
+                        <div><strong th:text="${@fmt.compact(s.followerCount)}">0</strong>theo dõi</div>
+                    </div>
+                    <a class="btn btn-soft btn-sm w-100 mt-3" th:href="@{/shops/{slug}(slug=${s.slug})}">Xem shop <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+</div>
+</body>
+</html>

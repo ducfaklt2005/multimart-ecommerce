@@ -1,0 +1,177 @@
+Ảnh sản phẩm demo lấy từ Wikimedia Commons (giấy phép tự do, ghi công theo yêu cầu của từng ảnh).
+Ảnh bìa shop và banner trang chủ cũng lấy từ Wikimedia Commons (xem danh sách bên dưới).
+
+iphone-15-pro-max.jpg: File:IPhone 15 pro.png — Ka Kit Pang — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:IPhone_15_pro.png
+iphone-15-pro-max-2.jpg: File:IPhone (Plus).jpg — Ka Kit Pang — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:IPhone_(Plus).jpg
+samsung-galaxy-s24-ultra.jpg: File:Samsung Galaxy S24 (webtekno) 008.png — webtekno — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S24_(webtekno)_008.png
+samsung-galaxy-s24-ultra-2.jpg: File:SAMSUNG Galaxy S24 Ultra (6).jpg — Dinkun Chen — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_S24_Ultra_(6).jpg
+xiaomi-redmi-note-13-pro.jpg: File:Redmi Note 14 Pro (1).jpg — 茅野ふたば — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Redmi_Note_14_Pro_(1).jpg
+xiaomi-redmi-note-13-pro-2.jpg: File:Redmi Note 14 Pro+ (2).jpg — 茅野ふたば — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Redmi_Note_14_Pro+_(2).jpg
+sony-wh-1000xm5.jpg: File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.3.jpg — www.digitalpush.net — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.3.jpg
+sony-wh-1000xm5-2.jpg: File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.2.jpg — www.digitalpush.net — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.2.jpg
+apple-airpods-pro-2.jpg: File:AirPods Pro 1.jpg — — aconcagua (talk) — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:AirPods_Pro_1.jpg
+apple-airpods-pro-2-2.jpg: File:AirPods Pro (2nd generation).jpg — Hajoon0102 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:AirPods_Pro_(2nd_generation).jpg
+anker-65w-gan.jpg: File:Anker-PowerPort-40W-5-Port-USB-Ladegeraet.2.jpg — www.digitalpush.net — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Anker-PowerPort-40W-5-Port-USB-Ladegeraet.2.jpg
+anker-65w-gan-2.jpg: File:Anker-PowerPort-40W-5-Port-USB-Ladegeraet.jpg — www.digitalpush.net — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Anker-PowerPort-40W-5-Port-USB-Ladegeraet.jpg
+baseus-usb-c-100w.jpg: File:USB-C cable 2017 A.jpg — Fructibus — CC0 — https://commons.wikimedia.org/wiki/File:USB-C_cable_2017_A.jpg
+baseus-usb-c-100w-2.jpg: File:USB Type-C Cable - iPad USB-C Charger (45640822114).jpg — Tony Webster from Minneapolis, Minnesota, United States — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:USB_Type-C_Cable_-_iPad_USB-C_Charger_(45640822114).jpg
+spigen-case-iphone.jpg: File:Apple iPhone 17 Silicone Case (Black) unboxing.jpg — 茅野ふたば — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Apple_iPhone_17_Silicone_Case_(Black)_unboxing.jpg
+spigen-case-iphone-2.jpg: File:Apple iPhone 17 Silicone Case (Black).jpg — 茅野ふたば — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Apple_iPhone_17_Silicone_Case_(Black).jpg
+macbook-air-m3.jpg: File:M2 Macbook Air Starlight model.jpg — KKPCW（Kyu3） — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:M2_Macbook_Air_Starlight_model.jpg
+macbook-air-m3-2.jpg: File:Macbook Air M1 Silver PNG.png — L — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Macbook_Air_M1_Silver_PNG.png
+dell-xps-13.jpg: File:DELL XPS 13 and 15 (37080596413).jpg — Tinh tế Photo — CC0 — https://commons.wikimedia.org/wiki/File:DELL_XPS_13_and_15_(37080596413).jpg
+dell-xps-13-2.jpg: File:Dell XPS L702X.jpg — The Great Epiphany — CC0 — https://commons.wikimedia.org/wiki/File:Dell_XPS_L702X.jpg
+asus-tuf-gaming-f15.jpg: File:Der ASUS ROG Strix Scar-Laptop im Hands-on (极客湾Geekerwan) 06.png — 极客湾Geekerwan — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Der_ASUS_ROG_Strix_Scar-Laptop_im_Hands-on_(极客湾Geekerwan)_06.png
+asus-tuf-gaming-f15-2.jpg: File:ASUS TUF Gaming 5 Pro Laptop.jpg — HuangWending18072009 — CC0 — https://commons.wikimedia.org/wiki/File:ASUS_TUF_Gaming_5_Pro_Laptop.jpg
+lg-ultragear-27.jpg: File:Standing-desk-with-computer.jpg — Nelsnelson — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Standing-desk-with-computer.jpg
+lg-ultragear-27-2.jpg: File:Workspace setup with a computer monitor and desk lamp in an office environment.jpg — Shixart1985 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Workspace_setup_with_a_computer_monitor_and_desk_lamp_in_an_office_environment.jpg
+keychron-k2-pro.jpg: File:Keychron K8 Non-Backlight Wireless Mechanical Keyboard (closeup).jpg — Triple-green — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Keychron_K8_Non-Backlight_Wireless_Mechanical_Keyboard_(closeup).jpg
+keychron-k2-pro-2.jpg: File:Keychron K8 Non-Backlight Wireless Mechanical Keyboard - 52772428371.jpg — Triple-green — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Keychron_K8_Non-Backlight_Wireless_Mechanical_Keyboard_-_52772428371.jpg
+logitech-mx-master-3s.jpg: File:Logitech MX Master 3S HS05.jpg — Hayden Schiff — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Logitech_MX_Master_3S_HS05.jpg
+logitech-mx-master-3s-2.jpg: File:2017 Mysz komputerowa Logitech MX Master.jpg — Jacek Halicki — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2017_Mysz_komputerowa_Logitech_MX_Master.jpg
+samsung-980-pro-1tb.jpg: File:SAMSUNG M.2 NVMe SSD 990 PRO 4TB.jpg — Dinkun Chen — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg
+samsung-980-pro-1tb-2.jpg: File:SAMSUNG M.2 NVMe SSD 990 PRO 4TB (2).jpg — Dinkun Chen — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB_(2).jpg
+apple-watch-series-9.jpg: File:Apple Watch-yellow.jpg — Wiyre Media — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Apple_Watch-yellow.jpg
+apple-watch-series-9-2.jpg: File:Apple Watch Series 8 Midnight Aluminium Case.jpg — Terminator216 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Apple_Watch_Series_8_Midnight_Aluminium_Case.jpg
+garmin-forerunner-265.jpg: File:Forerunner 265.jpg — 3r1ccc — CC0 — https://commons.wikimedia.org/wiki/File:Forerunner_265.jpg
+garmin-forerunner-265-2.jpg: File:Garmin Forerunner 55.jpg — Melyanac — CC0 — https://commons.wikimedia.org/wiki/File:Garmin_Forerunner_55.jpg
+ao-thun-nam-cotton.jpg: File:T-Shirt Wikipedia white.jpg — Wikimedia Deutschland — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:T-Shirt_Wikipedia_white.jpg
+ao-thun-nam-cotton-2.jpg: File:BlueIEditShirt-plainBackground.jpeg — Daniel Furon under contract for the Wikimedia Foundation — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:BlueIEditShirt-plainBackground.jpeg
+ao-so-mi-nam-oxford.jpg: File:Camisade puño doble.jpg — Incal — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Camisade_puño_doble.jpg
+ao-so-mi-nam-oxford-2.jpg: File:Button down dress shirts for men.jpg — Modern Fellows — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Button_down_dress_shirts_for_men.jpg
+quan-jeans-nam-slim.jpg: File:Blue Jeans from the rear.jpg — The Hidden Collection — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Blue_Jeans_from_the_rear.jpg
+quan-jeans-nam-slim-2.jpg: File:Levi's 501 jeans 'small e' Red Tab (2025-12-19) 4.jpg — Olgierd Rudak — CC0 — https://commons.wikimedia.org/wiki/File:Levi's_501_jeans_'small_e'_Red_Tab_(2025-12-19)_4.jpg
+ao-khoac-bomber-nam.jpg: File:MA-1 Jacket in petrol.jpg — The original uploader was Spuggie at English Wikipedia. — CC BY 2.5 — https://commons.wikimedia.org/wiki/File:MA-1_Jacket_in_petrol.jpg
+ao-khoac-bomber-nam-2.jpg: File:BHC-Fliegerjacke.jpg — Nolispanmo — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:BHC-Fliegerjacke.jpg
+vay-dam-hoa-nhi.jpg: File:Black Hat, Floral Print Skater Dress, and Bronze Shoes (17224741516).jpg — Jamie — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Black_Hat,_Floral_Print_Skater_Dress,_and_Bronze_Shoes_(17224741516).jpg
+vay-dam-hoa-nhi-2.jpg: File:Black Floral Print Dress, Bronze Fisherman Sandals, and a Black Boater Hat (17064500769).jpg — Jamie — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Black_Floral_Print_Dress,_Bronze_Fisherman_Sandals,_and_a_Black_Boater_Hat_(17064500769).jpg
+ao-blouse-nu.jpg: File:Blouse MET CI63.38.3 F.jpg — Jeanne Lanvin / Lanvin — CC0 — https://commons.wikimedia.org/wiki/File:Blouse_MET_CI63.38.3_F.jpg
+ao-blouse-nu-2.jpg: File:Vintage Back-Buttoned Satin Blouse & Leather Pencil Skirt.jpg — Pyelno — CC0 — https://commons.wikimedia.org/wiki/File:Vintage_Back-Buttoned_Satin_Blouse_&_Leather_Pencil_Skirt.jpg
+quan-culottes-nu.jpg: File:Culottes (drawing).jpg — David Ring — CC0 — https://commons.wikimedia.org/wiki/File:Culottes_(drawing).jpg
+quan-culottes-nu-2.jpg: File:Culottes (AM 2015.29.6-3).jpg — JM Corporate Division — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Culottes_(AM_2015.29.6-3).jpg
+tui-xach-nu-cong-so.jpg: File:Kelly Bag.jpg — Wen-Cheng Liu — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Kelly_Bag.jpg
+tui-xach-nu-cong-so-2.jpg: File:Leather handbag by Les cuirs d'Agathe (DSC07738).jpg — Trougnouf (Benoit Brummer), Les cuirs d'Agathe — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Leather_handbag_by_Les_cuirs_d'Agathe_(DSC07738).jpg
+nike-air-force-1.jpg: File:Air Force 1.JPG — Xanor — CC0 — https://commons.wikimedia.org/wiki/File:Air_Force_1.JPG
+nike-air-force-1-2.jpg: File:Nike air Force 1 white on white.jpg — HI 622 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Nike_air_Force_1_white_on_white.jpg
+adidas-ultraboost-light.jpg: File:Adidas Ultra Boost 4 running shoes.jpeg — Dough4872 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Adidas_Ultra_Boost_4_running_shoes.jpeg
+adidas-ultraboost-light-2.jpg: File:Adidas Adizero Boston 12 Taipei Marathon Collaboration Edition.jpeg — SUNSmania41 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Adidas_Adizero_Boston_12_Taipei_Marathon_Collaboration_Edition.jpeg
+giay-da-nam-oxford.jpg: File:Dark brown Loake Aldwych oxfords.jpg — Nick-D — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dark_brown_Loake_Aldwych_oxfords.jpg
+giay-da-nam-oxford-2.jpg: File:Pair of full brogue shoes by Santoni.jpg — OlafJanssen — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Pair_of_full_brogue_shoes_by_Santoni.jpg
+dep-sandal-nu.jpg: File:Sandals (3).jpg — Б.Раданова — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Sandals_(3).jpg
+dep-sandal-nu-2.jpg: File:Sandals (6).jpg — Б.Раданова — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Sandals_(6).jpg
+casio-mtp-vd01.jpg: File:Casio G-Shock analog-digital watch - edit.jpeg — Vaishak Suresh — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Casio_G-Shock_analog-digital_watch_-_edit.jpeg
+casio-mtp-vd01-2.jpg: File:Casio G-Shock analog-digital watch.jpeg — Vaishak Suresh — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Casio_G-Shock_analog-digital_watch.jpeg
+vong-tay-bac-nu.jpg: File:Thela, Silver Bangle, Jharkhand, India.jpg — SpeakingArch — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Thela,_Silver_Bangle,_Jharkhand,_India.jpg
+vong-tay-bac-nu-2.jpg: File:Silver Elephant Headed Bangle, Jamnagar, Gujarat.jpg — SpeakingArch — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Silver_Elephant_Headed_Bangle,_Jamnagar,_Gujarat.jpg
+philips-airfryer.jpg: File:Air Fryer 2020.jpg — I am R. — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Air_Fryer_2020.jpg
+philips-airfryer-2.jpg: File:Tabletop convection oven.jpg — Bagoto — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Tabletop_convection_oven.jpg
+sunhouse-blender.jpg: File:Vitamix Blender.jpg — Didriks — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Vitamix_Blender.jpg
+sunhouse-blender-2.jpg: File:Fresh fruit smoothie being poured into a glass.jpg — Shixart1985 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Fresh_fruit_smoothie_being_poured_into_a_glass.jpg
+bo-noi-inox-elmich.jpg: File:Stainless kitchen container with cover.jpg — Yapparina — CC0 — https://commons.wikimedia.org/wiki/File:Stainless_kitchen_container_with_cover.jpg
+bo-noi-inox-elmich-2.jpg: File:02-07-2017 Le Creuset saucepans, Albufeira.JPG — Kolforn (Kolforn)
+I'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wikimedia project scope.
+
+
+
+ This file is licensed under the Creative Commons Attribution-Share Alike 4.0 International license.
+You are free:
+to share – to copy, distribute and transmit the work
+to remix – to adapt the work
+Under the following conditions:
+attribution – You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+share alike – If you remix, transform, or build upon the material, you must distribute your contributions under the same or compatible license as the original.https://creativecommons.org/licenses/by-sa/4.0CC BY-SA 4.0 Creative Commons Attribution-Share Alike 4.0 truetrue — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:02-07-2017_Le_Creuset_saucepans,_Albufeira.JPG
+xiaomi-robot-vacuum-s10.jpg: File:Mi Robot Vacuum.jpeg — Popey900 — Copyrighted free use — https://commons.wikimedia.org/wiki/File:Mi_Robot_Vacuum.jpeg
+xiaomi-robot-vacuum-s10-2.jpg: File:Xiaomi robot vacuum.jpg — Nowforever — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Xiaomi_robot_vacuum.jpg
+ghe-ergohuman.jpg: File:Prototype ergonomic office chair, V&A London.jpg — 14GTR — CC0 — https://commons.wikimedia.org/wiki/File:Prototype_ergonomic_office_chair,_V&A_London.jpg
+ghe-ergohuman-2.jpg: File:Sihoo M57 mesh office chair 03.jpg — Waldyrious — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Sihoo_M57_mesh_office_chair_03.jpg
+ban-lam-viec-go.jpg: File:Office desk with wood tray and valet for sunglasses watch passport cufflinks lamp by window (18684169982).jpg — Personal Creations — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Office_desk_with_wood_tray_and_valet_for_sunglasses_watch_passport_cufflinks_lamp_by_window_(18684169982).jpg
+ban-lam-viec-go-2.jpg: File:Future Systems office desk, V&A London.jpg — 14GTR — CC0 — https://commons.wikimedia.org/wiki/File:Future_Systems_office_desk,_V&A_London.jpg
+den-ngu-led.jpg: File:Bedside Table Lamp.jpg — PatongHarbor — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Bedside_Table_Lamp.jpg
+den-ngu-led-2.jpg: File:Les Pagodes de Beauval - 346.jpg — Another one of my pictures:
+
+
+
+This photograph was taken by Medium69 (William Crochot) and released under the license stated below. You are free to use it for any purpose as long as you credit the author (William Crochot), the Source (Wikimedia Commons) and the license (CC-BY-SA 4.0) in close relation to the image.
+
+
+
+
+
+Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source RAW. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract. — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Les_Pagodes_de_Beauval_-_346.jpg
+chan-ga-goi-everon.jpg: File:Bed in Seattle hotel.jpg — Liz Lawley — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Bed_in_Seattle_hotel.jpg
+chan-ga-goi-everon-2.jpg: File:Bettwaesche.jpg — Monster4711 — CC0 — https://commons.wikimedia.org/wiki/File:Bettwaesche.jpg
+binh-giu-nhiet-locklock.jpg: File:Термос (1).jpg — Schekinov Alexey Victorovich — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Термос_(1).jpg
+binh-giu-nhiet-locklock-2.jpg: File:Vacuum Flask cooker Closed.JPG — Kowloonese — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Vacuum_Flask_cooker_Closed.JPG
+cay-kim-tien-mini.jpg: File:Zamioculcas zamiifolia.jpg — Bereader — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Zamioculcas_zamiifolia.jpg
+cay-kim-tien-mini-2.jpg: File:Zamioculcas zamiifolia 1.jpg — User:WeFt — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Zamioculcas_zamiifolia_1.jpg
+dac-nhan-tam.jpg: File:Coverbook.jpg — Iphone thirteen — CC0 — https://commons.wikimedia.org/wiki/File:Coverbook.jpg
+dac-nhan-tam-2.jpg: File:HK Bonham Road King's College Library book back 人性的弱點 Dale Carnegie Dec-2012.JPG — HuangkwanC — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:HK_Bonham_Road_King's_College_Library_book_back_人性的弱點_Dale_Carnegie_Dec-2012.JPG
+nha-gia-kim.jpg: File:TheAlchemist.jpg — w:Caravaggio (1571–1610) — Public domain — https://commons.wikimedia.org/wiki/File:TheAlchemist.jpg
+nha-gia-kim-2.jpg: File:Books (4363095816).jpg — Katrin Gilger — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Books_(4363095816).jpg
+atomic-habits.jpg: File:Atomic habits.jpg — James Clear — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Atomic_habits.jpg
+atomic-habits-2.jpg: File:Atom odatlar 2.jpg — Solijon Solayev — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Atom_odatlar_2.jpg
+clean-code.jpg: File:The C Programming Language, 2nd Edition.png — Emil Engler — CC0 — https://commons.wikimedia.org/wiki/File:The_C_Programming_Language,_2nd_Edition.png
+clean-code-2.jpg: File:Programming language textbooks.jpg — User:K.lee — Public domain — https://commons.wikimedia.org/wiki/File:Programming_language_textbooks.jpg
+sapiens.jpg: File:Sapiens- A Brief History of Humankind.png — không rõ tác giả — Public domain — https://commons.wikimedia.org/wiki/File:Sapiens-_A_Brief_History_of_Humankind.png
+sapiens-2.jpg: File:Sapiens - A Brief History of Humankind.jpg — 宋世怡 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Sapiens_-_A_Brief_History_of_Humankind.jpg
+but-bi-thien-long.jpg: File:Bic 4 couleurs.jpg — Prog138 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Bic_4_couleurs.jpg
+but-bi-thien-long-2.jpg: File:BIC 4 colours pen, Hoogezand-Sappemeer (2019) 03.jpg — Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 20:54, 13 May 2019 (UTC) — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:BIC_4_colours_pen,_Hoogezand-Sappemeer_(2019)_03.jpg
+so-tay-bia-da-a5.jpg: File:Moleskine Ruled Pocket Notebook (430658172).jpg — Mack Male from Edmonton, AB, Canada — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Moleskine_Ruled_Pocket_Notebook_(430658172).jpg
+so-tay-bia-da-a5-2.jpg: File:Moleskine ruled notebook, inside view.jpg — Sembazuru — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Moleskine_ruled_notebook,_inside_view.jpg
+tham-yoga-tpe.jpg: File:Yoga mats.png — Sha89sha — CC0 — https://commons.wikimedia.org/wiki/File:Yoga_mats.png
+tham-yoga-tpe-2.jpg: File:A woman prepares for her yoga routine.jpg — Shixart1985 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:A_woman_prepares_for_her_yoga_routine.jpg
+ta-tay-5kg.jpg: File:Colorful dumbbells of various sizes.jpg — Ser Amantio di Nicolao — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Colorful_dumbbells_of_various_sizes.jpg
+ta-tay-5kg-2.jpg: File:Exercise equipment (rubber ball, light-weight dumbbells, jump rope).jpg — CDC/ Debora Cartagena — Public domain — https://commons.wikimedia.org/wiki/File:Exercise_equipment_(rubber_ball,_light-weight_dumbbells,_jump_rope).jpg
+yonex-astrox-88d.jpg: File:Badminton Racket.jpg — hvshop — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Badminton_Racket.jpg
+yonex-astrox-88d-2.jpg: File:Heads of badminton raquets.jpg — không rõ tác giả — Public domain — https://commons.wikimedia.org/wiki/File:Heads_of_badminton_raquets.jpg
+giant-atx-27-5.jpg: File:Giant MTB.JPG — SmirnofLeary at Serbian Wikipedia — Public domain — https://commons.wikimedia.org/wiki/File:Giant_MTB.JPG
+giant-atx-27-5-2.jpg: File:Hardtail-mountain-bike.jpg — không rõ tác giả — CC BY-SA 2.5 — https://commons.wikimedia.org/wiki/File:Hardtail-mountain-bike.jpg
+vali-larita-24.jpg: File:Baggage cases luggage trunks Epping-Ongar-Railway North Weald Essex England.jpg — Acabashi — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Baggage_cases_luggage_trunks_Epping-Ongar-Railway_North_Weald_Essex_England.jpg
+vali-larita-24-2.jpg: File:Suitcase BW 2025-08-17 14-54-11.jpg — Berthold Werner — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Suitcase_BW_2025-08-17_14-54-11.jpg
+balo-laptop-tomtoc.jpg: File:Ghost Backpack.jpg — Imdgod — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ghost_Backpack.jpg
+balo-laptop-tomtoc-2.jpg: File:Laptop backpacks from Mr. DIY at Ayala Center Cebu (2025-02-24).jpg — Wide Awake! — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Laptop_backpacks_from_Mr._DIY_at_Ayala_Center_Cebu_(2025-02-24).jpg
+bong-da-dong-luc.jpg: File:Adidas MLS Tango 12 soccer ball.jpg — Empire-ants — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Adidas_MLS_Tango_12_soccer_ball.jpg
+bong-da-dong-luc-2.jpg: File:2016 MLS ball by Adidas (29746978214).jpg — Ray Terrill — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:2016_MLS_ball_by_Adidas_(29746978214).jpg
+la-roche-posay-spf50.jpg: File:LRP sunscreen bottle.jpg — Netstars22 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:LRP_sunscreen_bottle.jpg
+la-roche-posay-spf50-2.jpg: File:Suncademy airless bottle sunscreen citronella active ingredients.jpg — Alpantex — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Suncademy_airless_bottle_sunscreen_citronella_active_ingredients.jpg
+3ce-velvet-lip-tint.jpg: File:DiorLippenstift.jpg — Sjr — Public domain — https://commons.wikimedia.org/wiki/File:DiorLippenstift.jpg
+3ce-velvet-lip-tint-2.jpg: File:Lipstick army.jpg — Riley — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Lipstick_army.jpg
+dior-sauvage-edt.jpg: File:Dior Sauvage Verpackung.jpg — DYVER — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dior_Sauvage_Verpackung.jpg
+dior-sauvage-edt-2.jpg: File:Eau Sauvage Christian Dior.jpg — Olinone — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Eau_Sauvage_Christian_Dior.jpg
+cerave-foaming-cleanser.jpg: File:250ml HDPE pump plastic bottle.jpg — Plasticbottlesupplier — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:250ml_HDPE_pump_plastic_bottle.jpg
+cerave-foaming-cleanser-2.jpg: File:Green shampoo bottle.jpg — Mezoneni — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Green_shampoo_bottle.jpg
+dyson-supersonic.jpg: File:Dyson Supersonic Hair Dryer 3 2017-01-28.jpg — FASTILY — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dyson_Supersonic_Hair_Dryer_3_2017-01-28.jpg
+dyson-supersonic-2.jpg: File:Dyson Supersonic Hair Dryer 1 2017-01-28.jpg — FASTILY — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dyson_Supersonic_Hair_Dryer_1_2017-01-28.jpg
+lego-classic-11021.jpg: File:Lego bricks.jpg — Benjamin D. Esham (bdesham) — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Lego_bricks.jpg
+lego-classic-11021-2.jpg: File:Lego Color Bricks.jpg — Alan Chia — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg
+xe-day-em-be-joie.jpg: File:2015-11-13 Dog Stroller in Taipei.jpg — Sonse — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:2015-11-13_Dog_Stroller_in_Taipei.jpg
+xe-day-em-be-joie-2.jpg: File:Children-sitting-in-the-new-type-of-stroller-142340819115.jpg — Unknown photographer — Public domain — https://commons.wikimedia.org/wiki/File:Children-sitting-in-the-new-type-of-stroller-142340819115.jpg
+bim-pampers-size-l.jpg: File:Pampers Diapers at Kroger.JPG — ParentingPatch — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Pampers_Diapers_at_Kroger.JPG
+bim-pampers-size-l-2.jpg: File:Pampers on the shelves.jpg — Headlock0225 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Pampers_on_the_shelves.jpg
+gau-bong-teddy-1m.jpg: File:2023 Pluszowy miś.jpg — Jacek Halicki — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:2023_Pluszowy_miś.jpg
+gau-bong-teddy-1m-2.jpg: File:Child plays with a soft teddy bear while enjoying a snack at home in a cozy living room setting.jpg — Shixart1985 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Child_plays_with_a_soft_teddy_bear_while_enjoying_a_snack_at_home_in_a_cozy_living_room_setting.jpg
+bo-do-be-gai-cotton.jpg: File:Dress, girls (AM 1999.107.126-4).jpg — Annette Grey — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Dress,_girls_(AM_1999.107.126-4).jpg
+bo-do-be-gai-cotton-2.jpg: File:Children's Clothing (5795702508).jpg — CP Hoffman from Washington, DC, United States — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Children's_Clothing_(5795702508).jpg
+ca-phe-trung-nguyen.jpg: File:Weasel Coffee - the King of Coffee - Trung Nguyen Coffee Vietnam.jpg — Trung Nguyen Group Corporation — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Weasel_Coffee_-_the_King_of_Coffee_-_Trung_Nguyen_Coffee_Vietnam.jpg
+ca-phe-trung-nguyen-2.jpg: File:Coffee Trung Nguyen Legend.jpg — Danh.1403 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Coffee_Trung_Nguyen_Legend.jpg
+banh-pia-soc-trang.jpg: File:Bánh pía new.jpg — TonySam123 — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Bánh_pía_new.jpg
+banh-pia-soc-trang-2.jpg: File:Bánh pía.JPG — Nguyễn Thanh Quang — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Bánh_pía.JPG
+hat-dieu-rang-muoi.jpg: File:Roasted Cashew Nuts (52746470588).jpg — Choo Yut Shing from Singapore, Singapore — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Roasted_Cashew_Nuts_(52746470588).jpg
+hat-dieu-rang-muoi-2.jpg: File:CASHEW NUTS.jpg — Ranjithkumar Murugesan — CC0 — https://commons.wikimedia.org/wiki/File:CASHEW_NUTS.jpg
+tra-o-long-thai-nguyen.jpg: File:Jin Fo Oolong tea leaf.jpg — User:Iateasquirrel — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Jin_Fo_Oolong_tea_leaf.jpg
+tra-o-long-thai-nguyen-2.jpg: File:Dung-ti-oolong-kanne-gross.jpg — soultea.de/André Helbig — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Dung-ti-oolong-kanne-gross.jpg
+mat-ong-rung-u-minh.jpg: File:Three French monofloral honey jars.jpg — Hayden Soloviev — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Three_French_monofloral_honey_jars.jpg
+mat-ong-rung-u-minh-2.jpg: File:Runny hunny.jpg — Scott Bauer, USDA ARS — Public domain — https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg
+klairs-vitamin-c.jpg, klairs-vitamin-c-2.jpg: minh họa tự vẽ (không dùng ảnh thật).
+
+shops/techzone.jpg: File:New Samsung phone store at Parkmall (2024-03-10).jpg — Wide Awake! — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:New_Samsung_phone_store_at_Parkmall_(2024-03-10).jpg
+shops/fashionista.jpg: File:Interior sports clothing store Cala Millor.jpg — Steffen Mokosch — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Interior_sports_clothing_store_Cala_Millor.jpg
+shops/homeliving.jpg: File:Maruni Kitchenware Store 20130323-09.jpg — Kentaro Ohno — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Maruni_Kitchenware_Store_20130323-09.jpg
+shops/bookworm.jpg: File:Interior of Avenue Bookstore Richmond September 2024.jpg — Nick-D — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Interior_of_Avenue_Bookstore_Richmond_September_2024.jpg
+shops/sportmax.jpg: File:Interior of new modern gym with equipment.jpg — Shixart1985 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Interior_of_new_modern_gym_with_equipment.jpg
+shops/beautyhouse.jpg: File:Jurlique, Westfield Booragoon 04.jpg — Samuel Wiki — CC0 — https://commons.wikimedia.org/wiki/File:Jurlique,_Westfield_Booragoon_04.jpg
+shops/kidsfamily.jpg: File:Interior view of toy & confectionary aisle at B&M discount store, 134-142 High Street, Gillingham, Kent, England, showing promotional displays, board games, puzzles, dolls and toy vehicles with yellow price labels.jpg — Own work, taken with an iPhone 14 Pro. — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Interior_view_of_toy_&_confectionary_aisle_at_B&M_discount_store,_134-142_High_Street,_Gillingham,_Kent,_England,_showing_promotional_displays,_board_games,_puzzles,_dolls_and_toy_vehicles_with_yellow_price_labels.jpg
+shops/dacsanviet.jpg: File:Dülmen, Privatrösterei Schröer -- 2018 -- 2.jpg — Dietmar Rabich — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Dülmen,_Privatrösterei_Schröer_--_2018_--_2.jpg
+banners/hero-1.jpg: File:Yamaha NU1X at Eslite Xinyi Store 6F 20231112.jpg — Solomon203 — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Yamaha_NU1X_at_Eslite_Xinyi_Store_6F_20231112.jpg
+banners/hero-2.jpg: File:Clothing store interior Son Moro Cala Millor.jpg — Steffen Mokosch — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Clothing_store_interior_Son_Moro_Cala_Millor.jpg
+banners/hero-3.jpg: File:Modern living room with large windows showing view of trees and lake in daylight.jpg — Shixart1985 — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Modern_living_room_with_large_windows_showing_view_of_trees_and_lake_in_daylight.jpg

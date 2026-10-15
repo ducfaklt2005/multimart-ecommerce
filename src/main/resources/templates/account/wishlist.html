@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Sản phẩm yêu thích</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row g-3">
+        <div class="col-lg-3"><div th:replace="~{fragments/account-nav :: nav}"></div></div>
+        <div class="col-lg-9">
+            <h1 class="h4 mb-3"><i class="bi bi-heart text-primary me-2"></i>Sản phẩm yêu thích <span class="text-muted fs-6">(<span th:text="${page.totalElements}">0</span>)</span></h1>
+            <div th:if="${page.isEmpty()}" class="card"><div th:replace="~{fragments/common :: empty('bi-heart', 'Chưa có sản phẩm yêu thích', 'Nhấn vào biểu tượng trái tim trên sản phẩm để lưu lại')}"></div></div>
+            <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-xl-4">
+                <div class="col" th:each="w : ${page.content}">
+                    <div class="position-relative h-100">
+                        <div th:replace="~{fragments/common :: productCard(${w.product}, null)}"></div>
+                        <form th:action="@{/account/wishlist/{id}/remove(id=${w.product.id})}" method="post" class="position-absolute" style="top:8px;right:8px;z-index:3">
+                            <button class="btn btn-light btn-sm rounded-circle text-danger shadow-sm" type="submit" title="Bỏ yêu thích" style="width:34px;height:34px;padding:0"><i class="bi bi-x-lg"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

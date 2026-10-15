@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">MultiMart</title>
+    <script>(function(){try{var t=localStorage.getItem('mm-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-bs-theme',t);}}catch(e){}})();</script>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/app.css" rel="stylesheet">
+</head>
+<body>
+<div class="auth-wrap">
+    <aside class="auth-side">
+        <a class="brand" href="/">
+            <span class="mark"><i class="bi bi-bag-heart-fill"></i></span>
+            <span>Multi<em>Mart</em><span class="dot">.</span></span>
+        </a>
+        <div>
+            <span class="eyebrow" style="color:#5ad0c8">Sàn thương mại điện tử đa nhà bán</span>
+            <h1 class="mt-3">Mua sắm thông minh,<br>bán hàng dễ dàng.</h1>
+            <p class="text-white-50 mb-4" style="max-width:440px">Hàng nghìn sản phẩm từ các shop uy tín, một lần thanh toán cho nhiều shop, giao hàng nhanh và bảo vệ người mua.</p>
+            <div class="feature"><i class="bi bi-shield-check"></i><div><strong>Bảo vệ người mua</strong><div class="text-white-50 small">Hoàn tiền nếu hàng không đúng mô tả</div></div></div>
+            <div class="feature"><i class="bi bi-truck"></i><div><strong>Miễn phí vận chuyển</strong><div class="text-white-50 small">Cho đơn hàng đạt giá trị tối thiểu của mỗi shop</div></div></div>
+            <div class="feature"><i class="bi bi-shop"></i><div><strong>Mở shop miễn phí</strong><div class="text-white-50 small">Trở thành người bán chỉ trong 2 phút</div></div></div>
+        </div>
+        <div class="text-white-50 small">© 2026 MultiMart · Đồ án Lập trình Java</div>
+    </aside>
+    <div class="auth-form">
+        <div class="inner">
+            <div layout:fragment="content"></div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

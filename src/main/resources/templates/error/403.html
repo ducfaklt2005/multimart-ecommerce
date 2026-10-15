@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Không có quyền truy cập</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="error-page">
+        <div>
+            <div class="code">403</div>
+            <h2 class="mt-2">Bạn không có quyền truy cập</h2>
+            <p class="text-muted">Trang này chỉ dành cho tài khoản có vai trò phù hợp (người bán hoặc quản trị viên).</p>
+            <a class="btn btn-primary" href="/"><i class="bi bi-house me-1"></i>Về trang chủ</a>
+            <a class="btn btn-light ms-2" href="/seller/register"><i class="bi bi-shop me-1"></i>Đăng ký bán hàng</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

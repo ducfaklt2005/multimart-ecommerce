@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="nav" class="card account-nav p-2">
+    <div class="d-flex align-items-center gap-2 p-2 mb-2 border-bottom pb-3">
+        <div th:replace="~{fragments/common :: userAvatar(${currentUser}, '')}"></div>
+        <div class="min-w-0">
+            <div class="fw-bold line-clamp-1" th:text="${currentUser.fullName}">Tên</div>
+            <small class="text-muted line-clamp-1" th:text="${currentUser.email}">email</small>
+        </div>
+    </div>
+    <div class="list-group list-group-flush">
+        <a class="list-group-item" th:classappend="${currentPath == '/account'} ? 'active'" href="/account"><i class="bi bi-person"></i>Hồ sơ của tôi</a>
+        <a class="list-group-item" th:classappend="${currentPath == '/account/wallet'} ? 'active'" href="/account/wallet"><i class="bi bi-wallet2"></i>Ví MultiMart
+            <span class="badge badge-soft-success ms-auto" th:if="${currentUser != null}" th:text="${@fmt.money(currentUser.walletBalance)}">0₫</span></a>
+        <a class="list-group-item" th:classappend="${#strings.startsWith(currentPath, '/orders')} ? 'active'" href="/orders"><i class="bi bi-receipt"></i>Đơn mua</a>
+        <a class="list-group-item" th:classappend="${currentPath == '/account/addresses'} ? 'active'" href="/account/addresses"><i class="bi bi-geo-alt"></i>Sổ địa chỉ</a>
+        <a class="list-group-item" th:classappend="${currentPath == '/account/wishlist'} ? 'active'" href="/account/wishlist"><i class="bi bi-heart"></i>Sản phẩm yêu thích</a>
+        <a class="list-group-item" th:classappend="${currentPath == '/account/following'} ? 'active'" href="/account/following"><i class="bi bi-shop"></i>Shop đang theo dõi</a>
+        <a class="list-group-item" th:classappend="${#strings.startsWith(currentPath, '/notifications')} ? 'active'" href="/notifications"><i class="bi bi-bell"></i>Thông báo
+            <span class="badge bg-primary ms-auto" th:if="${unreadNotifications > 0}" th:text="${unreadNotifications}">0</span></a>
+        <a class="list-group-item" th:href="${myShop != null && myShop.active} ? '/seller/dashboard' : '/seller/register'"><i class="bi bi-shop-window"></i><span th:text="${myShop != null && myShop.active} ? 'Kênh người bán' : 'Đăng ký bán hàng'">Kênh người bán</span></a>
+    </div>
+</div>
+</body>
+</html>

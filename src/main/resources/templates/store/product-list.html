@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title th:text="${category != null} ? ${category.name} : (${filter.hasKeyword()} ? 'Tìm kiếm: ' + ${filter.keyword} : 'Tất cả sản phẩm')">Sản phẩm</title>
+</head>
+<body>
+<div layout:fragment="content" th:with="base='/products'">
+
+    <nav aria-label="breadcrumb" class="mb-2">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Trang chủ</a></li>
+            <li class="breadcrumb-item" th:if="${category == null}"><a href="/products">Sản phẩm</a></li>
+            <li class="breadcrumb-item" th:if="${category != null && category.parent != null}"><a th:href="@{/categories/{slug}(slug=${category.parent.slug})}" th:text="${category.parent.name}">Cha</a></li>
+            <li class="breadcrumb-item active" th:if="${category != null}" th:text="${category.name}">Danh mục</li>
+            <li class="breadcrumb-item active" th:if="${category == null && filter.hasKeyword()}">Tìm kiếm</li>
+            <li class="breadcrumb-item active" th:if="${category == null && !filter.hasKeyword()}">Tất cả sản phẩm</li>
+        </ol>
+    </nav>
+
+    <div class="results-head">
+        <div>
+            <span class="eyebrow" th:text="${category != null} ? 'Danh mục' : (${filter.hasKeyword()} ? 'Kết quả tìm kiếm' : 'Khám phá')">Danh mục</span>
+            <h1 th:if="${category != null}" th:text="${category.name}">Danh mục</h1>
+            <h1 th:if="${category == null && filter.hasKeyword()}">Kết quả cho <span>“<span th:text="${filter.keyword}"></span>”</span></h1>
+            <h1 th:if="${category == null && !filter.hasKeyword()}">Tất cả sản phẩm</h1>
+        </div>
+        <div class="text-muted small"><strong class="num text-dark" th:text="${page.totalElements}">0</strong> sản phẩm</div>
+    </div>
+
+    <div class="row g-4">
+        <!-- ===== Bộ lọc ===== -->
+        <aside class="col-lg-3">
+            <div class="filter-card mb-3">
+                <h6>Danh mục</h6>
+                <a class="filter-link" th:classappend="${category == null} ? 'active'" th:href="${base + filter.withCategory(null)}"><i class="bi bi-grid"></i>Tất cả sản phẩm</a>
+                <th:block th:each="c : ${menuCategories}">
+                    <a class="filter-link" th:classappend="${category != null && (category.id == c.id || (category.parent != null && category.parent.id == c.id))} ? 'active'"
+                       th:href="${base + filter.withCategory(c.slug)}"><i th:class="'bi ' + ${c.icon != null ? c.icon : 'bi-tag'}"></i><span th:text="${c.name}">Danh mục</span></a>
+                    <div class="ps-3" th:if="${category != null && (category.id == c.id || (category.parent != null && category.parent.id == c.id))}">
+                        <a class="filter-link small" th:each="child : ${c.children}" th:if="${child.active}"
+                           th:classappend="${category.id == child.id} ? 'active'" th:href="${base + filter.withCategory(child.slug)}"><i class="bi bi-arrow-return-right"></i><span th:text="${child.name}">Con</span></a>
+                    </div>
+                </th:block>
+            </div>
+
+            <div class="filter-card mb-3">
+                <h6>Khoảng giá</h6>
+                <form method="get" th:action="${base}" id="price-filter-form">
+                    <input type="hidden" name="keyword" th:value="${filter.keyword}" th:if="${filter.hasKeyword()}">
+                    <input type="hidden" name="category" th:value="${filter.category}" th:if="${filter.category != null}">
+                    <input type="hidden" name="sort" th:value="${filter.sort}">
+                    <input type="hidden" name="rating" th:value="${filter.rating}" th:if="${filter.rating != null}">
+                    <input type="hidden" name="onSale" value="true" th:if="${filter.saleOnly}">
+                    <div class="d-flex gap-2 align-items-center mb-2">
+                        <input type="number" class="form-control form-control-sm" name="minPrice" placeholder="₫ TỪ" min="0" step="1000" th:value="${filter.minPrice}">
+                        <span class="text-muted">–</span>
+                        <input type="number" class="form-control form-control-sm" name="maxPrice" placeholder="₫ ĐẾN" min="0" step="1000" th:value="${filter.maxPrice}">
+                    </div>
+                    <button class="btn btn-dark btn-sm w-100" type="submit">Áp dụng</button>
+                </form>
+                <div class="d-flex flex-wrap gap-1 mt-2">
+                    <a class="chip" th:href="${base + filter.withPrice(null, 200000)}">Dưới 200k</a>
+                    <a class="chip" th:href="${base + filter.withPrice(200000, 1000000)}">200k – 1tr</a>
+                    <a class="chip" th:href="${base + filter.withPrice(1000000, 5000000)}">1tr – 5tr</a>
+                    <a class="chip" th:href="${base + filter.withPrice(5000000, null)}">Trên 5tr</a>
+                </div>
+            </div>
+
+            <div class="filter-card mb-3">
+                <h6>Đánh giá</h6>
+                <a class="filter-link" th:each="r : ${#numbers.sequence(5, 1, -1)}" th:classappend="${filter.rating == r} ? 'active'" th:href="${base + filter.withRating(filter.rating == r ? null : r)}">
+                    <span th:replace="~{fragments/common :: stars(${r})}"></span> <span th:text="${r == 5} ? '5 sao' : 'từ ' + ${r} + ' sao'">từ 4 sao</span>
+                </a>
+            </div>
+
+            <div class="filter-card mb-3">
+                <h6>Khuyến mãi</h6>
+                <a class="filter-link" th:classappend="${filter.saleOnly} ? 'active'" th:href="${base + filter.toggleSale()}"><i class="bi bi-lightning-charge-fill"></i>Đang giảm giá</a>
+            </div>
+
+            <a class="btn btn-light w-100" th:if="${!filter.isEmptyFilter()}" th:href="${base + filter.clearAll()}"><i class="bi bi-x-circle me-1"></i>Xóa bộ lọc</a>
+        </aside>
+
+        <!-- ===== Kết quả ===== -->
+        <div class="col-lg-9">
+            <div th:if="${category != null && !#lists.isEmpty(subCategories)}" class="d-flex flex-wrap gap-2 mb-3">
+                <a class="chip" th:each="sc : ${subCategories}" th:if="${sc.active}" th:classappend="${category.id == sc.id} ? 'active'" th:href="${base + filter.withCategory(sc.slug)}" th:text="${sc.name}">Danh mục</a>
+            </div>
+
+            <div class="sort-bar mb-3">
+                <span class="text-muted small me-1">Sắp xếp</span>
+                <a class="btn" th:classappend="${filter.sort == 'newest' || filter.sort == null} ? 'btn-dark' : 'btn-light'" th:href="${base + filter.withSort('newest')}">Mới nhất</a>
+                <a class="btn" th:classappend="${filter.sort == 'best_selling'} ? 'btn-dark' : 'btn-light'" th:href="${base + filter.withSort('best_selling')}">Bán chạy</a>
+                <a class="btn" th:classappend="${filter.sort == 'popular'} ? 'btn-dark' : 'btn-light'" th:href="${base + filter.withSort('popular')}">Phổ biến</a>
+                <a class="btn" th:classappend="${filter.sort == 'rating'} ? 'btn-dark' : 'btn-light'" th:href="${base + filter.withSort('rating')}">Đánh giá cao</a>
+                <a class="btn" th:classappend="${filter.sort == 'price_asc'} ? 'btn-dark' : 'btn-light'" th:href="${base + filter.withSort('price_asc')}">Giá <i class="bi bi-arrow-up"></i></a>
+                <a class="btn" th:classappend="${filter.sort == 'price_desc'} ? 'btn-dark' : 'btn-light'" th:href="${base + filter.withSort('price_desc')}">Giá <i class="bi bi-arrow-down"></i></a>
+            </div>
+
+            <div th:if="${page.isEmpty()}" class="card">
+                <div th:replace="~{fragments/common :: empty('bi-search', 'Không tìm thấy sản phẩm', 'Hãy thử từ khóa khác hoặc bỏ bớt bộ lọc')}"></div>
+            </div>
+
+            <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-xl-4" th:unless="${page.isEmpty()}">
+                <div class="col reveal" th:each="p : ${page.content}"><div th:replace="~{fragments/common :: productCard(${p}, ${wishlistIds})}"></div></div>
+            </div>
+
+            <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

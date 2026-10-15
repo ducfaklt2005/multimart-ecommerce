@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Sản phẩm toàn sàn</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="h4 mb-3"><i class="bi bi-box-seam text-primary me-2"></i>Sản phẩm toàn sàn <span class="text-muted fs-6">(<span th:text="${page.totalElements}">0</span>)</span></h2>
+    <div class="card">
+        <div class="card-header">
+            <form class="row g-2" method="get" action="/admin/products">
+                <div class="col-md-6"><input type="text" class="form-control" name="keyword" placeholder="Tên sản phẩm..." th:value="${keyword}"></div>
+                <div class="col-md-3"><select class="form-select" name="status"><option value="">Mọi trạng thái</option><option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${s == status}">Trạng thái</option></select></div>
+                <div class="col-md-3"><button class="btn btn-dark w-100" type="submit"><i class="bi bi-funnel me-1"></i>Lọc</button></div>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead><tr><th style="width:40%">Sản phẩm</th><th>Shop</th><th>Giá</th><th>Kho</th><th>Đã bán</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+                <tbody>
+                <tr th:if="${page.isEmpty()}"><td colspan="7" class="text-center text-muted py-4">Không có sản phẩm</td></tr>
+                <tr th:each="p : ${page.content}">
+                    <td><div class="d-flex gap-2 align-items-center"><img class="table-thumb" th:src="${p.thumbnail != null ? p.thumbnail : '/images/placeholder.svg'}" alt="" onerror="this.src='/images/placeholder.svg'"><div class="min-w-0"><a class="fw-semibold text-dark line-clamp-1" th:href="@{/products/{slug}(slug=${p.slug})}" target="_blank" th:text="${p.name}">Tên</a><div class="small text-muted" th:text="${p.category.fullName}">DM</div><div class="small text-danger" th:if="${p.banReason != null}" th:text="${p.banReason}">Lý do</div></div></div></td>
+                    <td class="small"><a th:href="@{/admin/shops/{id}(id=${p.shop.id})}" th:text="${p.shop.name}">Shop</a></td>
+                    <td><div class="price" th:text="${@fmt.money(p.effectivePrice)}">0₫</div></td>
+                    <td th:text="${p.stock}">0</td>
+                    <td th:text="${@fmt.number(p.soldCount)}">0</td>
+                    <td><span class="badge" th:classappend="'badge-soft-' + ${p.status.color}" th:text="${p.status.label}">Trạng thái</span></td>
+                    <td class="text-end text-nowrap">
+                        <button type="button" class="btn btn-light btn-sm text-danger" th:if="${p.status.name() != 'BANNED'}" data-bs-toggle="modal" data-bs-target="#banModal" th:attr="data-id=${p.id},data-name=${p.name}" onclick="prepareBan(this)"><i class="bi bi-slash-circle me-1"></i>Khóa</button>
+                        <form class="d-inline" th:if="${p.status.name() == 'BANNED'}" th:action="@{/admin/products/{id}/unban(id=${p.id})}" method="post"><button class="btn btn-light btn-sm text-success" type="submit"><i class="bi bi-check2-circle me-1"></i>Mở khóa</button></form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+
+    <div class="modal fade" id="banModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="banForm" method="post">
+        <div class="modal-header"><h5 class="modal-title">Khóa sản phẩm</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body"><p class="small">Sản phẩm: <strong id="ban-name"></strong></p><label class="form-label">Lý do (gửi cho shop)</label><textarea class="form-control" name="reason" rows="3" placeholder="VD: Hình ảnh / mô tả vi phạm chính sách"></textarea></div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button><button type="submit" class="btn btn-danger">Khóa sản phẩm</button></div></form></div></div>
+</div>
+<th:block layout:fragment="scripts">
+    <script>
+        function prepareBan(btn) {
+            document.getElementById('banForm').action = '/admin/products/' + btn.dataset.id + '/ban';
+            document.getElementById('ban-name').textContent = btn.dataset.name;
+        }
+    </script>
+</th:block>
+</body>
+</html>

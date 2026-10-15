@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Yêu cầu rút tiền</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="h4 mb-3"><i class="bi bi-cash-stack text-primary me-2"></i>Yêu cầu rút tiền</h2>
+    <div class="status-tabs mb-3">
+        <a class="btn" th:classappend="${status == null} ? 'btn-primary' : 'btn-light'" href="/admin/payouts">Tất cả</a>
+        <a class="btn" th:each="s : ${statuses}" th:classappend="${status == s} ? 'btn-primary' : 'btn-light'" th:href="@{/admin/payouts(status=${s})}" th:text="${s.label}">Trạng thái</a>
+    </div>
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead><tr><th>Mã</th><th>Shop</th><th>Số tiền</th><th>Tài khoản nhận</th><th>Ghi chú</th><th>Trạng thái</th><th>Tạo lúc</th><th class="text-end">Thao tác</th></tr></thead>
+                <tbody>
+                <tr th:if="${page.isEmpty()}"><td colspan="8" class="text-center text-muted py-4">Không có yêu cầu nào</td></tr>
+                <tr th:each="p : ${page.content}">
+                    <td class="fw-bold" th:text="${p.code}">PO</td>
+                    <td><a th:href="@{/admin/shops/{id}(id=${p.shop.id})}" th:text="${p.shop.name}">Shop</a><div class="small text-muted">Số dư còn: <span th:text="${@fmt.money(p.shop.balance)}">0₫</span></div></td>
+                    <td class="price" th:text="${@fmt.money(p.amount)}">0₫</td>
+                    <td class="small"><div th:text="${p.bankName}">Bank</div><div th:text="${p.bankAccountNumber}">STK</div><div class="text-muted" th:text="${p.bankAccountName}">Tên</div></td>
+                    <td class="small"><div th:if="${p.note != null}" th:text="${p.note}">note</div><div class="text-muted" th:if="${p.adminNote != null}">Admin: <span th:text="${p.adminNote}">note</span></div></td>
+                    <td><span class="badge" th:classappend="'badge-soft-' + ${p.status.color}" th:text="${p.status.label}">Trạng thái</span><div class="small text-muted" th:if="${p.processedAt != null}" th:text="${@fmt.dateTime(p.processedAt)}">ngày</div></td>
+                    <td class="small text-muted" th:text="${@fmt.dateTime(p.createdAt)}">ngày</td>
+                    <td class="text-end text-nowrap" th:if="${p.status.name() == 'PENDING'}">
+                        <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#approveModal" th:attr="data-id=${p.id},data-code=${p.code}" onclick="preparePayout(this, 'approve')"><i class="bi bi-check2 me-1"></i>Duyệt</button>
+                        <button type="button" class="btn btn-light btn-sm text-danger" data-bs-toggle="modal" data-bs-target="#rejectModal" th:attr="data-id=${p.id},data-code=${p.code}" onclick="preparePayout(this, 'reject')"><i class="bi bi-x-lg"></i></button>
+                    </td>
+                    <td th:unless="${p.status.name() == 'PENDING'}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+
+    <div class="modal fade" id="approveModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="approveForm" method="post">
+        <div class="modal-header"><h5 class="modal-title">Duyệt rút tiền <span id="approve-code"></span></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body"><p class="small text-muted">Xác nhận đã chuyển khoản cho shop.</p><label class="form-label">Ghi chú / mã giao dịch</label><input type="text" class="form-control" name="note" placeholder="VD: Đã CK ngày 21/09, mã GD 123456"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button><button type="submit" class="btn btn-success">Xác nhận đã chuyển</button></div></form></div></div>
+    <div class="modal fade" id="rejectModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="rejectForm" method="post">
+        <div class="modal-header"><h5 class="modal-title">Từ chối <span id="reject-code"></span></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body"><p class="small text-muted">Số tiền sẽ được hoàn về ví shop.</p><label class="form-label">Lý do</label><textarea class="form-control" name="note" rows="3" placeholder="VD: Thông tin tài khoản không hợp lệ"></textarea></div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button><button type="submit" class="btn btn-danger">Từ chối</button></div></form></div></div>
+</div>
+<th:block layout:fragment="scripts">
+    <script>
+        function preparePayout(btn, action) {
+            document.getElementById(action + 'Form').action = '/admin/payouts/' + btn.dataset.id + '/' + action;
+            document.getElementById(action + '-code').textContent = btn.dataset.code;
+        }
+    </script>
+</th:block>
+</body>
+</html>

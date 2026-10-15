@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Quản lý shop</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="h4 mb-3"><i class="bi bi-shop text-primary me-2"></i>Shop <span class="text-muted fs-6">(<span th:text="${page.totalElements}">0</span>)</span></h2>
+    <div class="status-tabs mb-3">
+        <a class="btn" th:classappend="${status == null} ? 'btn-primary' : 'btn-light'" href="/admin/shops">Tất cả</a>
+        <a class="btn" th:each="s : ${statuses}" th:classappend="${status == s} ? 'btn-primary' : 'btn-light'" th:href="@{/admin/shops(status=${s})}" th:text="${s.label}">Trạng thái</a>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <form class="d-flex gap-2" method="get" action="/admin/shops">
+                <input type="hidden" name="status" th:value="${status}" th:if="${status != null}">
+                <input type="text" class="form-control" name="keyword" placeholder="Tìm theo tên shop..." th:value="${keyword}">
+                <button class="btn btn-dark" type="submit"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead><tr><th>Shop</th><th>Chủ shop</th><th>Trạng thái</th><th>Sản phẩm</th><th>Đã bán</th><th>Đánh giá</th><th>Số dư ví</th><th>Ngày tạo</th><th class="text-end">Thao tác</th></tr></thead>
+                <tbody>
+                <tr th:if="${page.isEmpty()}"><td colspan="9" class="text-center text-muted py-4">Không có shop nào</td></tr>
+                <tr th:each="s : ${page.content}">
+                    <td><div class="d-flex align-items-center gap-2"><div th:replace="~{fragments/common :: shopAvatar(${s}, 'avatar-sm')}"></div><div><a class="fw-semibold text-dark" th:href="@{/admin/shops/{id}(id=${s.id})}" th:text="${s.name}">Shop</a><div class="small text-muted" th:text="${s.address}">Địa chỉ</div></div></div></td>
+                    <td class="small"><div th:text="${s.owner.fullName}">Chủ</div><div class="text-muted" th:text="${s.owner.email}">email</div></td>
+                    <td><span class="badge" th:classappend="'badge-soft-' + ${s.status.color}" th:text="${s.status.label}">Trạng thái</span></td>
+                    <td th:text="${s.productCount}">0</td>
+                    <td th:text="${@fmt.number(s.soldCount)}">0</td>
+                    <td><i class="bi bi-star-fill text-warning"></i> <span th:text="${@fmt.rating(s.rating)}">0</span></td>
+                    <td th:text="${@fmt.money(s.balance)}">0₫</td>
+                    <td class="small text-muted" th:text="${@fmt.date(s.createdAt)}">ngày</td>
+                    <td class="text-end text-nowrap">
+                        <form class="d-inline" th:if="${s.status.name() == 'PENDING'}" th:action="@{/admin/shops/{id}/approve(id=${s.id})}" method="post"><button class="btn btn-success btn-sm" type="submit"><i class="bi bi-check2 me-1"></i>Duyệt</button></form>
+                        <a class="btn btn-light btn-sm" th:href="@{/admin/shops/{id}(id=${s.id})}"><i class="bi bi-eye"></i></a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+</div>
+</body>
+</html>

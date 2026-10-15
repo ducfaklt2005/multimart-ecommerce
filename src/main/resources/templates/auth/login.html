@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/auth}">
+<head>
+    <title>Đăng nhập</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1 class="h3 fw-bold mb-1">Đăng nhập</h1>
+    <p class="text-muted mb-4">Chào mừng bạn quay lại MultiMart</p>
+
+    <div class="alert alert-danger py-2" th:if="${param.error}"><i class="bi bi-exclamation-circle me-1"></i>Email hoặc mật khẩu không đúng, hoặc tài khoản đã bị khóa.</div>
+    <div class="alert alert-success py-2" th:if="${param.logout}"><i class="bi bi-check-circle me-1"></i>Bạn đã đăng xuất thành công.</div>
+    <div class="alert alert-warning py-2" th:if="${param.locked}"><i class="bi bi-lock me-1"></i>Tài khoản của bạn đã bị khóa. Vui lòng liên hệ hỗ trợ.</div>
+
+    <form th:action="@{/login}" method="post">
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control form-control-lg" name="email" placeholder="ban@email.com" required autofocus>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Mật khẩu</label>
+            <input type="password" class="form-control form-control-lg" name="password" placeholder="••••••••" required>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check"><input class="form-check-input" type="checkbox" name="remember-me" id="remember"><label class="form-check-label" for="remember">Ghi nhớ đăng nhập</label></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100"><i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập</button>
+    </form>
+    <p class="text-center mt-3 mb-4">Chưa có tài khoản? <a href="/register" class="fw-semibold">Đăng ký ngay</a></p>
+
+    <div class="border rounded-4 p-3 bg-light small">
+        <div class="fw-bold mb-2"><i class="bi bi-key me-1 text-primary"></i>Tài khoản demo</div>
+        <div class="d-flex justify-content-between"><span>Quản trị viên</span><code>admin@multimart.vn / admin123</code></div>
+        <div class="d-flex justify-content-between"><span>Người bán (TechZone)</span><code>seller1@multimart.vn / 123456</code></div>
+        <div class="d-flex justify-content-between"><span>Khách hàng</span><code>customer@multimart.vn / 123456</code></div>
+    </div>
+    <p class="text-center mt-3 mb-0 small"><a href="/" class="text-muted"><i class="bi bi-arrow-left me-1"></i>Về trang chủ</a></p>
+</div>
+</body>
+</html>

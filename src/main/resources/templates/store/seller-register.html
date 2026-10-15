@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Đăng ký bán hàng</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="col-lg-9 mx-auto">
+        <!-- Trạng thái hồ sơ -->
+        <div class="card p-4 mb-3 text-center" th:if="${shop != null}">
+            <div class="icon-box mx-auto mb-3" style="width:72px;height:72px;font-size:2rem" th:classappend="'bg-' + ${shop.status.color} + '-subtle text-' + ${shop.status.color}"><i th:class="${shop.status.name() == 'PENDING'} ? 'bi bi-hourglass-split' : (${shop.status.name() == 'REJECTED'} ? 'bi bi-x-circle' : 'bi bi-lock')"></i></div>
+            <h1 class="h4">Shop "<span th:text="${shop.name}">Tên</span>"</h1>
+            <span class="badge mx-auto mb-2" th:classappend="'badge-soft-' + ${shop.status.color}" th:text="${shop.status.label}">Trạng thái</span>
+            <p class="text-muted mb-0" th:if="${shop.status.name() == 'PENDING'}">Hồ sơ của bạn đang được quản trị viên xem xét. Bạn sẽ nhận được thông báo khi shop được duyệt.</p>
+            <p class="text-muted mb-0" th:if="${shop.status.name() == 'SUSPENDED'}">Shop đang bị tạm khóa<span th:if="${shop.rejectReason != null}">: <em th:text="${shop.rejectReason}">lý do</em></span>. Vui lòng liên hệ bộ phận hỗ trợ.</p>
+            <p class="text-muted mb-0" th:if="${shop.status.name() == 'REJECTED'}">Hồ sơ chưa được duyệt<span th:if="${shop.rejectReason != null}">: <em th:text="${shop.rejectReason}">lý do</em></span>. Bạn có thể chỉnh sửa và gửi lại bên dưới.</p>
+        </div>
+
+        <th:block th:if="${shop == null || shop.status.name() == 'REJECTED'}">
+            <div class="rounded-4 p-4 mb-3 text-white" style="background:linear-gradient(135deg,var(--ink),var(--ink-3))" th:if="${shop == null}">
+                <h1 class="h3 fw-bold"><i class="bi bi-shop me-2"></i>Mở shop trên MultiMart</h1>
+                <p class="mb-0 text-white-50">Miễn phí đăng ký · Quản lý đơn hàng, doanh thu, voucher chuyên nghiệp · Hoa hồng thấp, đối soát minh bạch.</p>
+            </div>
+            <form class="card" th:action="@{/seller/register}" th:object="${form}" method="post" enctype="multipart/form-data">
+                <div class="card-header"><i class="bi bi-pencil-square text-primary me-2"></i>Thông tin shop</div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label">Tên shop *</label><input type="text" class="form-control" th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" placeholder="VD: TechZone Store"><div class="invalid-feedback" th:errors="*{name}"></div></div>
+                        <div class="col-md-6"><label class="form-label">Số điện thoại *</label><input type="text" class="form-control" th:field="*{phone}" th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{phone}"></div></div>
+                        <div class="col-md-6"><label class="form-label">Email liên hệ</label><input type="email" class="form-control" th:field="*{email}" th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{email}"></div></div>
+                        <div class="col-md-6"><label class="form-label">Địa chỉ kho / cửa hàng *</label><input type="text" class="form-control" th:field="*{address}" th:classappend="${#fields.hasErrors('address')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{address}"></div></div>
+                        <div class="col-12"><label class="form-label">Giới thiệu shop</label><textarea class="form-control" rows="3" th:field="*{description}" placeholder="Shop bán gì, cam kết ra sao..."></textarea></div>
+                        <div class="col-md-6"><label class="form-label">Logo shop</label><input type="file" class="form-control" th:field="*{logo}" accept="image/*" data-preview="#logo-preview"><div class="preview-list" id="logo-preview"></div></div>
+                        <div class="col-md-6"><label class="form-label">Ảnh bìa</label><input type="file" class="form-control" th:field="*{banner}" accept="image/*" data-preview="#banner-preview"><div class="preview-list" id="banner-preview"></div></div>
+                    </div>
+                    <hr>
+                    <h6 class="fw-bold"><i class="bi bi-bank me-1 text-primary"></i>Tài khoản nhận tiền <span class="text-muted fw-normal small">(có thể cập nhật sau)</span></h6>
+                    <div class="row g-3">
+                        <div class="col-md-4"><label class="form-label">Ngân hàng</label><input type="text" class="form-control" th:field="*{bankName}" placeholder="Vietcombank"></div>
+                        <div class="col-md-4"><label class="form-label">Số tài khoản</label><input type="text" class="form-control" th:field="*{bankAccountNumber}"></div>
+                        <div class="col-md-4"><label class="form-label">Chủ tài khoản</label><input type="text" class="form-control" th:field="*{bankAccountName}"></div>
+                    </div>
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" th:field="*{agree}" id="agree" th:classappend="${#fields.hasErrors('agree')} ? 'is-invalid'">
+                        <label class="form-check-label" for="agree">Tôi đồng ý với <a href="/about#seller">chính sách người bán</a> của MultiMart</label>
+                        <div class="invalid-feedback" th:errors="*{agree}"></div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-end gap-2">
+                    <a class="btn btn-light" href="/">Để sau</a>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i><span th:text="${shop == null} ? 'Gửi hồ sơ đăng ký' : 'Gửi lại hồ sơ'">Gửi</span></button>
+                </div>
+            </form>
+        </th:block>
+    </div>
+</div>
+</body>
+</html>

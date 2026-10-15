@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title th:text="'Đơn hàng ' + ${order.code}">Đơn hàng</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row g-3">
+        <div class="col-lg-3"><div th:replace="~{fragments/account-nav :: nav}"></div></div>
+        <div class="col-lg-9">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <div>
+                    <a href="/orders" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Quay lại đơn mua</a>
+                    <h1 class="h4 mb-0 mt-1">Đơn hàng <span class="text-primary" th:text="${order.code}">MM</span></h1>
+                    <div class="small text-muted">Đặt lúc <span th:text="${@fmt.dateTime(order.createdAt)}">ngày</span></div>
+                </div>
+                <div class="d-flex gap-2"><span th:replace="~{fragments/common :: paymentStatus(${order})}"></span><span th:replace="~{fragments/common :: orderStatus(${order.status})}"></span></div>
+            </div>
+
+            <div class="card p-3 p-lg-4 mb-3" th:if="${order.status.name() != 'CANCELLED'}" th:with="idx=${order.status.ordinal()}">
+                <div class="order-steps">
+                    <div class="s" th:classappend="${idx > 0} ? 'done' : (${idx == 0} ? 'current')"><div class="dot"><i class="bi bi-receipt"></i></div>Đặt hàng</div>
+                    <div class="s" th:classappend="${idx > 1} ? 'done' : (${idx == 1} ? 'current')"><div class="dot"><i class="bi bi-check2-circle"></i></div>Xác nhận</div>
+                    <div class="s" th:classappend="${idx > 2} ? 'done' : (${idx == 2} ? 'current')"><div class="dot"><i class="bi bi-truck"></i></div>Đang giao</div>
+                    <div class="s" th:classappend="${idx > 3} ? 'done' : (${idx == 3} ? 'current')"><div class="dot"><i class="bi bi-box-seam"></i></div>Đã giao</div>
+                    <div class="s" th:classappend="${idx == 4} ? 'done'"><div class="dot"><i class="bi bi-patch-check"></i></div>Hoàn thành</div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 justify-content-end">
+                    <a class="btn btn-primary" th:if="${order.awaitingOnlinePayment}" th:href="@{/payment/{g}(g=${order.checkoutGroup})}"><i class="bi bi-credit-card me-1"></i>Thanh toán ngay</a>
+                    <form th:if="${order.canComplete()}" th:action="@{/orders/{code}/received(code=${order.code})}" method="post" data-confirm="Xác nhận bạn đã nhận được hàng?" data-confirm-class="btn-primary" data-confirm-label="Đã nhận hàng">
+                        <button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle me-1"></i>Đã nhận được hàng</button>
+                    </form>
+                    <a class="btn btn-outline-primary" th:if="${order.canReview()}" th:href="@{/orders/{code}/review(code=${order.code})}"><i class="bi bi-star me-1"></i>Đánh giá sản phẩm</a>
+                    <form th:if="${order.canCustomerCancel()}" th:action="@{/orders/{code}/cancel(code=${order.code})}" method="post" data-confirm="Bạn có chắc muốn hủy đơn hàng này?" data-confirm-label="Hủy đơn">
+                        <input type="hidden" name="reason" value="Khách hàng đổi ý">
+                        <button class="btn btn-light text-danger" type="submit"><i class="bi bi-x-circle me-1"></i>Hủy đơn</button>
+                    </form>
+                    <form th:if="${order.status.name() == 'COMPLETED'}" th:action="@{/orders/{code}/reorder(code=${order.code})}" method="post">
+                        <button class="btn btn-light" type="submit"><i class="bi bi-arrow-repeat me-1"></i>Mua lại</button>
+                    </form>
+                </div>
+            </div>
+            <div class="alert alert-danger d-flex align-items-center gap-3 mb-3" th:if="${order.status.name() == 'CANCELLED'}">
+                <i class="bi bi-x-circle fs-3"></i>
+                <div><strong>Đơn hàng đã bị hủy</strong> <span class="small" th:text="'lúc ' + ${@fmt.dateTime(order.cancelledAt)}">ngày</span><div class="small" th:if="${order.cancelReason != null}">Lý do: <span th:text="${order.cancelReason}">lý do</span></div>
+                    <form th:action="@{/orders/{code}/reorder(code=${order.code})}" method="post" class="mt-2"><button class="btn btn-light btn-sm" type="submit"><i class="bi bi-arrow-repeat me-1"></i>Mua lại</button></form></div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <div class="card h-100"><div class="card-header"><i class="bi bi-geo-alt text-primary me-2"></i>Địa chỉ nhận hàng</div>
+                        <div class="card-body small"><div class="fw-bold" th:text="${order.recipientName}">Tên</div><div th:text="${order.phone}">SĐT</div><div class="text-muted" th:text="${order.shippingAddress}">Địa chỉ</div><div class="mt-2" th:if="${order.note != null}"><i class="bi bi-chat-left-text me-1"></i>Ghi chú: <em th:text="${order.note}">note</em></div></div></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100"><div class="card-header"><i class="bi bi-credit-card text-primary me-2"></i>Thanh toán</div>
+                        <div class="card-body small"><div><i th:class="'bi me-1 ' + ${order.paymentMethod.icon}"></i><span th:text="${order.paymentMethod.label}">COD</span></div>
+                            <div class="mt-1">Trạng thái: <span th:replace="~{fragments/common :: paymentStatus(${order})}"></span></div>
+                            <div class="text-muted mt-1" th:if="${order.paidAt != null}">Thanh toán lúc <span th:text="${@fmt.dateTime(order.paidAt)}">ngày</span></div>
+                            <div class="mt-1" th:if="${order.voucherCode != null}">Voucher: <span class="badge badge-soft-primary" th:text="${order.voucherCode}">CODE</span></div></div></div>
+                </div>
+            </div>
+
+            <div class="order-card">
+                <div class="head">
+                    <div class="d-flex align-items-center gap-2">
+                        <div th:replace="~{fragments/common :: shopAvatar(${order.shop}, 'avatar-sm')}"></div>
+                        <a class="fw-bold text-dark" th:href="@{/shops/{slug}(slug=${order.shop.slug})}" th:text="${order.shop.name}">Shop</a>
+                    </div>
+                    <a class="btn btn-light btn-sm" th:href="@{/shops/{slug}(slug=${order.shop.slug})}"><i class="bi bi-shop me-1"></i>Xem shop</a>
+                </div>
+                <div class="item" th:each="it : ${order.items}">
+                    <img th:src="${it.productThumbnail != null ? it.productThumbnail : '/images/placeholder.svg'}" alt="" onerror="this.src='/images/placeholder.svg'">
+                    <div class="flex-grow-1 min-w-0">
+                        <a class="fw-semibold text-dark line-clamp-1" th:href="${it.productSlug != null} ? '/products/' + ${it.productSlug} : '#'" th:text="${it.productName}">Tên</a>
+                        <div class="small text-muted"><span th:text="${@fmt.money(it.unitPrice)}">0₫</span> × <span th:text="${it.quantity}">1</span><span class="badge badge-soft-success ms-2" th:if="${it.reviewed}"><i class="bi bi-star-fill me-1"></i>Đã đánh giá</span></div>
+                    </div>
+                    <div class="price" th:text="${@fmt.money(it.lineTotal)}">0₫</div>
+                </div>
+                <div class="p-3 border-top">
+                    <div class="summary-row"><span class="text-muted">Tiền hàng</span><span th:text="${@fmt.money(order.subtotal)}">0₫</span></div>
+                    <div class="summary-row"><span class="text-muted">Phí vận chuyển</span><span th:text="${order.shippingFee.signum() == 0} ? 'Miễn phí' : ${@fmt.money(order.shippingFee)}">0₫</span></div>
+                    <div class="summary-row text-success" th:if="${order.discount.signum() > 0}"><span>Giảm giá</span><span th:text="'-' + ${@fmt.money(order.discount)}">0₫</span></div>
+                    <div class="summary-row total"><span>Thành tiền</span><span class="price" th:text="${@fmt.money(order.total)}">0₫</span></div>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header"><i class="bi bi-clock-history text-primary me-2"></i>Lịch sử đơn hàng</div>
+                <div class="card-body">
+                    <div class="timeline">
+                        <div class="t-item" th:each="h, st : ${order.statusHistory}" th:classappend="${st.last} ? 'active'">
+                            <div class="t-title"><i th:class="'bi me-1 ' + ${h.status.icon}"></i><span th:text="${h.status.label}">Trạng thái</span></div>
+                            <div class="small" th:text="${h.note}">Ghi chú</div>
+                            <div class="t-meta"><span th:text="${@fmt.dateTime(h.createdAt)}">ngày</span><span th:if="${h.actor != null}"> · <span th:text="${h.actor}">actor</span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

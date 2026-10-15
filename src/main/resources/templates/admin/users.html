@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Người dùng</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="h4 mb-3"><i class="bi bi-people text-primary me-2"></i>Người dùng <span class="text-muted fs-6">(<span th:text="${page.totalElements}">0</span>)</span></h2>
+    <div class="card">
+        <div class="card-header">
+            <form class="row g-2" method="get" action="/admin/users">
+                <div class="col-md-5"><input type="text" class="form-control" name="keyword" placeholder="Tên, email, số điện thoại..." th:value="${keyword}"></div>
+                <div class="col-md-3"><select class="form-select" name="role"><option value="">Mọi vai trò</option><option th:each="r : ${roles}" th:value="${r}" th:text="${r.label}" th:selected="${r == role}">Vai trò</option></select></div>
+                <div class="col-md-2"><select class="form-select" name="enabled"><option value="">Mọi trạng thái</option><option value="true" th:selected="${enabled == true}">Hoạt động</option><option value="false" th:selected="${enabled == false}">Bị khóa</option></select></div>
+                <div class="col-md-2"><button class="btn btn-dark w-100" type="submit"><i class="bi bi-funnel me-1"></i>Lọc</button></div>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead><tr><th>Người dùng</th><th>Liên hệ</th><th>Vai trò</th><th>Trạng thái</th><th>Tham gia</th><th>Đăng nhập gần nhất</th><th class="text-end">Thao tác</th></tr></thead>
+                <tbody>
+                <tr th:if="${page.isEmpty()}"><td colspan="7" class="text-center text-muted py-4">Không tìm thấy người dùng</td></tr>
+                <tr th:each="u : ${page.content}">
+                    <td><div class="d-flex align-items-center gap-2"><div th:replace="~{fragments/common :: userAvatar(${u}, 'avatar-sm')}"></div><div><a class="fw-semibold text-dark" th:href="@{/admin/users/{id}(id=${u.id})}" th:text="${u.fullName}">Tên</a><div class="small text-muted">#<span th:text="${u.id}">1</span></div></div></div></td>
+                    <td class="small"><div th:text="${u.email}">email</div><div class="text-muted" th:text="${u.phone}">SĐT</div></td>
+                    <td><span class="badge me-1" th:each="r : ${u.roles}" th:classappend="${r.name() == 'ADMIN'} ? 'badge-soft-danger' : (${r.name() == 'SELLER'} ? 'badge-soft-warning' : 'badge-soft-info')" th:text="${r.label}">Role</span></td>
+                    <td><span class="badge" th:classappend="${u.enabled} ? 'badge-soft-success' : 'badge-soft-danger'" th:text="${u.enabled} ? 'Hoạt động' : 'Bị khóa'">OK</span></td>
+                    <td class="small text-muted" th:text="${@fmt.date(u.createdAt)}">ngày</td>
+                    <td class="small text-muted" th:text="${u.lastLoginAt != null ? @fmt.dateTime(u.lastLoginAt) : '—'}">ngày</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-light btn-sm" th:href="@{/admin/users/{id}(id=${u.id})}"><i class="bi bi-eye"></i></a>
+                        <form class="d-inline" th:action="@{/admin/users/{id}/enabled(id=${u.id})}" method="post" th:unless="${u.id == currentUser.id}" th:attr="data-confirm=${u.enabled} ? 'Khóa tài khoản này? Người dùng sẽ bị đăng xuất ngay lập tức.' : 'Mở khóa tài khoản này?'" th:data-confirm-class="${u.enabled} ? 'btn-danger' : 'btn-success'">
+                            <input type="hidden" name="enabled" th:value="${!u.enabled}">
+                            <button class="btn btn-light btn-sm" type="submit" th:classappend="${u.enabled} ? 'text-danger' : 'text-success'" th:title="${u.enabled} ? 'Khóa' : 'Mở khóa'"><i th:class="${u.enabled} ? 'bi bi-lock' : 'bi bi-unlock'"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+</div>
+</body>
+</html>

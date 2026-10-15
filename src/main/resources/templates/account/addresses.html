@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Sổ địa chỉ</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row g-3">
+        <div class="col-lg-3"><div th:replace="~{fragments/account-nav :: nav}"></div></div>
+        <div class="col-lg-9">
+            <div class="card">
+                <div class="card-header d-flex align-items-center justify-content-between">
+                    <span><i class="bi bi-geo-alt text-primary me-2"></i>Sổ địa chỉ</span>
+                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addressModal" id="btn-add-address"><i class="bi bi-plus-lg me-1"></i>Thêm địa chỉ</button>
+                </div>
+                <div class="card-body">
+                    <th:block th:if="${#lists.isEmpty(addresses)}"><div th:replace="~{fragments/common :: empty('bi-geo', 'Chưa có địa chỉ', 'Thêm địa chỉ để đặt hàng nhanh hơn')}"></div></th:block>
+                    <div class="border rounded-3 p-3 mb-2 d-flex flex-wrap gap-2 align-items-start" th:each="a : ${addresses}" th:classappend="${a.defaultAddress} ? 'border-primary bg-soft'">
+                        <div class="flex-grow-1">
+                            <div><strong th:text="${a.recipientName}">Tên</strong> <span class="text-muted">| <span th:text="${a.phone}">SĐT</span></span> <span class="badge badge-soft-primary ms-1" th:if="${a.defaultAddress}">Mặc định</span></div>
+                            <div class="small text-muted mt-1" th:text="${a.fullAddress}">Địa chỉ</div>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <form th:action="@{/account/addresses/{id}/default(id=${a.id})}" method="post" th:unless="${a.defaultAddress}"><button class="btn btn-light btn-sm" type="submit">Đặt mặc định</button></form>
+                            <button type="button" class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#addressModal"
+                                    th:attr="data-id=${a.id},data-name=${a.recipientName},data-phone=${a.phone},data-province=${a.province},data-ward=${a.ward},data-detail=${a.detail},data-default=${a.defaultAddress}"
+                                    onclick="fillAddressModal(this)"><i class="bi bi-pencil"></i></button>
+                            <form th:action="@{/account/addresses/{id}/delete(id=${a.id})}" method="post" data-confirm="Xóa địa chỉ này?"><button class="btn btn-light btn-sm text-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addressModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" th:action="@{/account/addresses}" th:object="${addressForm}" method="post" id="address-form">
+                <input type="hidden" th:field="*{id}">
+                <div class="modal-header"><h5 class="modal-title" id="address-modal-title">Địa chỉ nhận hàng</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><label class="form-label">Người nhận</label><input type="text" class="form-control" th:field="*{recipientName}" th:classappend="${#fields.hasErrors('recipientName')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{recipientName}"></div></div>
+                        <div class="col-md-6"><label class="form-label">Số điện thoại</label><input type="text" class="form-control" th:field="*{phone}" th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{phone}"></div></div>
+                        <div class="col-md-6"><label class="form-label">Tỉnh / Thành phố</label>
+                            <select class="form-select" th:field="*{province}" th:classappend="${#fields.hasErrors('province')} ? 'is-invalid'">
+                                <option value="">-- Chọn --</option>
+                                <option th:each="p : ${provinces}" th:value="${p}" th:text="${p}">Hà Nội</option>
+                            </select><div class="invalid-feedback" th:errors="*{province}"></div></div>
+                        <div class="col-md-6"><label class="form-label">Phường / Xã</label><input type="text" class="form-control" th:field="*{ward}" th:classappend="${#fields.hasErrors('ward')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{ward}"></div></div>
+                        <div class="col-12"><label class="form-label">Địa chỉ chi tiết</label><input type="text" class="form-control" th:field="*{detail}" placeholder="Số nhà, tên đường..." th:classappend="${#fields.hasErrors('detail')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{detail}"></div></div>
+                        <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" th:field="*{defaultAddress}" id="addrDefault"><label class="form-check-label" for="addrDefault">Đặt làm địa chỉ mặc định</label></div></div>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary">Lưu địa chỉ</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+<th:block layout:fragment="scripts">
+    <script>
+        function fillAddressModal(btn) {
+            const f = document.getElementById('address-form');
+            f.querySelector('[name="id"]').value = btn.dataset.id || '';
+            f.querySelector('[name="recipientName"]').value = btn.dataset.name || '';
+            f.querySelector('[name="phone"]').value = btn.dataset.phone || '';
+            f.querySelector('[name="province"]').value = btn.dataset.province || '';
+            f.querySelector('[name="ward"]').value = btn.dataset.ward || '';
+            f.querySelector('[name="detail"]').value = btn.dataset.detail || '';
+            f.querySelector('[name="defaultAddress"][type="checkbox"]').checked = btn.dataset.default === 'true';
+            document.getElementById('address-modal-title').textContent = 'Cập nhật địa chỉ';
+        }
+        document.getElementById('btn-add-address')?.addEventListener('click', () => {
+            const f = document.getElementById('address-form');
+            f.querySelector('[name="id"]').value = '';
+            document.getElementById('address-modal-title').textContent = 'Thêm địa chỉ mới';
+        });
+    </script>
+</th:block>
+</body>
+</html>

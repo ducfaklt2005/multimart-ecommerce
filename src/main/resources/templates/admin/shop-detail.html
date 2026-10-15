@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title th:text="${shop.name}">Shop</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <a href="/admin/shops" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Danh sách shop</a>
+    <div class="card overflow-hidden mt-1 mb-3">
+        <div style="height:140px;background:linear-gradient(135deg,var(--ink),var(--ink-3));background-size:cover;background-position:center" th:style="${shop.banner != null} ? 'height:140px;background-image:url(' + ${shop.banner} + ');background-size:cover;background-position:center'"></div>
+        <div class="p-3 p-lg-4">
+            <div class="d-flex flex-wrap gap-3 align-items-end" style="margin-top:-56px">
+                <div th:replace="~{fragments/common :: shopAvatar(${shop}, 'avatar-xl border border-4 border-white shadow-soft')}"></div>
+                <div class="flex-grow-1 pt-3">
+                    <h2 class="h4 mb-1"><span th:text="${shop.name}">Shop</span> <span class="badge ms-1" th:classappend="'badge-soft-' + ${shop.status.color}" th:text="${shop.status.label}">Trạng thái</span></h2>
+                    <div class="small text-muted">Chủ shop: <a th:href="@{/admin/users/{id}(id=${shop.owner.id})}" th:text="${shop.owner.fullName}">Chủ</a> (<span th:text="${shop.owner.email}">email</span>) · <i class="bi bi-telephone me-1"></i><span th:text="${shop.phone}">SĐT</span> · <i class="bi bi-geo-alt me-1"></i><span th:text="${shop.address}">Địa chỉ</span></div>
+                </div>
+                <div class="d-flex gap-2 pt-3 flex-wrap">
+                    <form th:if="${shop.status.name() == 'PENDING'}" th:action="@{/admin/shops/{id}/approve(id=${shop.id})}" method="post"><button class="btn btn-success" type="submit"><i class="bi bi-check2-circle me-1"></i>Duyệt shop</button></form>
+                    <button type="button" class="btn btn-outline-danger" th:if="${shop.status.name() == 'PENDING'}" data-bs-toggle="modal" data-bs-target="#rejectModal"><i class="bi bi-x-circle me-1"></i>Từ chối</button>
+                    <button type="button" class="btn btn-outline-danger" th:if="${shop.status.name() == 'ACTIVE'}" data-bs-toggle="modal" data-bs-target="#suspendModal"><i class="bi bi-lock me-1"></i>Tạm khóa</button>
+                    <form th:if="${shop.status.name() == 'SUSPENDED'}" th:action="@{/admin/shops/{id}/activate(id=${shop.id})}" method="post"><button class="btn btn-success" type="submit"><i class="bi bi-unlock me-1"></i>Mở khóa</button></form>
+                    <a class="btn btn-light" th:if="${shop.active}" th:href="@{/shops/{slug}(slug=${shop.slug})}" target="_blank"><i class="bi bi-box-arrow-up-right me-1"></i>Xem trang</a>
+                </div>
+            </div>
+            <div class="alert alert-warning mt-3 mb-0 small" th:if="${shop.rejectReason != null}"><i class="bi bi-info-circle me-1"></i>Ghi chú: <span th:text="${shop.rejectReason}">lý do</span></div>
+            <p class="text-muted small mt-3 mb-0" th:text="${shop.description}">Mô tả</p>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-xl-3"><div class="stat-card py-3"><div class="icon-box bg-success-subtle text-success"><i class="bi bi-graph-up-arrow"></i></div><div><div class="label">GMV</div><div class="value fs-5" th:text="${@fmt.money(stats.gmv)}">0₫</div><div class="sub">thực nhận <span th:text="${@fmt.money(stats.earnings)}">0₫</span></div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card py-3"><div class="icon-box bg-warning-subtle text-warning"><i class="bi bi-receipt"></i></div><div><div class="label">Đơn hàng</div><div class="value fs-5" th:text="${stats.orders}">0</div><div class="sub"><span th:text="${stats.pendingOrders}">0</span> chờ xác nhận</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card py-3"><div class="icon-box bg-soft text-primary"><i class="bi bi-box-seam"></i></div><div><div class="label">Sản phẩm</div><div class="value fs-5"><span th:text="${stats.activeProducts}">0</span><span class="text-muted fs-6">/<span th:text="${stats.products}">0</span></span></div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card py-3"><div class="icon-box bg-info-subtle text-info"><i class="bi bi-wallet2"></i></div><div><div class="label">Số dư ví</div><div class="value fs-5" th:text="${@fmt.money(shop.balance)}">0₫</div><div class="sub"><span th:text="${stats.followers}">0</span> theo dõi · ★ <span th:text="${@fmt.rating(shop.rating)}">0</span></div></div></div></div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header"><i class="bi bi-receipt text-primary me-2"></i>Đơn hàng gần đây</div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead><tr><th>Mã đơn</th><th>Khách</th><th>Tổng</th><th>Trạng thái</th><th>Lúc</th></tr></thead>
+                        <tbody>
+                        <tr th:if="${#lists.isEmpty(recentOrders)}"><td colspan="5" class="text-center text-muted py-4">Chưa có đơn hàng</td></tr>
+                        <tr th:each="o : ${recentOrders}">
+                            <td><a class="fw-semibold" th:href="@{/admin/orders/{code}(code=${o.code})}" th:text="${o.code}">MM</a></td>
+                            <td class="small" th:text="${o.customer.fullName}">Khách</td>
+                            <td class="price" th:text="${@fmt.money(o.total)}">0₫</td>
+                            <td><span th:replace="~{fragments/common :: orderStatus(${o.status})}"></span></td>
+                            <td class="small text-muted" th:text="${@fmt.ago(o.createdAt)}">lúc</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card mb-3">
+                <div class="card-header"><i class="bi bi-bank text-primary me-2"></i>Tài khoản ngân hàng</div>
+                <div class="card-body small">
+                    <div th:if="${shop.bankAccountNumber == null}" class="text-muted">Chưa cập nhật</div>
+                    <dl class="kv mb-0" th:if="${shop.bankAccountNumber != null}" style="grid-template-columns:110px 1fr"><dt>Ngân hàng</dt><dd th:text="${shop.bankName}">Bank</dd><dt>Số TK</dt><dd th:text="${shop.bankAccountNumber}">STK</dd><dt>Chủ TK</dt><dd th:text="${shop.bankAccountName}">Tên</dd></dl>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="bi bi-trophy text-primary me-2"></i>Sản phẩm bán chạy</div>
+                <div class="list-group list-group-flush">
+                    <div th:if="${#lists.isEmpty(topProducts)}" class="text-muted small text-center py-4">Chưa có dữ liệu</div>
+                    <a class="list-group-item d-flex gap-2 align-items-center" th:each="t : ${topProducts}" th:href="@{/products/{slug}(slug=${t.slug})}" target="_blank">
+                        <img class="table-thumb" th:src="${t.thumbnail != null ? t.thumbnail : '/images/placeholder.svg'}" alt="" onerror="this.src='/images/placeholder.svg'">
+                        <div class="min-w-0"><div class="small fw-semibold text-dark line-clamp-1" th:text="${t.name}">SP</div><div class="small text-muted">Đã bán <strong th:text="${t.quantity}">0</strong></div></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="rejectModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" th:action="@{/admin/shops/{id}/reject(id=${shop.id})}" method="post">
+        <div class="modal-header"><h5 class="modal-title">Từ chối hồ sơ shop</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body"><label class="form-label">Lý do (gửi cho chủ shop)</label><textarea class="form-control" name="reason" rows="3" placeholder="VD: Thiếu thông tin địa chỉ kho hàng"></textarea></div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button><button type="submit" class="btn btn-danger">Từ chối</button></div></form></div></div>
+    <div class="modal fade" id="suspendModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" th:action="@{/admin/shops/{id}/suspend(id=${shop.id})}" method="post">
+        <div class="modal-header"><h5 class="modal-title">Tạm khóa shop</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body"><p class="small text-muted">Sản phẩm của shop sẽ không hiển thị và không thể mua cho đến khi mở khóa.</p><label class="form-label">Lý do</label><textarea class="form-control" name="reason" rows="3" placeholder="VD: Vi phạm chính sách bán hàng"></textarea></div>
+        <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Đóng</button><button type="submit" class="btn btn-danger">Tạm khóa</button></div></form></div></div>
+</div>
+</body>
+</html>

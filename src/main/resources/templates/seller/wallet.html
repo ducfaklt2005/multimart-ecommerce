@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Ví & rút tiền</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="h4 mb-3"><i class="bi bi-wallet2 text-primary me-2"></i>Ví shop</h2>
+    <div class="row g-3 mb-3">
+        <div class="col-lg-5">
+            <div class="wallet-hero h-100">
+                <i class="bi bi-wallet2"></i>
+                <div class="small text-white-50">Số dư khả dụng</div>
+                <div class="balance" th:text="${@fmt.money(shop.balance)}">0₫</div>
+                <div class="small text-white-50 mt-1">Doanh thu đã hoàn thành được cộng vào ví sau khi trừ hoa hồng sàn.</div>
+                <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#payoutModal" th:disabled="${hasPending}"><i class="bi bi-cash-stack me-1"></i><span th:text="${hasPending} ? 'Đang có yêu cầu chờ duyệt' : 'Yêu cầu rút tiền'">Rút tiền</span></button>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="row g-3 h-100">
+                <div class="col-md-6"><div class="stat-card h-100"><div class="icon-box bg-success-subtle text-success"><i class="bi bi-graph-up-arrow"></i></div><div><div class="label">Tổng thực nhận</div><div class="value fs-5" th:text="${@fmt.money(totalEarnings)}">0₫</div><div class="sub">từ các đơn hoàn thành</div></div></div></div>
+                <div class="col-md-6"><div class="stat-card h-100"><div class="icon-box bg-info-subtle text-info"><i class="bi bi-bank"></i></div><div><div class="label">Đã rút</div><div class="value fs-5" th:text="${@fmt.money(totalWithdrawn)}">0₫</div><div class="sub">đã chuyển khoản</div></div></div></div>
+                <div class="col-12">
+                    <div class="card p-3 small">
+                        <div class="fw-bold mb-1"><i class="bi bi-bank me-1 text-primary"></i>Tài khoản nhận tiền</div>
+                        <div th:if="${shop.bankAccountNumber == null}" class="text-danger">Chưa cập nhật. <a href="/seller/shop">Cập nhật ngay</a> để có thể rút tiền.</div>
+                        <div th:if="${shop.bankAccountNumber != null}"><span th:text="${shop.bankName}">Bank</span> · <span th:text="${@fmt.maskAccount(shop.bankAccountNumber)}">****</span> · <span th:text="${shop.bankAccountName}">Tên</span> <a class="ms-2" href="/seller/shop">Sửa</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header"><i class="bi bi-list-ul text-primary me-2"></i>Lịch sử giao dịch</div>
+                <th:block th:if="${transactions.isEmpty()}"><div th:replace="~{fragments/common :: empty('bi-receipt', 'Chưa có giao dịch', 'Doanh thu sẽ được cộng khi đơn hàng hoàn thành')}"></div></th:block>
+                <div class="table-responsive" th:unless="${transactions.isEmpty()}">
+                    <table class="table mb-0 align-middle">
+                        <thead><tr><th>Thời gian</th><th>Nội dung</th><th class="text-end">Số tiền</th><th class="text-end">Số dư</th></tr></thead>
+                        <tbody>
+                        <tr th:each="t : ${transactions.content}">
+                            <td class="small text-muted text-nowrap" th:text="${@fmt.dateTime(t.createdAt)}">ngày</td>
+                            <td><div class="small fw-semibold" th:text="${t.type.label}">Loại</div><div class="small text-muted" th:text="${t.description}">mô tả</div></td>
+                            <td class="text-end fw-bold" th:classappend="${t.type.credit} ? 'text-success' : 'text-danger'" th:text="(${t.type.credit} ? '+' : '-') + ${@fmt.money(t.amount)}">0₫</td>
+                            <td class="text-end small" th:text="${@fmt.money(t.balanceAfter)}">0₫</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav class="p-2" th:if="${transactions.totalPages > 1}">
+                    <ul class="pagination pagination-sm justify-content-center mb-0">
+                        <li class="page-item" th:each="i : ${#numbers.sequence(0, transactions.totalPages - 1)}" th:classappend="${i == transactions.number} ? 'active'"><a class="page-link" th:href="@{/seller/wallet(page=${i})}" th:text="${i + 1}">1</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header"><i class="bi bi-cash-stack text-primary me-2"></i>Yêu cầu rút tiền</div>
+                <th:block th:if="${payouts.isEmpty()}"><div th:replace="~{fragments/common :: empty('bi-cash', 'Chưa có yêu cầu', 'Tạo yêu cầu rút tiền khi số dư đủ')}"></div></th:block>
+                <div class="list-group list-group-flush" th:unless="${payouts.isEmpty()}">
+                    <div class="list-group-item" th:each="p : ${payouts.content}">
+                        <div class="d-flex justify-content-between align-items-center"><span class="fw-bold" th:text="${p.code}">PO</span><span class="badge" th:classappend="'badge-soft-' + ${p.status.color}" th:text="${p.status.label}">Trạng thái</span></div>
+                        <div class="d-flex justify-content-between small mt-1"><span class="text-muted" th:text="${@fmt.dateTime(p.createdAt)}">ngày</span><span class="fw-bold" th:text="${@fmt.money(p.amount)}">0₫</span></div>
+                        <div class="small text-muted" th:text="${p.bankName} + ' · ' + ${@fmt.maskAccount(p.bankAccountNumber)}">bank</div>
+                        <div class="small mt-1" th:if="${p.adminNote != null}"><i class="bi bi-chat-left-text me-1"></i>Admin: <span th:text="${p.adminNote}">note</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="payoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" th:action="@{/seller/wallet/payout}" th:object="${payoutForm}" method="post">
+                <div class="modal-header"><h5 class="modal-title">Yêu cầu rút tiền</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <div class="mb-3"><label class="form-label">Số tiền (₫)</label><input type="number" class="form-control form-control-lg" th:field="*{amount}" min="50000" step="1000" th:max="${shop.balance}" placeholder="Tối thiểu 50.000₫"><div class="form-text">Số dư khả dụng: <strong th:text="${@fmt.money(shop.balance)}">0₫</strong></div></div>
+                    <div class="mb-2"><label class="form-label">Ghi chú</label><input type="text" class="form-control" th:field="*{note}" maxlength="300" placeholder="Tuỳ chọn"></div>
+                    <div class="small text-muted">Tiền sẽ chuyển đến: <strong th:text="${shop.bankName}">Bank</strong> · <span th:text="${@fmt.maskAccount(shop.bankAccountNumber)}">****</span></div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i>Gửi yêu cầu</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Danh mục</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="h4 mb-3"><i class="bi bi-diagram-3 text-primary me-2"></i>Danh mục sản phẩm</h2>
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header">Cây danh mục (2 cấp)</div>
+                <div class="card-body cat-tree">
+                    <div th:if="${#lists.isEmpty(tree)}" class="text-muted small text-center py-4">Chưa có danh mục</div>
+                    <div th:each="root : ${tree}" class="mb-1">
+                        <div class="row-item">
+                            <span class="icon-box bg-soft text-primary" style="width:36px;height:36px;font-size:1rem"><i th:class="'bi ' + ${root.icon != null ? root.icon : 'bi-tag'}"></i></span>
+                            <div class="flex-grow-1"><span class="fw-bold" th:text="${root.name}">Danh mục</span> <span class="badge badge-soft-secondary ms-1" th:unless="${root.active}">Ẩn</span><div class="small text-muted">/<span th:text="${root.slug}">slug</span> · thứ tự <span th:text="${root.sortOrder}">0</span></div></div>
+                            <a class="btn btn-light btn-sm" th:href="@{/admin/categories/{id}/edit(id=${root.id})}"><i class="bi bi-pencil"></i></a>
+                            <form th:action="@{/admin/categories/{id}/delete(id=${root.id})}" method="post" data-confirm="Xóa danh mục này?"><button class="btn btn-light btn-sm text-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+                        </div>
+                        <div class="child">
+                            <div class="row-item" th:each="c : ${root.children}">
+                                <i class="bi bi-arrow-return-right text-muted"></i>
+                                <div class="flex-grow-1"><span th:text="${c.name}">Con</span> <span class="badge badge-soft-secondary ms-1" th:unless="${c.active}">Ẩn</span><span class="small text-muted ms-2">/<span th:text="${c.slug}">slug</span></span></div>
+                                <a class="btn btn-light btn-sm" th:href="@{/admin/categories/{id}/edit(id=${c.id})}"><i class="bi bi-pencil"></i></a>
+                                <form th:action="@{/admin/categories/{id}/delete(id=${c.id})}" method="post" data-confirm="Xóa danh mục này?"><button class="btn btn-light btn-sm text-danger" type="submit"><i class="bi bi-trash"></i></button></form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header" th:text="${editing} ? 'Chỉnh sửa danh mục' : 'Thêm danh mục'">Thêm danh mục</div>
+                <form class="card-body" th:action="@{/admin/categories}" th:object="${form}" method="post">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="mb-3"><label class="form-label">Tên danh mục *</label><input type="text" class="form-control" th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{name}"></div></div>
+                    <div class="mb-3"><label class="form-label">Danh mục cha</label>
+                        <select class="form-select" th:field="*{parentId}">
+                            <option value="">— Là danh mục gốc —</option>
+                            <option th:each="r : ${roots}" th:value="${r.id}" th:text="${r.name}" th:unless="${form.id != null && r.id == form.id}">Gốc</option>
+                        </select></div>
+                    <div class="row g-3">
+                        <div class="col-md-8"><label class="form-label">Icon (Bootstrap Icons)</label><div class="input-group"><span class="input-group-text"><i th:class="'bi ' + ${form.icon != null && !#strings.isEmpty(form.icon) ? form.icon : 'bi-tag'}" id="icon-preview"></i></span><input type="text" class="form-control" th:field="*{icon}" placeholder="bi-phone" oninput="document.getElementById('icon-preview').className='bi '+(this.value||'bi-tag')"></div><div class="form-text">Xem tên icon tại icons.getbootstrap.com</div></div>
+                        <div class="col-md-4"><label class="form-label">Thứ tự</label><input type="number" class="form-control" th:field="*{sortOrder}"></div>
+                    </div>
+                    <div class="form-check form-switch mt-3"><input class="form-check-input" type="checkbox" th:field="*{active}" id="active"><label class="form-check-label" for="active">Hiển thị trên sàn</label></div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i><span th:text="${editing} ? 'Lưu thay đổi' : 'Thêm danh mục'">Lưu</span></button>
+                        <a class="btn btn-light" th:if="${editing}" href="/admin/categories">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

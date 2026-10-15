@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Cấu hình hệ thống</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="h4 mb-3"><i class="bi bi-sliders text-primary me-2"></i>Cấu hình hệ thống</h2>
+    <form th:action="@{/admin/settings}" th:object="${form}" method="post">
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header"><i class="bi bi-percent text-primary me-2"></i>Kinh doanh</div>
+                    <div class="card-body">
+                        <div class="mb-3"><label class="form-label">Tỷ lệ hoa hồng sàn (%)</label><input type="number" class="form-control" th:field="*{commissionRate}" step="0.5" min="0" max="50" th:classappend="${#fields.hasErrors('commissionRate')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{commissionRate}"></div><div class="form-text">Áp dụng cho các đơn hàng đặt sau khi lưu. Đơn đã tạo giữ nguyên tỷ lệ lúc đặt.</div></div>
+                        <div class="mb-3"><label class="form-label">Phí vận chuyển mỗi shop (₫)</label><input type="number" class="form-control" th:field="*{shippingFee}" step="1000" min="0" th:classappend="${#fields.hasErrors('shippingFee')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{shippingFee}"></div></div>
+                        <div class="mb-3"><label class="form-label">Ngưỡng miễn phí vận chuyển (₫)</label><input type="number" class="form-control" th:field="*{freeShipThreshold}" step="10000" min="0" th:classappend="${#fields.hasErrors('freeShipThreshold')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{freeShipThreshold}"></div><div class="form-text">Tiền hàng của một shop đạt ngưỡng này sẽ được miễn phí ship. Đặt 0 để tắt.</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header"><i class="bi bi-building text-primary me-2"></i>Thông tin sàn</div>
+                    <div class="card-body">
+                        <div class="mb-3"><label class="form-label">Tên sàn</label><input type="text" class="form-control" th:field="*{siteName}" th:classappend="${#fields.hasErrors('siteName')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{siteName}"></div></div>
+                        <div class="mb-3"><label class="form-label">Hotline</label><input type="text" class="form-control" th:field="*{hotline}"></div>
+                        <div class="mb-3"><label class="form-label">Email hỗ trợ</label><input type="email" class="form-control" th:field="*{supportEmail}" th:classappend="${#fields.hasErrors('supportEmail')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{supportEmail}"></div></div>
+                        <div class="mb-3"><label class="form-label">Địa chỉ</label><input type="text" class="form-control" th:field="*{address}"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12"><button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Lưu cấu hình</button></div>
+        </div>
+    </form>
+</div>
+</body>
+</html>

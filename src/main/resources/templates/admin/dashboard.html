@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Dashboard quản trị</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div><h2 class="h4 mb-0">Tổng quan sàn</h2><div class="text-muted small">Số liệu cập nhật theo thời gian thực</div></div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-light" href="/admin/shops?status=PENDING" th:if="${stats.pendingShops > 0}"><i class="bi bi-shop me-1"></i><span th:text="${stats.pendingShops}">0</span> shop chờ duyệt</a>
+            <a class="btn btn-light" href="/admin/payouts?status=PENDING" th:if="${stats.pendingPayouts > 0}"><i class="bi bi-cash-stack me-1"></i><span th:text="${stats.pendingPayouts}">0</span> yêu cầu rút tiền</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="icon-box bg-success-subtle text-success"><i class="bi bi-graph-up-arrow"></i></div><div><div class="label">Tổng GMV</div><div class="value fs-5" th:text="${@fmt.money(stats.gmv)}">0₫</div><div class="sub"><span th:text="${stats.orders7d}">0</span> đơn trong 7 ngày</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="icon-box bg-soft text-primary"><i class="bi bi-percent"></i></div><div><div class="label">Hoa hồng thu được</div><div class="value fs-5" th:text="${@fmt.money(stats.commission)}">0₫</div><div class="sub">từ đơn hoàn thành</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="icon-box bg-warning-subtle text-warning"><i class="bi bi-receipt"></i></div><div><div class="label">Đơn hàng</div><div class="value" th:text="${@fmt.number(stats.orders)}">0</div><div class="sub"><span th:text="${stats.pendingOrders}">0</span> chờ xác nhận</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="icon-box bg-info-subtle text-info"><i class="bi bi-people"></i></div><div><div class="label">Người dùng</div><div class="value" th:text="${@fmt.number(stats.users)}">0</div><div class="sub">+<span th:text="${stats.newUsers7d}">0</span> trong 7 ngày</div></div></div></div>
+    </div>
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-xl-3"><div class="stat-card py-3"><div class="icon-box bg-soft text-primary"><i class="bi bi-shop"></i></div><div><div class="label">Shop</div><div class="value fs-5" th:text="${stats.shops}">0</div><div class="sub"><span th:text="${stats.pendingShops}">0</span> chờ duyệt</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card py-3"><div class="icon-box bg-soft text-primary"><i class="bi bi-box-seam"></i></div><div><div class="label">Sản phẩm</div><div class="value fs-5"><span th:text="${stats.activeProducts}">0</span><span class="text-muted fs-6">/<span th:text="${stats.products}">0</span></span></div><div class="sub">đang bán / tổng</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card py-3"><div class="icon-box bg-success-subtle text-success"><i class="bi bi-person-check"></i></div><div><div class="label">Khách hàng</div><div class="value fs-5" th:text="${@fmt.number(stats.customers)}">0</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card py-3"><div class="icon-box bg-warning-subtle text-warning"><i class="bi bi-person-badge"></i></div><div><div class="label">Người bán</div><div class="value fs-5" th:text="${@fmt.number(stats.sellers)}">0</div></div></div></div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-xl-8">
+            <div class="card h-100">
+                <div class="card-header d-flex align-items-center justify-content-between">
+                    <span><i class="bi bi-bar-chart-line text-primary me-2"></i>GMV & đơn hàng toàn sàn</span>
+                    <div class="btn-group btn-group-sm"><button class="btn btn-primary" type="button" data-chart="daily">14 ngày</button><button class="btn btn-light" type="button" data-chart="monthly">12 tháng</button></div>
+                </div>
+                <div class="card-body"><div class="chart-box"><canvas id="revenueChart"></canvas></div></div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <div class="card h-100">
+                <div class="card-header"><i class="bi bi-pie-chart text-primary me-2"></i>Trạng thái đơn hàng</div>
+                <div class="card-body"><div class="chart-box sm"><canvas id="statusChart"></canvas></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-xl-7">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center"><span><i class="bi bi-receipt text-primary me-2"></i>Đơn hàng mới nhất</span><a class="small" href="/admin/orders">Xem tất cả</a></div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead><tr><th>Mã đơn</th><th>Khách</th><th>Shop</th><th>Tổng</th><th>Trạng thái</th><th>Lúc</th></tr></thead>
+                        <tbody>
+                        <tr th:each="o : ${recentOrders}">
+                            <td><a class="fw-semibold" th:href="@{/admin/orders/{code}(code=${o.code})}" th:text="${o.code}">MM</a></td>
+                            <td class="small" th:text="${o.customer.fullName}">Khách</td>
+                            <td class="small" th:text="${o.shop.name}">Shop</td>
+                            <td class="price" th:text="${@fmt.money(o.total)}">0₫</td>
+                            <td><span th:replace="~{fragments/common :: orderStatus(${o.status})}"></span></td>
+                            <td class="small text-muted" th:text="${@fmt.ago(o.createdAt)}">lúc</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-5">
+            <div class="card mb-3">
+                <div class="card-header"><i class="bi bi-trophy text-primary me-2"></i>Top shop theo doanh thu</div>
+                <div class="list-group list-group-flush">
+                    <div th:if="${#lists.isEmpty(topShops)}" class="text-muted small text-center py-4">Chưa có dữ liệu</div>
+                    <a class="list-group-item d-flex gap-2 align-items-center" th:each="s, st : ${topShops}" th:href="@{/admin/shops/{id}(id=${s.shopId})}">
+                        <span class="fw-bold text-muted" style="width:20px" th:text="${st.count}">1</span>
+                        <div class="flex-grow-1 min-w-0"><div class="fw-semibold text-dark line-clamp-1" th:text="${s.shopName}">Shop</div><div class="small text-muted"><span th:text="${s.orderCount}">0</span> đơn · hoa hồng <span th:text="${@fmt.money(s.commission)}">0₫</span></div></div>
+                        <span class="price" th:text="${@fmt.money(s.revenue)}">0₫</span>
+                    </a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="bi bi-fire text-primary me-2"></i>Sản phẩm bán chạy toàn sàn</div>
+                <div class="list-group list-group-flush">
+                    <div th:if="${#lists.isEmpty(topProducts)}" class="text-muted small text-center py-4">Chưa có dữ liệu</div>
+                    <a class="list-group-item d-flex gap-2 align-items-center" th:each="t : ${topProducts}" th:href="@{/products/{slug}(slug=${t.slug})}" target="_blank">
+                        <img class="table-thumb" th:src="${t.thumbnail != null ? t.thumbnail : '/images/placeholder.svg'}" alt="" onerror="this.src='/images/placeholder.svg'">
+                        <div class="flex-grow-1 min-w-0"><div class="small fw-semibold text-dark line-clamp-1" th:text="${t.name}">SP</div><div class="small text-muted">Đã bán <strong th:text="${t.quantity}">0</strong> · <span class="price" th:text="${@fmt.money(t.revenue)}">0₫</span></div></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block layout:fragment="scripts">
+    <script th:inline="javascript">
+        const dailySeries = /*[[${dailyChart}]]*/ {};
+        const monthlySeries = /*[[${monthlyChart}]]*/ {};
+        const breakdown = /*[[${statusBreakdown}]]*/ {};
+        let chart = renderRevenueChart('revenueChart', dailySeries);
+        document.querySelectorAll('[data-chart]').forEach(btn => btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-chart]').forEach(b => { b.classList.remove('btn-primary'); b.classList.add('btn-light'); });
+            btn.classList.add('btn-primary'); btn.classList.remove('btn-light');
+            chart?.destroy();
+            chart = renderRevenueChart('revenueChart', btn.dataset.chart === 'daily' ? dailySeries : monthlySeries);
+        }));
+        const statusMeta = { PENDING: ['Chờ xác nhận', '#f59e0b'], CONFIRMED: ['Đã xác nhận', '#0ea5e9'], SHIPPING: ['Đang giao', '#6366f1'], DELIVERED: ['Đã giao', '#22c55e'], COMPLETED: ['Hoàn thành', '#16a34a'], CANCELLED: ['Đã hủy', '#ef4444'] };
+        const keys = Object.keys(statusMeta).filter(k => breakdown[k]);
+        renderStatusChart('statusChart', keys.map(k => statusMeta[k][0]), keys.map(k => breakdown[k]), keys.map(k => statusMeta[k][1]));
+    </script>
+</th:block>
+</body>
+</html>

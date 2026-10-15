@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Hồ sơ của tôi</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row g-3">
+        <div class="col-lg-3"><div th:replace="~{fragments/account-nav :: nav}"></div></div>
+        <div class="col-lg-9">
+            <div class="row g-3 mb-3">
+                <div class="col-md-4"><div class="stat-card"><div class="icon-box bg-soft text-primary"><i class="bi bi-receipt"></i></div><div><div class="label">Đơn hàng</div><div class="value" th:text="${orderCount}">0</div></div></div></div>
+                <div class="col-md-4"><div class="stat-card"><div class="icon-box bg-success-subtle text-success"><i class="bi bi-cash-coin"></i></div><div><div class="label">Đã chi tiêu</div><div class="value fs-5" th:text="${@fmt.money(totalSpent)}">0₫</div></div></div></div>
+                <div class="col-md-4"><div class="stat-card"><div class="icon-box bg-danger-subtle text-danger"><i class="bi bi-heart"></i></div><div><div class="label">Yêu thích</div><div class="value" th:text="${wishlistCount}">0</div></div></div></div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header"><i class="bi bi-person text-primary me-2"></i>Thông tin cá nhân</div>
+                <div class="card-body">
+                    <form th:action="@{/account/profile}" th:object="${profileForm}" method="post" enctype="multipart/form-data">
+                        <div class="row g-3">
+                            <div class="col-md-3 text-center">
+                                <div th:replace="~{fragments/common :: userAvatar(${currentUser}, 'avatar-xl mx-auto')}"></div>
+                                <label class="btn btn-light btn-sm mt-3">
+                                    <i class="bi bi-camera me-1"></i>Đổi ảnh
+                                    <input type="file" th:field="*{avatar}" accept="image/*" class="d-none" data-preview="#avatar-preview" data-preview-name="#avatar-name">
+                                </label>
+                                <div class="preview-list justify-content-center" id="avatar-preview"></div>
+                                <div class="small text-muted" id="avatar-name"></div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="mb-3"><label class="form-label">Email</label><input type="text" class="form-control" th:value="${currentUser.email}" disabled><div class="form-text">Email dùng để đăng nhập, không thể thay đổi.</div></div>
+                                <div class="mb-3"><label class="form-label">Họ và tên</label><input type="text" class="form-control" th:field="*{fullName}" th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{fullName}"></div></div>
+                                <div class="mb-3"><label class="form-label">Số điện thoại</label><input type="text" class="form-control" th:field="*{phone}" th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{phone}"></div></div>
+                                <div class="mb-3"><label class="form-label">Vai trò</label><div><span class="badge badge-soft-primary me-1" th:each="r : ${currentUser.roles}" th:text="${r.label}">Role</span></div></div>
+                                <div class="small text-muted mb-3">Tham gia từ <span th:text="${@fmt.date(currentUser.createdAt)}">ngày</span><span th:if="${currentUser.lastLoginAt != null}"> · Đăng nhập gần nhất <span th:text="${@fmt.dateTime(currentUser.lastLoginAt)}">ngày</span></span></div>
+                                <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Lưu thay đổi</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="bi bi-shield-lock text-primary me-2"></i>Đổi mật khẩu</div>
+                <div class="card-body">
+                    <form th:action="@{/account/password}" th:object="${passwordForm}" method="post" class="row g-3">
+                        <div class="col-md-4"><label class="form-label">Mật khẩu hiện tại</label><input type="password" class="form-control" th:field="*{currentPassword}" th:classappend="${#fields.hasErrors('currentPassword')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{currentPassword}"></div></div>
+                        <div class="col-md-4"><label class="form-label">Mật khẩu mới</label><input type="password" class="form-control" th:field="*{newPassword}" th:classappend="${#fields.hasErrors('newPassword')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{newPassword}"></div></div>
+                        <div class="col-md-4"><label class="form-label">Nhập lại mật khẩu mới</label><input type="password" class="form-control" th:field="*{confirmPassword}" th:classappend="${#fields.hasErrors('confirmPassword') || #fields.hasErrors('passwordMatched')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{confirmPassword}"></div><div class="invalid-feedback" th:errors="*{passwordMatched}"></div></div>
+                        <div class="col-12"><button type="submit" class="btn btn-dark"><i class="bi bi-key me-1"></i>Đổi mật khẩu</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

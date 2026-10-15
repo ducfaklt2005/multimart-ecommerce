@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Shop đang theo dõi</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row g-3">
+        <div class="col-lg-3"><div th:replace="~{fragments/account-nav :: nav}"></div></div>
+        <div class="col-lg-9">
+            <h1 class="h4 mb-3"><i class="bi bi-shop text-primary me-2"></i>Shop đang theo dõi <span class="text-muted fs-6">(<span th:text="${page.totalElements}">0</span>)</span></h1>
+            <div th:if="${page.isEmpty()}" class="card"><div th:replace="~{fragments/common :: empty('bi-shop', 'Bạn chưa theo dõi shop nào', 'Theo dõi shop để cập nhật sản phẩm mới và ưu đãi')}"></div></div>
+            <div class="row g-3 row-cols-1 row-cols-md-2 row-cols-xl-3">
+                <div class="col" th:each="f : ${page.content}" th:with="s=${f.shop}">
+                    <div class="shop-card">
+                        <div class="cover" th:style="${s.banner != null} ? 'background-image:url(' + ${s.banner} + ')'"></div>
+                        <div class="logo-wrap"><div th:replace="~{fragments/common :: shopAvatar(${s}, '')}"></div></div>
+                        <div class="p-3 pt-2">
+                            <a class="fw-bold text-dark line-clamp-1" th:href="@{/shops/{slug}(slug=${s.slug})}" th:text="${s.name}">Shop</a>
+                            <div class="stats mt-1"><div><strong th:text="${@fmt.rating(s.rating)}">0</strong>đánh giá</div><div><strong th:text="${s.productCount}">0</strong>sản phẩm</div><div><strong data-follower-count th:text="${s.followerCount}">0</strong>theo dõi</div></div>
+                            <div class="d-flex gap-2 mt-3">
+                                <a class="btn btn-soft btn-sm flex-grow-1" th:href="@{/shops/{slug}(slug=${s.slug})}">Xem shop</a>
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-follow th:attr="data-shop-id=${s.id}"><i class="bi bi-check2 me-1"></i>Đang theo dõi</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/dashboard}">
+<head>
+    <title>Đơn hàng toàn sàn</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 class="h4 mb-3"><i class="bi bi-receipt text-primary me-2"></i>Đơn hàng toàn sàn <span class="text-muted fs-6">(<span th:text="${page.totalElements}">0</span>)</span></h2>
+    <div class="status-tabs mb-3">
+        <a class="btn" th:classappend="${status == null} ? 'btn-primary' : 'btn-light'" th:href="@{/admin/orders(shopId=${shopId}, keyword=${keyword})}">Tất cả</a>
+        <a class="btn" th:each="s : ${statuses}" th:classappend="${status == s} ? 'btn-primary' : 'btn-light'" th:href="@{/admin/orders(status=${s}, shopId=${shopId}, keyword=${keyword})}"><span th:text="${s.label}">Trạng thái</span><span class="badge" th:classappend="${status == s} ? 'bg-white text-primary' : 'badge-soft-secondary'" th:text="${counts.get(s)}">0</span></a>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <form class="row g-2" method="get" action="/admin/orders">
+                <input type="hidden" name="status" th:value="${status}" th:if="${status != null}">
+                <div class="col-md-5"><input type="text" class="form-control" name="keyword" placeholder="Mã đơn / tên người nhận..." th:value="${keyword}"></div>
+                <div class="col-md-4"><select class="form-select" name="shopId"><option value="">Tất cả shop</option><option th:each="s : ${shops}" th:value="${s.id}" th:text="${s.name}" th:selected="${s.id == shopId}">Shop</option></select></div>
+                <div class="col-md-3"><button class="btn btn-dark w-100" type="submit"><i class="bi bi-funnel me-1"></i>Lọc</button></div>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Shop</th><th>Tổng tiền</th><th>Hoa hồng</th><th>Thanh toán</th><th>Trạng thái</th><th>Ngày đặt</th><th></th></tr></thead>
+                <tbody>
+                <tr th:if="${page.isEmpty()}"><td colspan="9" class="text-center text-muted py-4">Không có đơn hàng</td></tr>
+                <tr th:each="o : ${page.content}">
+                    <td><a class="fw-semibold" th:href="@{/admin/orders/{code}(code=${o.code})}" th:text="${o.code}">MM</a></td>
+                    <td class="small"><div th:text="${o.customer.fullName}">Khách</div><div class="text-muted" th:text="${o.recipientName}">Người nhận</div></td>
+                    <td class="small" th:text="${o.shop.name}">Shop</td>
+                    <td class="price" th:text="${@fmt.money(o.total)}">0₫</td>
+                    <td class="small" th:text="${@fmt.money(o.commissionAmount)}">0₫</td>
+                    <td><span th:replace="~{fragments/common :: paymentStatus(${o})}"></span></td>
+                    <td><span th:replace="~{fragments/common :: orderStatus(${o.status})}"></span></td>
+                    <td class="small text-muted" th:text="${@fmt.dateTime(o.createdAt)}">ngày</td>
+                    <td class="text-end"><a class="btn btn-light btn-sm" th:href="@{/admin/orders/{code}(code=${o.code})}"><i class="bi bi-eye"></i></a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div th:replace="~{fragments/common :: pagination(${page})}"></div>
+</div>
+</body>
+</html>

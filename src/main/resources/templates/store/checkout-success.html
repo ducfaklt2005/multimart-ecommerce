@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head>
+    <title>Đặt hàng thành công</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="step-indicator">
+        <div class="step done"><span class="n"><i class="bi bi-check"></i></span>Giỏ hàng</div><div class="line"></div>
+        <div class="step done"><span class="n"><i class="bi bi-check"></i></span>Thanh toán</div><div class="line"></div>
+        <div class="step active"><span class="n">3</span>Hoàn tất</div>
+    </div>
+    <div class="col-lg-8 mx-auto">
+        <div class="card text-center p-4 p-lg-5 mb-3">
+            <div class="icon-box bg-success-subtle text-success mx-auto mb-3" style="width:80px;height:80px;font-size:2.4rem"><i class="bi bi-bag-check-fill"></i></div>
+            <h1 class="h3 fw-bold">Đặt hàng thành công!</h1>
+            <p class="text-muted mb-1">Cảm ơn bạn đã mua sắm tại MultiMart. Đơn hàng đã được gửi đến <strong th:text="${orders.size()}">1</strong> shop.</p>
+            <p class="mb-0">Tổng thanh toán: <span class="price fs-4" th:text="${@fmt.money(grandTotal)}">0₫</span></p>
+        </div>
+        <div class="order-card" th:each="o : ${orders}">
+            <div class="head">
+                <div><span class="text-muted small">Mã đơn</span> <strong th:text="${o.code}">MM</strong> · <i class="bi bi-shop text-primary"></i> <span th:text="${o.shop.name}">Shop</span></div>
+                <div class="d-flex gap-2"><span th:replace="~{fragments/common :: paymentStatus(${o})}"></span><span th:replace="~{fragments/common :: orderStatus(${o.status})}"></span></div>
+            </div>
+            <div class="item" th:each="it : ${o.items}">
+                <img th:src="${it.productThumbnail != null ? it.productThumbnail : '/images/placeholder.svg'}" alt="" onerror="this.src='/images/placeholder.svg'">
+                <div class="flex-grow-1 min-w-0"><div class="fw-semibold line-clamp-1" th:text="${it.productName}">Tên</div><div class="small text-muted">x<span th:text="${it.quantity}">1</span></div></div>
+                <div class="price" th:text="${@fmt.money(it.lineTotal)}">0₫</div>
+            </div>
+            <div class="foot">
+                <span class="small text-muted">Giao đến: <span th:text="${o.shippingAddress}">Địa chỉ</span></span>
+                <div class="d-flex align-items-center gap-2">
+                    <span>Tổng: <span class="price" th:text="${@fmt.money(o.total)}">0₫</span></span>
+                    <a class="btn btn-light btn-sm" th:href="@{/orders/{code}(code=${o.code})}">Chi tiết</a>
+                    <a class="btn btn-primary btn-sm" th:if="${o.awaitingOnlinePayment}" th:href="@{/payment/{g}(g=${o.checkoutGroup})}">Thanh toán ngay</a>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex justify-content-center gap-2 mt-3">
+            <a class="btn btn-light" href="/products"><i class="bi bi-arrow-left me-1"></i>Tiếp tục mua sắm</a>
+            <a class="btn btn-primary" href="/orders"><i class="bi bi-receipt me-1"></i>Xem đơn mua</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
