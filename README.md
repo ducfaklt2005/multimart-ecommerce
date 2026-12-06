@@ -8,7 +8,7 @@ MultiMart là một marketplace kiểu Shopee/Lazada thu nhỏ: nhiều shop đ�
 
 ## 1. Tính năng
 
-### 👤 Khách hàng
+### Khách hàng
 - Đăng ký / đăng nhập (BCrypt, remember-me), hồ sơ, đổi mật khẩu, avatar.
 - Trang chủ: banner, danh mục, **Flash sale** (đếm ngược), voucher toàn sàn, shop nổi bật, gợi ý, bán chạy, mới nhất.
 - Tìm kiếm & lọc sản phẩm: từ khóa, danh mục 2 cấp, khoảng giá, đánh giá, đang giảm giá; sắp xếp theo giá / bán chạy / phổ biến / đánh giá; **gợi ý tìm kiếm tức thì** (autocomplete).
@@ -19,7 +19,7 @@ MultiMart là một marketplace kiểu Shopee/Lazada thu nhỏ: nhiều shop đ�
 - Yêu thích sản phẩm, theo dõi shop, thông báo trong ứng dụng (chuông thông báo).
 - Đăng ký mở shop (admin duyệt) – một tài khoản có thể vừa mua vừa bán.
 
-### 🏪 Người bán (kênh người bán)
+### Người bán (kênh người bán)
 - Dashboard: KPI (đơn hôm nay, chờ xác nhận, GMV, thực nhận, số dư ví, tồn kho thấp, đánh giá...), **biểu đồ doanh thu 14 ngày / 12 tháng**, biểu đồ trạng thái đơn, top sản phẩm, đánh giá mới.
 - Quản lý sản phẩm: thêm/sửa/ẩn/xóa, nhiều ảnh, ảnh đại diện, giá khuyến mãi, cập nhật tồn kho nhanh.
 - Quản lý đơn hàng theo trạng thái: **xác nhận → giao vận chuyển → đã giao**, hủy đơn (hoàn kho, hoàn tiền), **in hóa đơn**.
@@ -28,7 +28,7 @@ MultiMart là một marketplace kiểu Shopee/Lazada thu nhỏ: nhiều shop đ�
 - Ví shop: lịch sử giao dịch, **yêu cầu rút tiền** về tài khoản ngân hàng.
 - Cài đặt shop: thông tin, logo, ảnh bìa, tài khoản ngân hàng.
 
-### 🛡️ Quản trị viên
+### Quản trị viên
 - Dashboard toàn sàn: GMV, **hoa hồng thu được**, đơn hàng, người dùng, shop, biểu đồ, top shop, top sản phẩm.
 - Duyệt / từ chối / tạm khóa shop (tự động cấp quyền SELLER khi duyệt, **phiên đăng nhập được làm mới ngay** không cần đăng nhập lại).
 - Quản lý người dùng: khóa/mở khóa, phân quyền.
@@ -37,7 +37,7 @@ MultiMart là một marketplace kiểu Shopee/Lazada thu nhỏ: nhiều shop đ�
 - Duyệt / từ chối **yêu cầu rút tiền** (từ chối sẽ hoàn tiền về ví shop).
 - Cấu hình hệ thống: tỷ lệ hoa hồng, phí ship, ngưỡng freeship, thông tin sàn.
 
-### ⚙️ Nghiệp vụ nổi bật
+### Nghiệp vụ nổi bật
 | Nghiệp vụ | Cách xử lý |
 |---|---|
 | Tách đơn | Mỗi lần đặt hàng tạo **một đơn cho mỗi shop**, gom bằng `checkoutGroup`; thanh toán online áp dụng cho cả nhóm. |
@@ -60,7 +60,7 @@ MultiMart là một marketplace kiểu Shopee/Lazada thu nhỏ: nhiều shop đ�
 | CSDL | MySQL 8 (H2 in-memory cho test) |
 | Khác | Lombok, Spring Boot DevTools, Docker Compose |
 
-### 🎨 Hệ thống thiết kế "Ink & Teal"
+### Hệ thống thiết kế "Ink & Teal"
 - Bảng màu riêng: nền kem ấm, chữ **ink navy**, điểm nhấn **teal** (hành động chính) và **terracotta** (giá, khuyến mãi) – không dùng màu mặc định của Bootstrap.
 - Font hiển thị **Space Grotesk** cho tiêu đề/giá/số liệu, **Be Vietnam Pro** cho nội dung (hỗ trợ tiếng Việt đầy đủ).
 - Header tối, hero dạng **bento grid**, thẻ sản phẩm với ảnh lồng bo góc, nút "Thêm vào giỏ" hiện khi rê chuột, voucher dạng vé xé, dashboard sidebar sáng kiểu SaaS.
